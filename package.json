@@ -6,6 +6,7 @@
   "scripts": {
     "build": "tsc",
     "start": "node dist/index.js",
+    "deploy": "npm run migrate:up && npm start",
     "dev": "tsx watch src/index.ts",
     "migrate": "node-pg-migrate -f migrate-config.js",
     "migrate:up": "node-pg-migrate up -f migrate-config.js",
@@ -13,6 +14,8 @@
     "migrate:create": "node-pg-migrate create -f migrate-config.js",
     "seed:case": "node scripts/seed-test-case.js",
     "seed:sample": "node scripts/seed-sample-assessment.js",
+    "seed:ds160": "node scripts/seed-ds160-test.js",
+    "verify:form-ai": "node scripts/verify-form-ai-flow.js",
     "setup:verify": "./scripts/verify-setup.sh",
     "verify:phase8": "./scripts/verify-phase8.sh",
     "test:all": "./scripts/test-all-phases.sh",
@@ -27,6 +30,7 @@
   },
   "dependencies": {
     "@playwright/test": "^1.58.2",
+    "@prisma/client": "^7.4.2",
     "bcrypt": "^5.1.1",
     "cors": "^2.8.5",
     "dotenv": "^16.3.1",
@@ -57,6 +61,7 @@
     "@typescript-eslint/eslint-plugin": "^6.15.0",
     "@typescript-eslint/parser": "^6.15.0",
     "eslint": "^8.56.0",
+    "prisma": "^7.4.2",
     "supertest": "^6.3.4",
     "tsx": "^4.7.0",
     "typescript": "^5.3.3",

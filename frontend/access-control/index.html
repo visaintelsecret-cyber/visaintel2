@@ -123,7 +123,23 @@
             </div>
             <div class="form-group">
               <label>Customer / Recipient Name</label>
-              <input type="text" placeholder="e.g. John Smith" class="form-input">
+              <input type="text" id="recipientName" placeholder="e.g. John Smith" class="form-input">
+            </div>
+            <div class="form-group">
+              <label>Destination Country</label>
+              <select class="form-select" id="linkCountry">
+                <option value="">Select country</option>
+                <!-- Populated from shared/destination-config.js -->
+              </select>
+              <span class="form-hint">Determines which visa form header the applicant sees</span>
+            </div>
+            <div class="form-group">
+              <label>Visa Type</label>
+              <select class="form-select" id="linkVisaType">
+                <option value="">Select country first</option>
+                <!-- Populated from shared/destination-config.js when country selected -->
+              </select>
+              <span class="form-hint">Determines form title and document checklist</span>
             </div>
             <div class="form-group">
               <label>Link Expiration (hours)</label>
@@ -244,6 +260,7 @@
   <script src="/shared/float-chat.js"></script>
   <script src="/shared/live-updates.js"></script>
   <script src="/shared/admin-nav.js"></script>
+  <script src="/shared/destination-config.js"></script>
   <script src="/access-control/script.js"></script>
 </body>
 </html>

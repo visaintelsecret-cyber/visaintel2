@@ -90,7 +90,8 @@ export async function generateAdvisory(caseId: string): Promise<AIAdvisoryOutput
   const redFlags = await query<{ flag_id: string }>(`SELECT flag_id FROM case_red_flags WHERE case_id = $1`, [caseId]);
   const consistency = await query(`SELECT COUNT(*) as c FROM consistency_findings WHERE case_id = $1 AND resolved_at IS NULL`, [caseId]);
 
-  const subScores = JSON.parse(scoreResult.rows[0].sub_scores) as Record<string, number>;
+  const rawSubScores = scoreResult.rows[0].sub_scores;
+  const subScores = (typeof rawSubScores === "string" ? JSON.parse(rawSubScores) : rawSubScores) as Record<string, number>;
   const riskBand = scoreResult.rows[0].risk_band;
   const riskScore = Number(scoreResult.rows[0].risk_score) ?? 0;
   const ctx = {
@@ -146,17 +147,19 @@ export async function generateAdvisory(caseId: string): Promise<AIAdvisoryOutput
 }
 
 export async function getAdvisory(caseId: string): Promise<AIAdvisoryOutput | null> {
-  const result = await query<{ strengths: string; weaknesses: string; embassy_sensitivity_notes: string; strategic_recommendations: string }>(
+  const result = await query<{ strengths: string | object; weaknesses: string | object; embassy_sensitivity_notes: string | object; strategic_recommendations: string | object }>(
     `SELECT strengths, weaknesses, embassy_sensitivity_notes, strategic_recommendations
      FROM case_ai_advisory WHERE case_id = $1`,
     [caseId]
   );
   if (result.rows.length === 0) return null;
   const row = result.rows[0];
+  const parseJsonb = (v: string | object): string[] =>
+    (typeof v === "string" ? JSON.parse(v) : v) as string[];
   return {
-    strengths: JSON.parse(row.strengths) as string[],
-    weaknesses: JSON.parse(row.weaknesses) as string[],
-    embassy_sensitivity_notes: JSON.parse(row.embassy_sensitivity_notes) as string[],
-    strategic_recommendations: JSON.parse(row.strategic_recommendations) as string[],
+    strengths: parseJsonb(row.strengths),
+    weaknesses: parseJsonb(row.weaknesses),
+    embassy_sensitivity_notes: parseJsonb(row.embassy_sensitivity_notes),
+    strategic_recommendations: parseJsonb(row.strategic_recommendations),
   };
 }

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Customer Assessment — Visaintel</title>
+  <title>Visa Application</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -47,26 +47,24 @@
     <div class="fixed inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,_rgba(229,180,60,0.06)_0%,_transparent_50%)]"></div>
     <div class="fixed inset-0 -z-10 bg-[url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%239C92AC\' fill-opacity=\'0.03\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-40"></div>
 
-    <!-- Header -->
-    <header class="header-premium" id="mainHeader">
-      <div class="flex items-center shrink-0 mr-8 lg:mr-12">
-        <div class="flex flex-col leading-tight">
-          <span class="text-sm font-bold text-charcoal tracking-tight">Visaintel</span>
-          <span class="text-[10px] font-medium text-slate-500 tracking-wide">Risk Intelligence Platform</span>
+    <!-- Embassy form header — country-specific banner (no Visaintel branding) -->
+    <div id="destinationHeader" class="consulate-header px-4 lg:px-20 pt-8 md:pt-12" data-destination="us">
+      <div class="consulate-header-inner max-w-[1200px] mx-auto">
+      <div class="consulate-banner" id="consulateBanner">
+        <div class="consulate-banner-inner">
+          <div class="consulate-logo" id="consulateLogo" aria-hidden="true"></div>
+          <div class="consulate-agency">
+            <span class="consulate-agency-name" id="consulateAgencyName">U.S. DEPARTMENT of STATE</span>
+            <span class="consulate-agency-sub" id="consulateAgencySub">CONSULAR ELECTRONIC APPLICATION CENTER</span>
+          </div>
+          <div class="consulate-flag" id="consulateFlag" aria-hidden="true"></div>
         </div>
       </div>
-      <div class="flex-1 flex justify-center min-w-0 px-2">
-        <nav class="flex items-center justify-center gap-1 sm:gap-2 bg-white/60 backdrop-blur-xl rounded-full px-2 sm:px-3 py-1.5 border border-white/80 overflow-x-auto scrollbar-hide" id="stepNav">
-          <a class="step-link" href="#" data-step="1">01 Identity</a>
-          <a class="step-link" href="#" data-step="2">02 Biometrics</a>
-          <a class="step-link" href="#" data-step="3">03 Family</a>
-          <a class="step-link" href="#" data-step="4">04 Travel</a>
-          <a class="step-link" href="#" data-step="5">05 Documents</a>
-          <a class="step-link" href="#" data-step="6">06 Review</a>
-        </nav>
+      <div class="consulate-form-title">
+        <h2 id="destinationHeaderText" class="consulate-form-title-text">US DS-160 VISA FORM</h2>
       </div>
-      <div class="flex-1 shrink-0"></div>
-    </header>
+      </div>
+    </div>
 
     <main class="flex-1 px-4 lg:px-20 py-8 md:py-12">
       <!-- Step 1: Deep Identity & Profile -->
@@ -663,7 +661,7 @@
           <section class="card-premium">
             <div class="flex items-center gap-3 mb-6 border-b border-primary/10 pb-4">
               <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/20 text-primary font-bold">1</span>
-              <h2 class="text-xl font-bold tracking-tight">Passport photograph</h2>
+              <h2 class="text-xl font-bold tracking-tight text-primary">Passport photograph</h2>
             </div>
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
               <div class="lg:col-span-7">
@@ -671,10 +669,10 @@
                   <div class="size-16 rounded-full bg-primary/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                     <span class="material-symbols-outlined text-primary text-3xl">face</span>
                   </div>
-                  <h4 class="text-lg font-bold text-slate-900">Upload passport photograph</h4>
+                  <h4 class="text-lg font-bold text-primary">Upload passport photograph</h4>
                   <p class="text-xs text-slate-500 mt-2 text-center max-w-xs">Your face photo for biometric verification. JPEG or PNG, minimum 600×600px.</p>
                   <input type="file" id="fileInput" accept="image/jpeg,image/png" class="hidden">
-                  <button type="button" class="btn-select-file mt-6 px-6 py-2 bg-primary text-background-dark font-bold text-xs uppercase tracking-widest rounded-lg hover:bg-primary/90 transition-all">Select File</button>
+                  <button type="button" class="btn-select-file mt-6 px-6 py-2 bg-primary text-white font-bold text-xs uppercase tracking-widest rounded-lg hover:bg-primary/90 transition-all">Select File</button>
                 </div>
               </div>
               <div class="lg:col-span-5">
@@ -850,7 +848,7 @@
                   <div class="flex items-center gap-2">
                     <h2 class="text-lg font-bold">Children Information</h2>
                   </div>
-                  <button type="button" class="btn-add-child text-xs bg-primary text-slate-900 font-bold px-3 py-1 rounded flex items-center gap-1 hover:brightness-110">
+                  <button type="button" class="btn-add-child text-xs bg-primary text-white font-bold px-3 py-1 rounded flex items-center gap-1 hover:brightness-110">
                     <span class="material-symbols-outlined text-sm">add</span> ADD CHILD
                   </button>
                 </div>
@@ -1086,44 +1084,16 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
               <label class="flex flex-col gap-2">
                 <span class="text-slate-700 text-xs font-bold uppercase tracking-wider">Destination country</span>
-                <select class="w-full rounded-lg border border-slate-200 bg-background-light h-12 px-4 text-sm focus:border-primary focus:ring-1 focus:ring-primary" data-review="destinationCountry">
+                <select class="w-full rounded-lg border border-slate-200 bg-background-light h-12 px-4 text-sm focus:border-primary focus:ring-1 focus:ring-primary" data-review="destinationCountry" id="destinationCountrySelect">
                   <option value="">Select country</option>
-                  <option>United States</option>
-                  <option>United Kingdom</option>
-                  <option>Canada</option>
-                  <option>Schengen (EU)</option>
-                  <option>Australia</option>
-                  <option>China</option>
-                  <option>India</option>
-                  <option>United Arab Emirates</option>
-                  <option>South Africa</option>
-                  <option>Kenya</option>
-                  <option>Ghana</option>
-                  <option>Other</option>
+                  <!-- Populated from shared/destination-config.js -->
                 </select>
               </label>
               <label class="flex flex-col gap-2">
                 <span class="text-slate-700 text-xs font-bold uppercase tracking-wider">Visa type</span>
                 <select class="w-full rounded-lg border border-slate-200 bg-background-light h-12 px-4 text-sm focus:border-primary focus:ring-1 focus:ring-primary" data-review="visaType" id="visaTypeSelect">
-                  <option value="">Select visa type</option>
-                  <optgroup label="Tourism & Business">
-                    <option value="B2">Tourism (B2)</option>
-                    <option value="B1">Business Visit (B1)</option>
-                    <option value="B1-Conference">Conference (B1)</option>
-                  </optgroup>
-                  <optgroup label="Work & Study">
-                    <option value="F1">Student (F-1 / M-1)</option>
-                    <option value="H1B">Worker H-1B</option>
-                    <option value="L1">Worker L-1</option>
-                    <option value="O1">Worker O-1</option>
-                  </optgroup>
-                  <optgroup label="Other">
-                    <option value="B1-Sports">Sports / Athletes (B1 or P)</option>
-                    <option value="Medical">Medical Treatment</option>
-                    <option value="Family">Family Visit</option>
-                    <option value="Transit">Transit</option>
-                    <option value="Other">Other</option>
-                  </optgroup>
+                  <option value="">Select country first</option>
+                  <!-- Populated from shared/destination-config.js when country selected -->
                 </select>
               </label>
               <label class="flex flex-col gap-2">
@@ -1255,7 +1225,7 @@
                 <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/20 text-primary font-bold">4</span>
                 <h2 class="text-xl font-bold tracking-tight">Persons traveling with you</h2>
               </div>
-              <button type="button" class="btn-add-companion flex items-center gap-2 bg-primary text-background-dark px-4 py-2 rounded font-bold text-xs uppercase hover:bg-primary/90 transition-all">
+              <button type="button" class="btn-add-companion flex items-center gap-2 bg-primary text-white px-4 py-2 rounded font-bold text-xs uppercase hover:bg-primary/90 transition-all">
                 <span class="material-symbols-outlined text-sm">add</span> Add person
               </button>
             </div>
@@ -1302,7 +1272,7 @@
                 <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/20 text-primary font-bold">5</span>
                 <h2 class="text-xl font-bold tracking-tight">International travel (last 10 years)</h2>
               </div>
-              <button type="button" class="btn-add-travel flex items-center gap-2 bg-primary text-background-dark px-4 py-2 rounded font-bold text-xs uppercase hover:bg-primary/90 transition-all">
+              <button type="button" class="btn-add-travel flex items-center gap-2 bg-primary text-white px-4 py-2 rounded font-bold text-xs uppercase hover:bg-primary/90 transition-all">
                 <span class="material-symbols-outlined text-sm">add</span> Add entry
               </button>
             </div>
@@ -1343,7 +1313,7 @@
                 <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/20 text-primary font-bold">6</span>
                 <h2 class="text-xl font-bold tracking-tight">Visa history</h2>
               </div>
-              <button type="button" class="btn-add-visa flex items-center gap-2 bg-primary text-background-dark px-4 py-2 rounded font-bold text-xs uppercase hover:bg-primary/90 transition-all">
+              <button type="button" class="btn-add-visa flex items-center gap-2 bg-primary text-white px-4 py-2 rounded font-bold text-xs uppercase hover:bg-primary/90 transition-all">
                 <span class="material-symbols-outlined text-sm">add</span> Add visa
               </button>
             </div>
@@ -1406,7 +1376,7 @@
               </div>
               <div class="flex justify-end gap-2">
                 <button type="button" class="btn-security px-4 py-2 text-xs font-bold border border-primary/30 rounded hover:bg-primary/10 transition-colors w-16" data-q="0" data-val="yes">YES</button>
-                <button type="button" class="btn-security px-4 py-2 text-xs font-bold bg-primary text-background-dark rounded w-16" data-q="0" data-val="no">NO</button>
+                <button type="button" class="btn-security px-4 py-2 text-xs font-bold bg-primary text-white rounded w-16" data-q="0" data-val="no">NO</button>
               </div>
             </div>
             <div class="rounded-xl border border-primary/10 p-4 grid grid-cols-1 lg:grid-cols-4 gap-6 items-start">
@@ -1415,7 +1385,7 @@
               </div>
               <div class="flex justify-end gap-2">
                 <button type="button" class="btn-security px-4 py-2 text-xs font-bold border border-primary/30 rounded hover:bg-primary/10 transition-colors w-16" data-q="1" data-val="yes">YES</button>
-                <button type="button" class="btn-security px-4 py-2 text-xs font-bold bg-primary text-background-dark rounded w-16" data-q="1" data-val="no">NO</button>
+                <button type="button" class="btn-security px-4 py-2 text-xs font-bold bg-primary text-white rounded w-16" data-q="1" data-val="no">NO</button>
               </div>
             </div>
             <div class="rounded-xl border border-primary/10 p-4 grid grid-cols-1 lg:grid-cols-4 gap-6 items-start">
@@ -1424,7 +1394,7 @@
               </div>
               <div class="flex justify-end gap-2">
                 <button type="button" class="btn-security px-4 py-2 text-xs font-bold border border-primary/30 rounded hover:bg-primary/10 transition-colors w-16" data-q="2" data-val="yes">YES</button>
-                <button type="button" class="btn-security px-4 py-2 text-xs font-bold bg-primary text-background-dark rounded w-16" data-q="2" data-val="no">NO</button>
+                <button type="button" class="btn-security px-4 py-2 text-xs font-bold bg-primary text-white rounded w-16" data-q="2" data-val="no">NO</button>
               </div>
             </div>
             <div class="rounded-xl border border-primary/10 p-4 grid grid-cols-1 lg:grid-cols-4 gap-6 items-start">
@@ -1433,7 +1403,7 @@
               </div>
               <div class="flex justify-end gap-2">
                 <button type="button" class="btn-security px-4 py-2 text-xs font-bold border border-primary/30 rounded hover:bg-primary/10 transition-colors w-16" data-q="3" data-val="yes">YES</button>
-                <button type="button" class="btn-security px-4 py-2 text-xs font-bold bg-primary text-background-dark rounded w-16" data-q="3" data-val="no">NO</button>
+                <button type="button" class="btn-security px-4 py-2 text-xs font-bold bg-primary text-white rounded w-16" data-q="3" data-val="no">NO</button>
               </div>
             </div>
           </div>
@@ -2058,6 +2028,7 @@
     </footer>
   </div>
 
+  <script src="/shared/destination-config.js"></script>
   <script src="/assessment-cust/script.js"></script>
 </body>
 </html>

@@ -178,7 +178,7 @@
         </div>
       </div>
       <div class="action-group">
-        <button class="btn-export">
+        <button class="btn-export" id="btnExportReport">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           Export Report
         </button>
@@ -256,35 +256,8 @@
                     <th>Risk Level</th>
                   </tr>
                 </thead>
-                <tbody>
-                  <tr>
-                    <td><span class="cat-dot yellow"></span> H-1B (Specialty)</td>
-                    <td>42,500</td>
-                    <td><span class="trend up"><span class="trend-icon">↗</span> 92.4%</span></td>
-                    <td><span class="status-badge stable">STABLE</span></td>
-                    <td><div class="risk-bar"><span class="fill low" style="width:25%"></span></div></td>
-                  </tr>
-                  <tr>
-                    <td><span class="cat-dot yellow"></span> O-1 (Extraordinary)</td>
-                    <td>8,200</td>
-                    <td><span class="trend up"><span class="trend-icon">↗</span> 96.8%</span></td>
-                    <td><span class="status-badge premium">PREMIUM</span></td>
-                    <td><div class="risk-bar"><span class="fill low" style="width:20%"></span></div></td>
-                  </tr>
-                  <tr>
-                    <td><span class="cat-dot red"></span> B1/B2 (Visitor)</td>
-                    <td>158,000</td>
-                    <td><span class="trend down"><span class="trend-icon">↘</span> 64.2%</span></td>
-                    <td><span class="status-badge volatile">VOLATILE</span></td>
-                    <td><div class="risk-bar"><span class="fill high" style="width:85%"></span></div></td>
-                  </tr>
-                  <tr>
-                    <td><span class="cat-dot orange"></span> F-1 (Student)</td>
-                    <td>92,300</td>
-                    <td><span class="trend flat"><span class="trend-icon">→</span> 78.1%</span></td>
-                    <td><span class="status-badge watch">WATCH</span></td>
-                    <td><div class="risk-bar"><span class="fill med" style="width:50%"></span></div></td>
-                  </tr>
+                <tbody id="visaCategoryBody">
+                  <tr><td colspan="5">Loading…</td></tr>
                 </tbody>
               </table>
             </div>
@@ -302,73 +275,42 @@
               <h3>LIVE POLICY ALERTS</h3>
               <span class="alerts-tag">CRITICAL FEED</span>
             </div>
-            <ul class="alerts-list">
-              <li class="alert-item">
-                <span class="alert-region-time">SCHENGEN (2M AGO)</span>
-                <p class="alert-text">Mandatory biometric verification systems updated for all ETIAS applicants.</p>
-              </li>
-              <li class="alert-item">
-                <span class="alert-region-time">CANADA (14M AGO)</span>
-                <p class="alert-text">IRCC announces new annual cap on international student permits for 2024-25 cycle.</p>
-              </li>
-              <li class="alert-item">
-                <span class="alert-region-time">AUSTRALIA (1H AGO)</span>
-                <p class="alert-text">Subclass 485 visa age limit reduction confirmed to 35 years effective July.</p>
-              </li>
+            <ul class="alerts-list" id="policyAlertsList">
+              <li class="alert-item"><span class="alert-region-time">Loading…</span><p class="alert-text">Fetching drift alerts…</p></li>
             </ul>
           </section>
 
           <!-- Executive Action Board -->
-          <section class="panel exec-board">
+          <section class="panel exec-board" id="execActionBoard">
             <h3 class="exec-board-title">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
               EXECUTIVE ACTION BOARD
             </h3>
-            <div class="exec-item recommended">
-              <span class="exec-label">Recommended Corridor</span>
-              <div class="exec-route-row">
-                <span class="exec-route">BRAZIL → UK</span>
-                <span class="exec-approval">94%</span>
-                <span class="exec-trend-icon up">↗</span>
-              </div>
-              <p class="exec-desc">High approval density detected. Redirect institutional traffic to London mission for Q3 efficiency.</p>
-            </div>
-            <div class="exec-item alert">
-              <span class="exec-label">Alert: Avoid Corridor</span>
-              <div class="exec-route-row">
-                <span class="exec-route">THAILAND → USA</span>
-                <span class="exec-drop">22% DROP</span>
-                <span class="exec-warning-icon">⚠</span>
-              </div>
-              <p class="exec-desc">Spike in refusal for B1/B2 categories. Suspected visa mill activity in northern provinces.</p>
-            </div>
-            <div class="exec-item swap">
-              <span class="exec-label">Mission Swap Advice</span>
-              <div class="exec-route-row">
-                <span class="exec-route">FROM MUMBAI TO HYDERABAD</span>
-                <span class="exec-swap-icon">⇄</span>
-              </div>
-              <p class="exec-desc">Hyderabad processing speed is 4.2 days faster for F-1 categories. Advise redirection.</p>
-            </div>
+            <div id="execRecommended" class="exec-item recommended"></div>
+            <div id="execAvoid" class="exec-item alert"></div>
+            <div id="execSwap" class="exec-item swap"></div>
           </section>
 
           <!-- Mission Benchmarking -->
           <section class="panel mission-section">
             <h3>MISSION BENCHMARKING</h3>
-            <div class="mission-bar">
-              <span class="mission-name">Tokyo Mission (Most Consistent)</span>
-              <div class="mission-bar-wrap"><span class="mission-fill high" style="width:99%"></span></div>
-              <span class="mission-pct">99.1% Approval</span>
+            <div id="missionBenchmarking">
+              <div class="mission-bar"><span class="mission-name">Loading…</span></div>
             </div>
-            <div class="mission-bar">
-              <span class="mission-name">Lagos Mission (Most Volatile)</span>
-              <div class="mission-bar-wrap"><span class="mission-fill low" style="width:41%"></span></div>
-              <span class="mission-pct">41.4% Approval</span>
-            </div>
-            <div class="mission-bar">
-              <span class="mission-name">Global Average</span>
-              <div class="mission-bar-wrap"><span class="mission-fill avg" style="width:77%"></span></div>
-              <span class="mission-pct">76.8% Approval</span>
+          </section>
+
+          <!-- Embassy List (Live Data) -->
+          <section class="panel embassy-list-section">
+            <h3>EMBASSY STATS <span id="embassyCount" class="embassy-count"></span></h3>
+            <div class="embassy-table-wrap">
+              <table class="embassy-table">
+                <thead>
+                  <tr><th>Embassy</th><th>Country</th><th>Cases</th><th>Refusal %</th></tr>
+                </thead>
+                <tbody id="embassyListBody">
+                  <tr><td colspan="4">Loading…</td></tr>
+                </tbody>
+              </table>
             </div>
           </section>
         </div>

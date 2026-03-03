@@ -10,8 +10,7 @@
   }
 
   const steps = document.querySelectorAll('.assessment-step');
-  const stepNav = document.getElementById('stepNav');
-  const stepLinks = document.querySelectorAll('.step-link');
+  const destHeader = document.getElementById('destinationHeader');
 
   let currentStep = 1;
 
@@ -21,21 +20,21 @@
       const n = parseInt(el.dataset.step, 10);
       el.classList.toggle('hidden', n !== stepNum);
     });
-    stepLinks.forEach((a) => {
-      const n = parseInt(a.dataset.step, 10);
-      a.classList.toggle('text-primary', n === stepNum);
-      a.classList.toggle('border-primary', n === stepNum);
-      a.classList.toggle('border-transparent', n !== stepNum);
-      a.classList.toggle('text-slate-400', n !== stepNum);
+    document.querySelectorAll('.sidebar-nav-item').forEach((btn) => {
+      const n = parseInt(btn.dataset.navStep, 10);
+      const isActive = n === stepNum;
+      btn.classList.toggle('bg-primary', isActive);
+      btn.classList.toggle('text-white', isActive);
+      btn.classList.toggle('text-slate-500', !isActive);
+      btn.classList.toggle('font-bold', isActive);
+      btn.classList.toggle('font-medium', !isActive);
     });
-    const header = document.getElementById('mainHeader');
     if (stepNum >= 7) {
-      if (stepNav) stepNav.style.display = 'none';
-      if (header) header.style.display = 'none';
+      if (destHeader) destHeader.style.display = 'none';
     } else {
-      if (stepNav) stepNav.style.display = '';
-      if (header) header.style.display = '';
+      if (destHeader) destHeader.style.display = '';
     }
+    updateDestinationHeader();
     if (stepNum === 6) populateReview();
     if (stepNum === 5) {
       if (typeof renderVisaSpecificDocs === 'function') renderVisaSpecificDocs();
@@ -54,6 +53,109 @@
     }
     const v = el.value != null ? el.value : el.textContent;
     return String(v || '').trim();
+  }
+
+  function getDestinationConfig() {
+    const cfg = window.VISAINTEL_DESTINATIONS;
+    const country = sessionStorage.getItem('visaintel_destination_country') || getVal('destinationCountry') || '';
+    const visaType = sessionStorage.getItem('visaintel_visa_type') || getVal('visaType') || document.getElementById('visaTypeSelect')?.value || '';
+    const code = cfg ? cfg.formValueToCode(country) || country : country;
+    const c = String(code).toUpperCase().replace(/\s+/g, '');
+    const v = String(visaType).trim();
+    const displayName = cfg ? cfg.getCountryNameForDisplay(code) || country : country;
+    const headerCfg = cfg?.getHeaderConfig(code) || { agency: 'CONSULAR APPLICATION CENTER', sub: '' };
+    const isUK = c === 'UK' || c.includes('UK') || c === 'UNITEDKINGDOM';
+    const isUS = c === 'US' || c.includes('US') || c === 'UNITEDSTATES';
+    const usB1B2 = ['B1', 'B2', 'B1-Conference', 'B1-Sports'].includes(v);
+    if (isUK) {
+      return { dest: 'uk', agency: headerCfg.agency, sub: headerCfg.sub, title: 'UK VISITOR VISA APPLICATION' };
+    }
+    if (isUS && usB1B2) {
+      return { dest: 'us', agency: headerCfg.agency, sub: headerCfg.sub, title: 'US DS-160 VISA FORM' };
+    }
+    if (isUS && v) {
+      return { dest: 'us', agency: headerCfg.agency, sub: headerCfg.sub, title: `US ${v} VISA APPLICATION` };
+    }
+    if (isUS) {
+      return { dest: 'us', agency: headerCfg.agency, sub: headerCfg.sub, title: 'US VISA APPLICATION' };
+    }
+    if (country && v) {
+      return { dest: 'default', agency: headerCfg.agency, sub: headerCfg.sub, title: `${displayName.toUpperCase()} — ${v} APPLICATION` };
+    }
+    if (country) {
+      return { dest: 'default', agency: headerCfg.agency, sub: headerCfg.sub, title: `${displayName.toUpperCase()} VISA APPLICATION` };
+    }
+    return { dest: 'default', agency: 'VISA APPLICATION CENTER', sub: '', title: 'VISA APPLICATION' };
+  }
+
+  function updateDestinationHeader() {
+    const cfg = getDestinationConfig();
+    const destCfg = window.VISAINTEL_DESTINATIONS;
+    const country = sessionStorage.getItem('visaintel_destination_country') || getVal('destinationCountry') || '';
+    const code = destCfg ? destCfg.formValueToCode(country) || country : country;
+    const bannerStyle = destCfg?.getBannerStyle(code) || { bannerColor: '#1e3a5f', bannerColorDark: '#152a45', flagEmoji: '🌍', logoText: '' };
+
+    const header = document.getElementById('destinationHeader');
+    const bannerEl = document.getElementById('consulateBanner');
+    const logoEl = document.getElementById('consulateLogo');
+    const flagEl = document.getElementById('consulateFlag');
+    const titleEl = document.getElementById('destinationHeaderText');
+    const agencyEl = document.getElementById('consulateAgencyName');
+    const subEl = document.getElementById('consulateAgencySub');
+
+    if (header) header.setAttribute('data-destination', cfg.dest);
+    if (bannerEl) {
+      const c = bannerStyle.bannerColor || '#1e3a5f';
+      const d = bannerStyle.bannerColorDark || c;
+      const m = c.match(/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i);
+      const highlight = m ? '#' + [m[1], m[2], m[3]].map((x) => {
+        const n = parseInt(x, 16);
+        const v = Math.min(255, n + (n < 128 ? 14 : 8));
+        return v.toString(16).padStart(2, '0');
+      }).join('') : c;
+      bannerEl.style.background = `linear-gradient(180deg, ${highlight} 0%, ${c} 22%, ${d} 100%)`;
+    }
+    if (logoEl) {
+      if (bannerStyle.logoUrl) {
+        logoEl.innerHTML = `<img src="${bannerStyle.logoUrl}" alt="" class="consulate-logo-img">`;
+      } else if (bannerStyle.flagUrlSmall) {
+        logoEl.innerHTML = `<img src="${bannerStyle.flagUrlSmall}" alt="" class="consulate-logo-img" loading="lazy">`;
+      } else if (bannerStyle.logoText) {
+        logoEl.innerHTML = `<span class="consulate-logo-initials">${bannerStyle.logoText}</span>`;
+      } else {
+        logoEl.innerHTML = '<span class="consulate-logo-globe" aria-hidden="true">🌐</span>';
+      }
+    }
+    if (flagEl) {
+      if (bannerStyle.flagUrl) {
+        flagEl.innerHTML = `<img src="${bannerStyle.flagUrl}" alt="" class="consulate-flag-img" loading="lazy">`;
+      } else {
+        flagEl.innerHTML = `<span class="consulate-flag-emoji">${bannerStyle.flagEmoji}</span>`;
+      }
+    }
+    const accent = bannerStyle.bannerColor || '#1e3a5f';
+    const dark = bannerStyle.bannerColorDark || accent;
+    document.documentElement.style.setProperty('--country-accent', accent);
+    document.documentElement.style.setProperty('--country-accent-dark', dark);
+    const m = accent.match(/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i);
+    if (m) {
+      const r = parseInt(m[1], 16), g = parseInt(m[2], 16), b = parseInt(m[3], 16);
+      document.documentElement.style.setProperty('--country-accent-5', `rgba(${r},${g},${b},0.05)`);
+      document.documentElement.style.setProperty('--country-accent-10', `rgba(${r},${g},${b},0.1)`);
+      document.documentElement.style.setProperty('--country-accent-20', `rgba(${r},${g},${b},0.2)`);
+      document.documentElement.style.setProperty('--country-accent-30', `rgba(${r},${g},${b},0.3)`);
+    } else {
+      document.documentElement.style.setProperty('--country-accent-5', 'rgba(30,58,95,0.05)');
+      document.documentElement.style.setProperty('--country-accent-10', 'rgba(30,58,95,0.1)');
+      document.documentElement.style.setProperty('--country-accent-20', 'rgba(30,58,95,0.2)');
+      document.documentElement.style.setProperty('--country-accent-30', 'rgba(30,58,95,0.3)');
+    }
+    if (titleEl) titleEl.textContent = cfg.title;
+    if (agencyEl) agencyEl.textContent = cfg.agency;
+    if (subEl) {
+      subEl.textContent = cfg.sub;
+      subEl.style.display = cfg.sub ? '' : 'none';
+    }
   }
 
   function setReview(id, val) {
@@ -304,14 +406,7 @@
     if (mod) mod.textContent = new Date().toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' });
   }
 
-  // Nav links (header + sidebar)
-  stepLinks.forEach((a) => {
-    a.addEventListener('click', (e) => {
-      e.preventDefault();
-      const n = parseInt(a.dataset.step, 10);
-      if (n >= 1 && n <= 6) goToStep(n);
-    });
-  });
+  // Nav links (sidebar)
   document.querySelectorAll('.sidebar-nav-item').forEach((btn) => {
     btn.addEventListener('click', () => {
       const n = parseInt(btn.dataset.navStep, 10);
@@ -339,6 +434,47 @@
   document.querySelector('.btn-submit')?.addEventListener('click', () => {
     goToStep(5);
   });
+
+  // Validate required sections before submission — blocks submit if visa-type requirements not met
+  function validateSubmission() {
+    const errors = [];
+    const visaType = getVal('visaType') || document.getElementById('visaTypeSelect')?.value || '';
+
+    if (!getVal('destinationCountry')) errors.push('Step 4: Select destination country');
+    if (!visaType) errors.push('Step 4: Select visa type');
+    if (!getVal('surnames')) errors.push('Step 1: Enter surnames');
+    if (!getVal('givenNames')) errors.push('Step 1: Enter given names');
+    if (!getVal('dob')) errors.push('Step 1: Enter date of birth');
+    if (!getVal('nationality')) errors.push('Step 1: Enter nationality');
+    if (!getVal('email')) errors.push('Step 1: Enter email address');
+    if (!getVal('phonePrimary')) errors.push('Step 1: Enter primary phone number');
+    if (!getVal('docNumber')) errors.push('Step 2: Enter passport document number');
+    if (!getVal('dateOfIssue')) errors.push('Step 2: Enter passport date of issue');
+    if (!getVal('expiryDate')) errors.push('Step 2: Enter passport expiry date');
+    if (!getVal('embassyLocation')) errors.push('Step 4: Select embassy / consulate location');
+    if (!getVal('tripPurpose')) errors.push('Step 4: Enter purpose of trip');
+
+    const passportUploaded = !!(document.getElementById('fileInput')?.files?.length) || document.getElementById('docInputPassport')?.files?.length;
+    if (!passportUploaded) errors.push('Step 5: Upload passport photograph');
+
+    const visaDocs = VISA_DOCS[visaType] || VISA_DOCS.Other || [];
+    visaDocs.forEach((d) => {
+      const docIds = Object.keys(window.docFiles || {}).filter((k) => k.startsWith(`visa-${d.id}-`));
+      let hasFiles = docIds.some((id) => (window.docFiles[id]?.length || 0) > 0);
+      const rows = document.querySelectorAll(`#doc-visa-specific-list [data-doc-id*="visa-${d.id}-"]`);
+      let isConfirmed = false;
+      rows.forEach((row) => {
+        const id = row.dataset?.docId;
+        if ((window.docFiles || {})[id]?.length > 0) hasFiles = true;
+        if (row.querySelector('.doc-check')?.checked) isConfirmed = true;
+      });
+      if (!hasFiles && !isConfirmed) {
+        errors.push(`Step 5: Provide or confirm "${d.label}" (required for ${VISA_TYPE_LABELS[visaType] || visaType})`);
+      }
+    });
+
+    return { valid: errors.length === 0, errors };
+  }
 
   // Build intake payload from form
   function buildIntakePayload() {
@@ -407,10 +543,9 @@
   // Final Submit -> Success (POST to intake API)
   document.querySelector('.btn-final-submit')?.addEventListener('click', async () => {
     const applicantToken = sessionStorage.getItem('visaintel_access_link_token');
-    if (!applicantToken) {
-      alert('Session expired. Please return to the access page and enter your token again.');
-      return;
-    }
+    if (!applicantToken) return;
+    const validation = validateSubmission();
+    if (!validation.valid) return;
     const btn = document.querySelector('.btn-final-submit');
     if (btn) { btn.disabled = true; btn.textContent = 'Submitting…'; }
     const apiBase = window.VISAINTEL_API_URL || '';
@@ -429,9 +564,8 @@
       } else {
         throw new Error(data.message || data.error || 'Submission failed');
       }
-    } catch (err) {
-      alert(err.message || 'Submission failed. Please try again.');
-    } finally {
+    } catch (_) {}
+    finally {
       if (btn) { btn.disabled = false; btn.textContent = 'Submit Application'; }
     }
   });
@@ -586,10 +720,17 @@
     Medical: [{ id: 'medicalReports', label: 'Medical Reports', desc: 'From Nigerian doctor' }, { id: 'hospitalLetter', label: 'Hospital Letter (U.S.)', desc: 'Estimated cost and appointment' }],
     Family: [{ id: 'invitationLetter', label: 'Invitation Letter', desc: 'From host in destination' }, { id: 'hotel', label: 'Accommodation', desc: 'Where you will stay' }],
     Transit: [{ id: 'destinationVisa', label: 'Destination Country Visa', desc: 'Valid visa for final destination' }, { id: 'onwardTicket', label: 'Onward Flight Ticket', desc: 'Proof of onward travel within transit window' }],
+    UK: [{ id: 'itinerary', label: 'Travel Plans', desc: 'Planned itinerary and accommodation' }, { id: 'proofOfFunds', label: 'Proof of Funds', desc: 'Bank statements showing sufficient funds' }, { id: 'employmentLetter', label: 'Employment Letter', desc: 'From employer confirming leave and return' }],
+    'UK-Visitor': [{ id: 'itinerary', label: 'Travel Plans', desc: 'Planned itinerary and accommodation' }, { id: 'proofOfFunds', label: 'Proof of Funds', desc: 'Bank statements showing sufficient funds' }, { id: 'employmentLetter', label: 'Employment Letter', desc: 'From employer confirming leave and return' }],
     Other: [],
   };
 
-  const VISA_TYPE_LABELS = { B2: 'Tourism (B2)', B1: 'Business Visit (B1)', 'B1-Conference': 'Conference (B1)', 'B1-Sports': 'Sports / Athletes (B1 or P)', F1: 'Student (F-1 / M-1)', H1B: 'Work (H-1B)', L1: 'Intracompany Transfer (L-1)', O1: 'Extraordinary Ability (O-1)', Medical: 'Medical', Family: 'Family', Transit: 'Transit', Other: 'Other' };
+  const VISA_TYPE_LABELS = { B2: 'Tourism (B2)', B1: 'Business Visit (B1)', 'B1-Conference': 'Conference (B1)', 'B1-Sports': 'Sports / Athletes (B1 or P)', F1: 'Student (F-1 / M-1)', H1B: 'Work (H-1B)', L1: 'Intracompany Transfer (L-1)', O1: 'Extraordinary Ability (O-1)', Medical: 'Medical', Family: 'Family', Transit: 'Transit', UK: 'UK Standard Visitor', Other: 'Other' };
+  if (window.VISAINTEL_DESTINATIONS) {
+    window.VISAINTEL_DESTINATIONS.list.forEach((c) => {
+      c.visaTypes.forEach((v) => { if (!VISA_TYPE_LABELS[v.value]) VISA_TYPE_LABELS[v.value] = v.label; });
+    });
+  }
 
   function renderVisaSpecificDocs() {
     const visaType = document.querySelector('[data-review="visaType"]')?.value || document.getElementById('visaTypeSelect')?.value || '';
@@ -1041,10 +1182,10 @@
       const val = this.dataset.val;
       const siblings = this.closest('div')?.querySelectorAll(`[data-q="${q}"]`);
       siblings?.forEach((b) => {
-        b.classList.remove('bg-primary', 'text-background-dark');
+        b.classList.remove('bg-primary', 'text-white');
         b.classList.add('border', 'border-primary/30');
         if (b.dataset.val === val) {
-          b.classList.add('bg-primary', 'text-background-dark');
+          b.classList.add('bg-primary', 'text-white');
           b.classList.remove('border');
         }
       });
@@ -1057,9 +1198,74 @@
       if (typeof sessionStorage !== 'undefined') {
         sessionStorage.setItem('visaintel_assessment_draft', JSON.stringify({ step: currentStep, savedAt: new Date().toISOString() }));
       }
-      alert('Draft saved.');
     });
   });
+
+  // Populate destination country + visa type from shared config; filter visa types by selected country
+  function initDestinationSelects() {
+    const cfg = window.VISAINTEL_DESTINATIONS;
+    if (!cfg) return;
+    const countrySelect = document.getElementById('destinationCountrySelect') || document.querySelector('[data-review="destinationCountry"]');
+    const visaSelect = document.getElementById('visaTypeSelect');
+    if (!countrySelect || !visaSelect) return;
+
+    countrySelect.innerHTML = '<option value="">Select country</option>' +
+      cfg.list.map((c) => `<option value="${c.name}">${c.name}</option>`).join('');
+
+    function updateVisaTypes() {
+      const formValue = countrySelect.value?.trim();
+      const code = cfg.formValueToCode(formValue) || formValue;
+      visaSelect.innerHTML = '<option value="">Select visa type</option>';
+      if (!formValue) {
+        visaSelect.options[0].text = 'Select country first';
+        return;
+      }
+      visaSelect.options[0].text = 'Select visa type';
+      cfg.getVisaTypesForCountry(code).forEach((v) => {
+        const opt = document.createElement('option');
+        opt.value = v.value;
+        opt.textContent = v.label;
+        visaSelect.appendChild(opt);
+      });
+    }
+
+    countrySelect.addEventListener('change', () => {
+      updateVisaTypes();
+      updateDestinationHeader();
+    });
+    visaSelect.addEventListener('change', updateDestinationHeader);
+    updateVisaTypes();
+  }
+  initDestinationSelects();
+
+  // Pre-fill Step 4 from access link params so header reflects destination
+  const storedCountry = sessionStorage.getItem('visaintel_destination_country');
+  const storedVisaType = sessionStorage.getItem('visaintel_visa_type');
+  const cfg = window.VISAINTEL_DESTINATIONS;
+  if (storedCountry) {
+    const destSelect = document.getElementById('destinationCountrySelect') || document.querySelector('[data-review="destinationCountry"]');
+    if (destSelect && cfg) {
+      const target = cfg.codeToFormValue(storedCountry);
+      const match = Array.from(destSelect.options).find((o) => o.value === target);
+      if (match) {
+        destSelect.value = match.value;
+        const visaSelect = document.getElementById('visaTypeSelect');
+        if (visaSelect) {
+          const code = cfg.formValueToCode(target);
+          visaSelect.innerHTML = '<option value="">Select visa type</option>' +
+            cfg.getVisaTypesForCountry(code).map((v) => `<option value="${v.value}">${v.label}</option>`).join('');
+          if (storedVisaType && visaSelect.querySelector(`option[value="${storedVisaType}"]`)) {
+            visaSelect.value = storedVisaType;
+          }
+        }
+      }
+    }
+  } else if (storedVisaType) {
+    const visaSelect = document.getElementById('visaTypeSelect');
+    if (visaSelect && visaSelect.querySelector(`option[value="${storedVisaType}"]`)) {
+      visaSelect.value = storedVisaType;
+    }
+  }
 
   // Init
   goToStep(1);

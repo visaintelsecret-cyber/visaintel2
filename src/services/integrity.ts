@@ -113,12 +113,15 @@ export async function computeIntegrity(caseId: string): Promise<IntegrityResult>
   const timelinePenalty = timelineConsistent ? 0 : 10;
   const totalScore = Math.max(0, Math.min(100, completenessPercent - timelinePenalty));
 
+  const hasDs160Structure = !!(data.identity as Record<string, unknown>)?.raw;
+  const minCompleteness = hasDs160Structure ? 80 : 95;
+
   return {
     totalScore,
     completenessPercent,
     documentCompleteness,
     timelineConsistent,
     breakdown,
-    canScore: completenessPercent >= 95,
+    canScore: completenessPercent >= minCompleteness,
   };
 }

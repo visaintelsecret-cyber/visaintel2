@@ -218,7 +218,13 @@ router.post(
     throw new AppError(401, reason, "UNAUTHORIZED");
   }
 
-  res.json({ valid: true, caseId: result.caseId, expiresAt: result.expiresAt });
+  res.json({
+    valid: true,
+    caseId: result.caseId,
+    expiresAt: result.expiresAt,
+    country: result.country ?? undefined,
+    visaType: result.visaType ?? undefined,
+  });
 });
 
 router.post(

@@ -463,6 +463,16 @@
   margin-bottom: 1rem;
   color: #0f172a;
 }
+.embassy-count { font-weight: 500; color: #64748b; font-size: 0.8125rem; }
+.text-red { color: #dc2626; }
+.text-amber { color: #f59e0b; }
+.text-green { color: #16a34a; }
+.embassy-table-wrap { overflow-x: auto; max-height: 200px; overflow-y: auto; }
+.embassy-table { width: 100%; border-collapse: collapse; font-size: 0.8125rem; }
+.embassy-table th, .embassy-table td { padding: 0.5rem 0.75rem; text-align: left; border-bottom: 1px solid #e2e8f0; }
+.embassy-table th { font-weight: 600; color: #64748b; }
+.embassy-list-section { margin-top: 1rem; }
+
 .mission-bar {
   display: grid;
   grid-template-columns: 1fr 120px 80px;

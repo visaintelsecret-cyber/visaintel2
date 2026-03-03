@@ -19,7 +19,7 @@
     });
   }
 
-  const apiBase = window.VISAINTEL_API_URL || 'http://localhost:3000';
+  const apiBase = window.VISAINTEL_API_URL || '';
 
   function authHeaders() {
     const t = localStorage.getItem('visaintel_access_token');
@@ -107,11 +107,45 @@
     localStorage.removeItem(TOKEN_STORAGE_KEY);
   }
 
-  function buildShortlinkUrl(token, expiresAt) {
+  function buildShortlinkUrl(token, expiresAt, country, visaType) {
     const base = window.location.origin + '/access-cust/';
     const params = new URLSearchParams({ token, expires: expiresAt });
+    if (country) params.set('country', country);
+    if (visaType) params.set('visaType', visaType);
     return `${base}?${params.toString()}`;
   }
+
+  // Populate country + visa type from shared config; filter visa types by selected country
+  function initDestinationSelects() {
+    const cfg = window.VISAINTEL_DESTINATIONS;
+    if (!cfg) return;
+    const countrySelect = document.getElementById('linkCountry');
+    const visaSelect = document.getElementById('linkVisaType');
+    if (!countrySelect || !visaSelect) return;
+
+    countrySelect.innerHTML = '<option value="">Select country</option>' +
+      cfg.getCountries().map((c) => `<option value="${c.code}">${c.name}</option>`).join('');
+
+    function updateVisaTypes() {
+      const code = countrySelect.value?.trim();
+      visaSelect.innerHTML = '<option value="">Select visa type</option>';
+      if (!code) {
+        visaSelect.options[0].text = 'Select country first';
+        return;
+      }
+      visaSelect.options[0].text = 'Select visa type';
+      cfg.getVisaTypesForCountry(code).forEach((v) => {
+        const opt = document.createElement('option');
+        opt.value = v.value;
+        opt.textContent = v.label;
+        visaSelect.appendChild(opt);
+      });
+    }
+
+    countrySelect.addEventListener('change', updateVisaTypes);
+    updateVisaTypes();
+  }
+  initDestinationSelects();
 
   function showToast(msg, isError) {
     const existing = document.getElementById('access-toast');
@@ -173,7 +207,7 @@
       const authId = sid.slice(0, 3) + '-' + sid.slice(3, 6).toUpperCase();
       const hasToken = !!tokenVal;
       return `
-        <tr data-id="${link.id}" data-token="${escapeHtml(tokenVal)}" data-expires="${escapeHtml(expiresVal)}">
+        <tr data-id="${link.id}" data-token="${escapeHtml(tokenVal)}" data-expires="${escapeHtml(expiresVal)}" data-country="${escapeHtml(link.country || '')}" data-visatype="${escapeHtml(link.visaType || '')}">
           <td><span class="recipient-name">${escapeHtml(link.recipientName)}</span><span class="auth-id">auth_id: ${authId}</span></td>
           <td class="token">${escapeHtml(link.tokenPreview || link.token || '—')}</td>
           <td class="expires ${exp.cls}">${exp.text}</td>
@@ -192,8 +226,10 @@
         const row = btn.closest('tr');
         const tokenVal = row?.dataset?.token;
         const expiresVal = row?.dataset?.expires;
+        const countryVal = row?.dataset?.country || '';
+        const visaVal = row?.dataset?.visatype || '';
         if (tokenVal) {
-          const fullUrl = buildShortlinkUrl(tokenVal, expiresVal || '');
+          const fullUrl = buildShortlinkUrl(tokenVal, expiresVal || '', countryVal, visaVal);
           navigator.clipboard.writeText(fullUrl).then(() => showToast('Full URL copied to clipboard'));
         } else {
           showToast('URL not available. Link was created before this update.', true);
@@ -236,7 +272,9 @@
   const btnGenerate = document.querySelector('.generate-card .btn-primary, .btn-primary');
   if (btnGenerate) {
     btnGenerate.addEventListener('click', async () => {
-      const recipient = (document.querySelector('.generate-card .form-input, .form-input') || {}).value?.trim();
+      const recipient = (document.getElementById('recipientName') || document.querySelector('.generate-card .form-input'))?.value?.trim();
+      const country = document.getElementById('linkCountry')?.value?.trim() || '';
+      const visaType = document.getElementById('linkVisaType')?.value?.trim() || '';
       const expirationSelect = document.querySelector('.generate-card .expiration-hours, .expiration-hours');
       const expiresInHours = parseInt(expirationSelect?.value || '168', 10);
 
@@ -260,7 +298,7 @@
         lastGeneratedToken = data.token;
         const fullToken = data.token;
         const newExpiresAt = data.expiresAt || new Date(Date.now() + (data.expiresIn || expiresInHours) * 3600000).toISOString();
-        lastGeneratedShortlink = buildShortlinkUrl(fullToken, newExpiresAt);
+        lastGeneratedShortlink = buildShortlinkUrl(fullToken, newExpiresAt, country, visaType);
         const preview = fullToken ? `auth_lnk_${fullToken.slice(9, 13)}...${fullToken.slice(-4)}` : '—';
         const newLink = {
           id: data.id,
@@ -269,6 +307,8 @@
           tokenPreview: preview,
           expiresAt: newExpiresAt,
           status: 'active',
+          country,
+          visaType,
         };
         saveTokenToStorage(newLink.id, fullToken, newExpiresAt);
 
@@ -282,6 +322,8 @@
         const tr = document.createElement('tr');
         tr.dataset.id = newLink.id;
         tr.dataset.token = newLink.token || '';
+        tr.dataset.country = newLink.country || '';
+        tr.dataset.visatype = newLink.visaType || '';
         tr.innerHTML = `
           <td><span class="recipient-name">${escapeHtml(newLink.recipientName)}</span><span class="auth-id">auth_id: ${authId}</span></td>
           <td class="token">${escapeHtml(newLink.tokenPreview)}</td>
@@ -294,7 +336,7 @@
           </td>
         `;
         tr.querySelector('.copy-url-btn')?.addEventListener('click', () => {
-          const url = buildShortlinkUrl(newLink.token, newLink.expiresAt);
+          const url = buildShortlinkUrl(newLink.token, newLink.expiresAt, newLink.country, newLink.visaType);
           if (url) navigator.clipboard.writeText(url).then(() => showToast('Full URL copied to clipboard'));
         });
         tr.querySelector('.copy-token-btn')?.addEventListener('click', () => {
@@ -312,7 +354,7 @@
         });
         tbody?.insertBefore(tr, firstRow);
 
-        (document.querySelector('.generate-card .form-input, .form-input') || {}).value = '';
+        (document.getElementById('recipientName') || document.querySelector('.generate-card .form-input'))?.value && ((document.getElementById('recipientName') || document.querySelector('.generate-card .form-input')).value = '');
         showToast('Secure access link generated');
       } catch (err) {
         showToast(err.message || 'Failed to generate link', true);

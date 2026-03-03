@@ -79,6 +79,11 @@ export async function getDecryptedKey(id: string): Promise<string | null> {
 
 /** Get first decrypted key for a provider (e.g. for AI contextual analysis). */
 export async function getFirstDecryptedKey(provider: ApiKeyProvider): Promise<string | null> {
+  // Env fallback for local dev (OPENAI_API_KEY in .env — never commit)
+  if (provider === "openai") {
+    const envKey = process.env.OPENAI_API_KEY?.trim();
+    if (envKey) return envKey;
+  }
   const result = await query<{ id: string; encrypted_key: Buffer }>(
     `SELECT id, encrypted_key FROM api_keys WHERE provider = $1 ORDER BY created_at DESC LIMIT 1`,
     [provider]

@@ -4,7 +4,7 @@
  */
 
 (function () {
-  const apiBase = window.VISAINTEL_API_URL || 'http://localhost:3000';
+  const apiBase = window.VISAINTEL_API_URL || '';
 
   const tokenInput = document.getElementById('tokenInput');
   const tokenError = document.getElementById('tokenError');
@@ -18,13 +18,62 @@
   let expiresAt = null;
   let countdownInterval = null;
 
-  // Parse token and expires from URL (?token=xxx&expires=ISO8601)
+  // Apply country-specific theme (flag, name, colors) from URL param
+  function updateCountryTheme() {
+    const { country } = getParamsFromUrl();
+    const destCfg = window.VISAINTEL_DESTINATIONS;
+    const code = destCfg ? (destCfg.formValueToCode(country) || country) : country;
+    const bannerStyle = destCfg?.getBannerStyle(code) || { bannerColor: '#1e3a5f', bannerColorDark: '#152a45', flagEmoji: '🌍', logoText: '' };
+    const accent = bannerStyle.bannerColor || '#1e3a5f';
+    const dark = bannerStyle.bannerColorDark || accent;
+
+    document.documentElement.style.setProperty('--country-accent', accent);
+    document.documentElement.style.setProperty('--country-accent-dark', dark);
+    const m = accent.match(/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i);
+    if (m) {
+      const r = parseInt(m[1], 16), g = parseInt(m[2], 16), b = parseInt(m[3], 16);
+      const lum = (r * 0.299 + g * 0.587 + b * 0.114) / 255;
+      document.documentElement.style.setProperty('--country-accent-text', lum > 0.6 ? '#1e293b' : '#fff');
+    } else {
+      document.documentElement.style.setProperty('--country-accent-text', '#fff');
+    }
+    if (m) {
+      const r = parseInt(m[1], 16), g = parseInt(m[2], 16), b = parseInt(m[3], 16);
+      document.documentElement.style.setProperty('--country-accent-20', `rgba(${r},${g},${b},0.2)`);
+      document.documentElement.style.setProperty('--country-accent-40', `rgba(${r},${g},${b},0.4)`);
+    } else {
+      document.documentElement.style.setProperty('--country-accent-20', 'rgba(30,58,95,0.2)');
+      document.documentElement.style.setProperty('--country-accent-40', 'rgba(30,58,95,0.4)');
+    }
+
+    const brandName = document.getElementById('brandName');
+    const brandTagline = document.getElementById('brandTagline');
+    const brandFlag = document.getElementById('brandFlag');
+    if (brandName && destCfg && code) {
+      const displayName = destCfg.getCountryNameForDisplay(code);
+      brandName.textContent = displayName || 'Visaintel';
+    } else if (brandName) {
+      brandName.textContent = 'Visaintel';
+    }
+    if (brandTagline) brandTagline.textContent = 'Secure Access Terminal';
+    if (brandFlag) {
+      if (bannerStyle.flagUrl) {
+        brandFlag.innerHTML = `<img src="${bannerStyle.flagUrl}" alt="" class="brand-flag-img" loading="lazy">`;
+      } else {
+        brandFlag.innerHTML = `<span class="brand-flag-emoji">${bannerStyle.flagEmoji}</span>`;
+      }
+    }
+  }
+
+  // Parse token, expires, country, visaType from URL (?token=xxx&expires=ISO8601&country=UK&visaType=B1)
   function getParamsFromUrl() {
     const params = new URLSearchParams(window.location.search);
     const hash = window.location.hash ? new URLSearchParams(window.location.hash.slice(1)) : null;
     const token = params.get('token') || (hash && hash.get('token')) || '';
     const expires = params.get('expires') || (hash && hash.get('expires')) || '';
-    return { token, expires };
+    const country = params.get('country') || (hash && hash.get('country')) || '';
+    const visaType = params.get('visaType') || (hash && hash.get('visaType')) || '';
+    return { token, expires, country, visaType };
   }
 
   // Generate session ID (SI-XXXX-XXX-XXXX)
@@ -86,7 +135,6 @@
         countdownInterval = null;
       }
       btnInit.disabled = true;
-      showError('Link has expired.');
       return;
     }
     const h = Math.floor(diff / 3600000);
@@ -95,12 +143,6 @@
     countHours.textContent = String(h).padStart(2, '0');
     countMinutes.textContent = String(m).padStart(2, '0');
     countSeconds.textContent = String(s).padStart(2, '0');
-  }
-
-  function showError(msg) {
-    tokenError.textContent = msg;
-    tokenError.hidden = false;
-    tokenInput.classList.add('error');
   }
 
   function clearError() {
@@ -123,27 +165,42 @@
   if (btnInit) {
     btnInit.addEventListener('click', async () => {
       const token = tokenInput?.value?.trim();
-      if (!token) {
-        showError('Please enter your access token.');
-        return;
-      }
+      if (!token) return;
       clearError();
       btnInit.disabled = true;
       try {
         const result = await validateToken(token);
         if (!result.valid) {
-          showError(result.error || 'Invalid token');
           btnInit.disabled = false;
           return;
         }
-        // Store token for assessment page
+        // Store token and destination for assessment page (session + localStorage for persistence)
+        const urlParams = getParamsFromUrl();
+        const country = result.country || urlParams.country;
+        const visaType = result.visaType || urlParams.visaType;
         sessionStorage.setItem('visaintel_access_link_token', token);
         sessionStorage.setItem('visaintel_access_link_expires', result.expiresAt || '');
         sessionStorage.setItem('visaintel_access_link_id', result.linkId || '');
-        // Redirect to customer assessment
-        window.location.href = '/assessment-cust/';
-      } catch (err) {
-        showError('Connection error. Please try again.');
+        if (country) {
+          sessionStorage.setItem('visaintel_destination_country', country);
+          localStorage.setItem('visaintel_destination_country', country);
+        }
+        if (visaType) {
+          sessionStorage.setItem('visaintel_visa_type', visaType);
+          localStorage.setItem('visaintel_visa_type', visaType);
+        }
+        if (result.expiresAt) {
+          localStorage.setItem('visaintel_access_link_token', token);
+          localStorage.setItem('visaintel_access_link_expires', result.expiresAt);
+        }
+        // Redirect to DS-160 form with params in URL (permanent, survives tab close)
+        const formUrl = new URL('/ds160-form/', window.location.origin);
+        formUrl.searchParams.set('token', token);
+        if (country) formUrl.searchParams.set('country', country);
+        if (visaType) formUrl.searchParams.set('visaType', visaType);
+        if (result.expiresAt) formUrl.searchParams.set('expires', result.expiresAt);
+        window.location.href = formUrl.toString();
+      } catch (_) {
         btnInit.disabled = false;
       }
     });
@@ -157,8 +214,10 @@
     countdownInterval = setInterval(updateCountdown, 1000);
   }
 
-  // On load: pre-fill from URL, start countdown immediately when token+expires present
+  // On load: apply country theme, pre-fill from URL, start countdown
+  // Never auto-redirect — user must see the login page and countdown, then click to proceed
   (async function init() {
+    updateCountryTheme();
     const { token: urlToken, expires: urlExpires } = getParamsFromUrl();
 
     if (urlToken && tokenInput) {
@@ -166,7 +225,7 @@
       tokenInput.type = 'password';
       clearError();
 
-      // If expires in URL: start countdown immediately (session opens right away)
+      // If expires in URL: start countdown immediately so user sees remaining time
       let parsedExpires = null;
       if (urlExpires) {
         try {
@@ -179,20 +238,40 @@
         startCountdown(parsedExpires.toISOString());
       }
 
-      // Validate in background (or get expires if not in URL)
+      // Validate in background to get expiresAt for countdown; do NOT auto-redirect
       btnInit.disabled = true;
       try {
         const result = await validateToken(urlToken);
         if (result.valid) {
           if (!expiresAt && result.expiresAt) startCountdown(result.expiresAt);
           else if (result.expiresAt) expiresAt = result.expiresAt;
+          // Store session data for when user clicks — user must click to proceed
+          const urlParams = getParamsFromUrl();
+          const country = result.country || urlParams.country;
+          const visaType = result.visaType || urlParams.visaType;
+          sessionStorage.setItem('visaintel_access_link_token', urlToken);
+          sessionStorage.setItem('visaintel_access_link_expires', result.expiresAt || '');
+          sessionStorage.setItem('visaintel_access_link_id', result.linkId || '');
+          if (country) {
+            sessionStorage.setItem('visaintel_destination_country', country);
+            localStorage.setItem('visaintel_destination_country', country);
+          }
+          if (visaType) {
+            sessionStorage.setItem('visaintel_visa_type', visaType);
+            localStorage.setItem('visaintel_visa_type', visaType);
+          }
+          if (result.expiresAt) {
+            localStorage.setItem('visaintel_access_link_token', urlToken);
+            localStorage.setItem('visaintel_access_link_expires', result.expiresAt);
+          }
+          // Re-enable button so user can view countdown and click to proceed
+          btnInit.disabled = false;
         } else {
-          showError(result.error || 'Invalid token');
+          btnInit.disabled = false;
         }
       } catch (_) {
-        if (!expiresAt) showError('Could not verify token.');
+        btnInit.disabled = false;
       }
-      btnInit.disabled = false;
     } else {
       updateCountdown();
     }

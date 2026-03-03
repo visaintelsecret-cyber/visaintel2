@@ -5,6 +5,7 @@
  */
 
 import { getFirstDecryptedKey } from "./apiKey.js";
+import { logger } from "../lib/logger.js";
 
 export interface AdvisoryContext {
   subScores: Record<string, number>;
@@ -106,7 +107,7 @@ export async function fetchOpenAIAdvisory(ctx: AdvisoryContext): Promise<OpenAIA
 
     if (!res.ok) {
       const errBody = await res.text();
-      console.warn("[openaiAdvisory] API error:", res.status, errBody.slice(0, 200));
+      logger.warn("OpenAI API error", { status: res.status, body: errBody.slice(0, 200) });
       return null;
     }
 
@@ -118,9 +119,7 @@ export async function fetchOpenAIAdvisory(ctx: AdvisoryContext): Promise<OpenAIA
     return validate(parsed);
   } catch (err) {
     clearTimeout(timeout);
-    if (err instanceof Error) {
-      console.warn("[openaiAdvisory] Request failed:", err.message);
-    }
+    if (err instanceof Error) logger.warn("OpenAI request failed", { message: err.message });
     return null;
   }
 }

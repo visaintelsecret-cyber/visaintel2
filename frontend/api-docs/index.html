@@ -23,9 +23,9 @@
         </div>
       </div>
       <nav class="header-nav">
-        <a href="/api-docs/" class="nav-link active">Documentation</a>
-        <a href="/api-docs/#reference" class="nav-link">API Reference</a>
-        <a href="/api-docs/#changelog" class="nav-link">Changelog</a>
+        <a href="/api-docs/#intro" class="nav-link">Documentation</a>
+        <a href="/api-docs/#list-assessments" class="nav-link">API Reference</a>
+        <a href="/api-docs/#errors" class="nav-link">Errors</a>
       </nav>
     </div>
     <div class="header-right">
@@ -33,7 +33,7 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <input type="search" class="search-input" placeholder="Search docs... (Cmd+K)">
       </div>
-      <a href="/api-config/" class="btn-api-key">Get API Key</a>
+      <a href="/login-access/" class="btn-api-key">Log in</a>
     </div>
   </header>
 
@@ -42,7 +42,7 @@
       <nav class="sidebar-nav">
         <div class="nav-section">
           <div class="nav-section-title">FOUNDATION</div>
-          <a href="#intro" class="nav-item active">Introduction</a>
+          <a href="#intro" class="nav-item">Introduction</a>
           <a href="#auth" class="nav-item">Authentication</a>
           <a href="#rate-limits" class="nav-item">Rate Limits</a>
         </div>
@@ -69,59 +69,101 @@
       </nav>
     </aside>
 
-    <main class="main-content">
-      <div class="breadcrumbs">ENDPOINTS / ASSESSMENTS</div>
-      <div class="endpoint-def">
-        <span class="method-badge get">GET</span>
-        <code class="endpoint-path">/api/cases</code>
-      </div>
-      <h1 class="endpoint-title">List Risk Assessments</h1>
-      <p class="endpoint-desc">Retrieve a paginated list of all active immigration risk assessments within your institutional scope. This endpoint provides real-time access to the latest intelligence scores and status updates.</p>
+    <main class="main-content" id="mainScroll">
+      <section id="intro" class="doc-section doc-section-block">
+        <h1 class="endpoint-title">Introduction</h1>
+        <p class="endpoint-desc">The Visaintel API provides AI-powered immigration risk intelligence. Use it to retrieve assessments, scores, advisories, and manage cases within your institutional scope. All endpoints (except auth and public validation) require a Bearer token from staff login.</p>
+        <p class="endpoint-desc"><strong>Base URL:</strong> <code>http://localhost:3000</code> (or your deployment URL)</p>
+      </section>
 
-      <section class="doc-section">
-        <h2 class="section-title"><span class="section-icon">≡</span> Request Parameters</h2>
+      <section id="auth" class="doc-section doc-section-block">
+        <h1 class="endpoint-title">Authentication</h1>
+        <p class="endpoint-desc">Staff authenticate via <code>POST /api/auth/login</code> with email and password. The response includes <code>accessToken</code> and <code>refreshToken</code>. Include the access token in the <code>Authorization: Bearer &lt;token&gt;</code> header for protected endpoints.</p>
+        <div class="endpoint-def"><span class="method-badge post">POST</span><code class="endpoint-path">/api/auth/login</code></div>
+      </section>
+
+      <section id="rate-limits" class="doc-section doc-section-block">
+        <h1 class="endpoint-title">Rate Limits</h1>
+        <p class="endpoint-desc">Requests are rate-limited per IP. Health and metrics endpoints are excluded. Exceeding the limit returns 429 Too Many Requests.</p>
+      </section>
+
+      <section id="list-assessments" class="doc-section doc-section-block">
+        <div class="breadcrumbs">ENDPOINTS / ASSESSMENTS</div>
+        <div class="endpoint-def">
+          <span class="method-badge get">GET</span>
+          <code class="endpoint-path">/api/cases</code>
+        </div>
+        <h1 class="endpoint-title">List Risk Assessments</h1>
+        <p class="endpoint-desc">Retrieve a paginated list of all active immigration risk assessments within your institutional scope.</p>
+        <h2 class="section-title">Request Parameters</h2>
         <table class="params-table">
-          <thead>
-            <tr>
-              <th>Parameter</th>
-              <th>Type</th>
-              <th>Description</th>
-            </tr>
-          </thead>
+          <thead><tr><th>Parameter</th><th>Type</th><th>Description</th></tr></thead>
           <tbody>
-            <tr>
-              <td><code>status</code></td>
-              <td><span class="type-optional">optional</span> string</td>
-              <td>Filter by case status: intake_pending, scoring_complete, heightened_review, outcome_logged</td>
-            </tr>
-            <tr>
-              <td><code>withSummary</code></td>
-              <td><span class="type-optional">optional</span> string</td>
-              <td>Include applicant summary from intake. Values: 'true', 'false'</td>
-            </tr>
-            <tr>
-              <td><code>limit</code></td>
-              <td><span class="type-optional">optional</span> integer</td>
-              <td>Maximum records to return. Default: 100</td>
-            </tr>
+            <tr><td><code>status</code></td><td><span class="type-optional">optional</span> string</td><td>Filter by case status</td></tr>
+            <tr><td><code>withSummary</code></td><td><span class="type-optional">optional</span> string</td><td>'true' to include applicant summary</td></tr>
+            <tr><td><code>limit</code></td><td><span class="type-optional">optional</span> integer</td><td>Max records. Default: 100</td></tr>
           </tbody>
         </table>
       </section>
 
-      <section class="doc-section">
-        <h2 class="section-title"><span class="section-icon">{ }</span> Response Attributes</h2>
-        <div class="response-attrs">
-          <div class="attr-row">
-            <code>cases</code>
-            <span class="attr-type">array</span>
-            <span>List of assessment objects with id, status, applicantName, destinationCountry, visaType, created_at</span>
-          </div>
-          <div class="attr-row">
-            <code>status</code>
-            <span class="attr-type">string</span>
-            <span>Case lifecycle status</span>
-          </div>
-        </div>
+      <section id="create-profile" class="doc-section doc-section-block">
+        <div class="breadcrumbs">ENDPOINTS / ASSESSMENTS</div>
+        <div class="endpoint-def"><span class="method-badge post">POST</span><code class="endpoint-path">/api/cases</code></div>
+        <h1 class="endpoint-title">Create Risk Profile</h1>
+        <p class="endpoint-desc">Create a new case. Returns case id and status. Intake is submitted separately via <code>POST /api/intake/submit</code> with applicant token.</p>
+      </section>
+
+      <section id="retrieve-scoring" class="doc-section doc-section-block">
+        <div class="breadcrumbs">ENDPOINTS / ASSESSMENTS</div>
+        <div class="endpoint-def"><span class="method-badge get">GET</span><code class="endpoint-path">/api/cases/{id}/score</code></div>
+        <h1 class="endpoint-title">Retrieve Scoring</h1>
+        <p class="endpoint-desc">Get intelligence score, risk tier, and indicators for a case. Requires case id in path.</p>
+      </section>
+
+      <section id="tokens" class="doc-section doc-section-block">
+        <h1 class="endpoint-title">Tokens</h1>
+        <p class="endpoint-desc"><strong>Access links:</strong> <code>POST /api/access-links/validate</code> (validate token), <code>POST /api/access-links/generate</code> (generate link, staff auth).</p>
+        <p class="endpoint-desc"><strong>Applicant tokens:</strong> <code>POST /api/applicant-tokens/generate</code> — generates a token for applicants to submit intake.</p>
+      </section>
+
+      <section id="reports" class="doc-section doc-section-block">
+        <h1 class="endpoint-title">Reports</h1>
+        <p class="endpoint-desc"><code>GET /api/cases/{id}/full</code> — full case report with intake and scoring. <code>GET /api/cases/{id}/alternatives</code> — AI-suggested visa alternatives. <code>POST /api/cases/{id}/outcome</code> — log embassy outcome.</p>
+      </section>
+
+      <section id="agencies" class="doc-section doc-section-block">
+        <h1 class="endpoint-title">Agencies & Analytics</h1>
+        <p class="endpoint-desc">Staff analytics endpoints (Bearer token required):</p>
+        <ul class="doc-list">
+          <li><code>GET /api/analytics/refusal-trends</code> — refusal rates by country, visa type, period</li>
+          <li><code>GET /api/analytics/embassy-stats</code> — embassy case counts and refusal rates</li>
+          <li><code>GET /api/analytics/dashboard-kpis</code> — dashboard KPIs</li>
+          <li><code>GET /api/analytics/passport-corridors</code> — corridor success rates by passport nationality</li>
+          <li><code>GET /api/live-updates</code> — live ticker data</li>
+        </ul>
+      </section>
+
+      <section id="webhooks" class="doc-section doc-section-block">
+        <h1 class="endpoint-title">Webhooks</h1>
+        <p class="endpoint-desc">Configure webhook URL in API Config (admin). Events are POSTed to the configured URL. Rotate the secret via admin endpoints.</p>
+      </section>
+
+      <section id="sdks" class="doc-section doc-section-block">
+        <h1 class="endpoint-title">SDKs & Tools</h1>
+        <p class="endpoint-desc">OpenAPI spec: <code>GET /api/openapi.json</code>. Use with Swagger Codegen, OpenAPI Generator, or Postman.</p>
+      </section>
+
+      <section id="errors" class="doc-section doc-section-block">
+        <h1 class="endpoint-title">Error Codes</h1>
+        <table class="params-table">
+          <thead><tr><th>Code</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>401</code></td><td>Unauthorized — missing or invalid token</td></tr>
+            <tr><td><code>403</code></td><td>Forbidden — insufficient role</td></tr>
+            <tr><td><code>404</code></td><td>Not found</td></tr>
+            <tr><td><code>429</code></td><td>Rate limit exceeded</td></tr>
+          </tbody>
+        </table>
       </section>
     </main>
 

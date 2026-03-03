@@ -1,0 +1,93 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e4]:
+      - link "Contact Us" [ref=e5] [cursor=pointer]:
+        - /url: "#"
+      - text: "|"
+      - link "Help" [ref=e6] [cursor=pointer]:
+        - /url: "#"
+      - text: "|"
+      - link "Exit" [ref=e7] [cursor=pointer]:
+        - /url: "#"
+    - generic [ref=e8]:
+      - generic [ref=e11]:
+        - generic [ref=e12]: UK VISAS AND IMMIGRATION
+        - generic [ref=e13]: CONSULAR ELECTRONIC APPLICATION CENTER
+      - generic [ref=e15]:
+        - generic [ref=e16]: Select Tooltip Language
+        - combobox "Select Tooltip Language" [ref=e17]:
+          - option "ENGLISH" [selected]
+          - option "PORTUGUÊS (PORTUGUESE)"
+          - option "ESPAÑOL (SPANISH)"
+          - option "FRANÇAIS (FRENCH)"
+  - generic [ref=e19]:
+    - generic [ref=e20] [cursor=pointer]: COMPLETE
+    - generic [ref=e21] [cursor=pointer]: REVIEW
+    - generic [ref=e22] [cursor=pointer]: SIGN
+    - generic [ref=e23]: Application ID Q4Y4OEQ9
+  - generic [ref=e25]:
+    - generic [ref=e27]: United Kingdom — Visitor Visa
+    - generic [ref=e28]:
+      - generic [ref=e29]:
+        - paragraph [ref=e30]: Please record your Application ID in a safe and secure place.
+        - paragraph [ref=e31]: Your Application ID and the answer to the security question you choose on this page will be required to retrieve your application. If you do not have both of these, you will not be able to access your application.
+        - paragraph [ref=e32]:
+          - text: Select a security question from the drop down list and type your answer in the box below. Click "Continue" when you are finished.
+          - strong [ref=e33]: The first question and answer you choose must remain the same at all times—the application cannot proceed if you use a different question or answer later.
+        - paragraph [ref=e34]: You can also use your Application ID and the answer to your security question to retrieve your Confirmation Page or start a new application.
+        - paragraph [ref=e35]:
+          - text: If you do not complete your application within 30 days, your application will be deleted. You may download your application to your computer or upload a previously saved application.
+          - strong [ref=e36]: "NOTE:"
+          - text: Do not download your application to a shared or public computer.
+        - paragraph [ref=e37]:
+          - text: Electronically submitting your completed DS-160 is the
+          - strong [ref=e38]: FIRST STEP
+          - text: in the visa application process. The next step is to review the
+          - link "embassy" [ref=e39] [cursor=pointer]:
+            - /url: "#"
+          - text: or
+          - link "consulate" [ref=e40] [cursor=pointer]:
+            - /url: "#"
+          - text: website for instructions.
+        - generic [ref=e41]:
+          - generic [ref=e42]: Security Question
+          - combobox [ref=e43]:
+            - option "WHAT IS THE GIVEN NAME OF YOUR MOTHER'S MOTHER?" [selected]
+            - option "WHAT IS THE GIVEN NAME OF YOUR FATHER'S FATHER?"
+            - option "WHAT WAS THE NAME OF YOUR FIRST PET?"
+        - generic [ref=e44]:
+          - generic [ref=e45]: Answer
+          - textbox "Enter your answer" [ref=e46]
+        - generic [ref=e47]:
+          - generic [ref=e48]: Confirm your answer
+          - textbox "Re-enter your answer exactly as above" [ref=e49]
+        - paragraph [ref=e50]: Please enter your answer.
+        - generic [ref=e51]:
+          - button "Continue" [active] [ref=e52] [cursor=pointer]
+          - button "Cancel" [ref=e53] [cursor=pointer]
+      - generic [ref=e54]:
+        - generic [ref=e55]:
+          - text: UK VISAS AND IMMIGRATION
+          - text: UNITED KINGDOM
+        - generic [ref=e56]: "Your Application ID is:"
+        - generic [ref=e57]: Q4Y4OEQ9
+        - generic [ref=e58]: Date
+        - generic [ref=e59]: 27-SEP-2017
+        - link "Print Application ID" [ref=e60] [cursor=pointer]:
+          - /url: "#"
+  - contentinfo [ref=e61]:
+    - generic [ref=e62]: C
+    - generic [ref=e63]:
+      - paragraph [ref=e64]: This site is managed by Visaintel. External links to other Internet sites should not be construed as an endorsement of the views contained therein.
+      - generic [ref=e65]:
+        - link "Copyright Information" [ref=e66] [cursor=pointer]:
+          - /url: "#"
+        - link "Disclaimers" [ref=e67] [cursor=pointer]:
+          - /url: "#"
+        - link "Paperwork Reduction Act" [ref=e68] [cursor=pointer]:
+          - /url: "#"
+    - generic [ref=e69]: (28)
+```

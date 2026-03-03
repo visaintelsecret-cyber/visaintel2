@@ -135,7 +135,7 @@ export async function computeRiskScore(
     documentation: subScoreDocumentation(documents),
   };
 
-  const modelResult = await query<{ id: string; weight_structure: string; multiplier_set: string }>(
+  const modelResult = await query<{ id: string; weight_structure: string | object; multiplier_set: string | object }>(
     `SELECT id, weight_structure, multiplier_set FROM model_versions ORDER BY release_date DESC LIMIT 1`
   );
 
@@ -144,8 +144,12 @@ export async function computeRiskScore(
   }
 
   const model = modelResult.rows[0];
-  const weights = JSON.parse(model.weight_structure) as Record<string, number>;
-  const multipliers = JSON.parse(model.multiplier_set) as Record<string, number>;
+  const weights = (typeof model.weight_structure === "string"
+    ? JSON.parse(model.weight_structure)
+    : model.weight_structure) as Record<string, number>;
+  const multipliers = (typeof model.multiplier_set === "string"
+    ? JSON.parse(model.multiplier_set)
+    : model.multiplier_set) as Record<string, number>;
   const embassyMultiplier = multipliers[embassyCode] ?? multipliers["default"] ?? 1;
 
   const baseScore =

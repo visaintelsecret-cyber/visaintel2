@@ -1,0 +1,377 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e4]:
+      - link "Contact Us" [ref=e5] [cursor=pointer]:
+        - /url: "#"
+      - text: "|"
+      - link "Help" [ref=e6] [cursor=pointer]:
+        - /url: "#"
+      - text: "|"
+      - link "Exit" [ref=e7] [cursor=pointer]:
+        - /url: "#"
+    - generic [ref=e8]:
+      - generic [ref=e11]:
+        - generic [ref=e12]: U.S. DEPARTMENT of STATE
+        - generic [ref=e13]: CONSULAR ELECTRONIC APPLICATION CENTER
+      - generic [ref=e15]:
+        - generic [ref=e16]: Select Tooltip Language
+        - combobox "Select Tooltip Language" [ref=e17]:
+          - option "ENGLISH" [selected]
+          - option "PORTUGUÊS (PORTUGUESE)"
+          - option "ESPAÑOL (SPANISH)"
+          - option "FRANÇAIS (FRENCH)"
+  - generic [ref=e19]:
+    - generic [ref=e20] [cursor=pointer]: COMPLETE
+    - generic [ref=e21] [cursor=pointer]: REVIEW
+    - generic [ref=e22] [cursor=pointer]: SIGN
+    - generic [ref=e23]: Application ID Q5ZM21YE
+  - generic [ref=e25]:
+    - generic [ref=e26]:
+      - generic [ref=e27]: Visa Assessment
+      - generic [ref=e28]:
+        - generic [ref=e29]:
+          - text: Application ID
+          - strong [ref=e30]: Q5ZM21YE
+        - generic [ref=e31]: "OMB CONTROL NUMBER: 1405-0182"
+        - generic [ref=e32]: "FORM NUMBER: DS-160"
+        - generic [ref=e33]: "EXPIRATION DATE: 08/31/2017"
+        - generic [ref=e34]: "ESTIMATED BURDEN: 75 MIN"
+    - generic [ref=e35]:
+      - complementary [ref=e36]:
+        - generic [ref=e37] [cursor=pointer]: ✓ Getting Started
+        - generic [ref=e38] [cursor=pointer]: ► Personal
+        - generic [ref=e40] [cursor=pointer]: Personal 1
+        - generic [ref=e42] [cursor=pointer]: Personal 2
+        - generic [ref=e43] [cursor=pointer]: Address and Phone
+        - generic [ref=e44] [cursor=pointer]: Passport
+        - generic [ref=e45] [cursor=pointer]: Travel
+        - generic [ref=e46] [cursor=pointer]: Travel Companions
+        - generic [ref=e47] [cursor=pointer]: Previous Travel
+        - generic [ref=e48] [cursor=pointer]: Point of Contact
+        - generic [ref=e49] [cursor=pointer]: Family
+        - generic [ref=e50] [cursor=pointer]: Work / Education / Training
+        - generic [ref=e51] [cursor=pointer]: Security and Background
+        - generic [ref=e52]:
+          - strong [ref=e53]: "Help: Navigation Buttons"
+          - text: Click on the buttons above to access previously entered data.
+      - generic [ref=e54]:
+        - heading "Personal Information 1" [level=2] [ref=e55]
+        - paragraph [ref=e56]: "NOTE: Data on this page must match the information as it is written in your passport."
+        - generic [ref=e57]:
+          - generic [ref=e58]: Surnames
+          - textbox "(e.g., FERNANDEZ GARCIA)" [ref=e59]
+        - generic [ref=e60]:
+          - generic [ref=e61]: Given Names
+          - textbox "(e.g., JUAN MIGUEL)" [ref=e62]
+        - generic [ref=e63]:
+          - generic [ref=e64]: Full Name in Native Alphabet
+          - textbox [ref=e65]
+          - generic [ref=e66]:
+            - checkbox "Does Not Apply/Technology Not Available" [ref=e67]
+            - text: Does Not Apply/Technology Not Available
+        - generic [ref=e68]:
+          - generic [ref=e69]: "Q: Have you ever used other names (i.e., maiden, religious, professional, alias, etc.)?"
+          - generic [ref=e70]:
+            - generic [ref=e71] [cursor=pointer]:
+              - radio "Yes" [ref=e72]
+              - text: "Yes"
+            - generic [ref=e73] [cursor=pointer]:
+              - radio "No" [checked] [ref=e74]
+              - text: "No"
+        - generic [ref=e75]:
+          - generic [ref=e76]: "Q: Do you have a telecode that represents your name?"
+          - generic [ref=e77]:
+            - generic [ref=e78] [cursor=pointer]:
+              - radio "Yes" [ref=e79]
+              - text: "Yes"
+            - generic [ref=e80] [cursor=pointer]:
+              - radio "No" [checked] [ref=e81]
+              - text: "No"
+        - generic [ref=e82]:
+          - generic [ref=e83]: Sex
+          - generic [ref=e84]:
+            - radio "Male" [checked] [ref=e85]
+            - text: Male
+          - generic [ref=e86]:
+            - radio "Female" [ref=e87]
+            - text: Female
+        - generic [ref=e88]:
+          - generic [ref=e89]: Marital Status
+          - combobox [ref=e90]:
+            - option "-SELECT-" [selected]
+            - option "SINGLE"
+            - option "MARRIED"
+            - option "DIVORCED"
+            - option "WIDOWED"
+        - generic [ref=e91]:
+          - generic [ref=e92]: Date of Birth
+          - 'textbox "(Format: DD-MMM-YYYY)" [ref=e93]'
+        - generic [ref=e94]:
+          - generic [ref=e95]: City
+          - textbox [ref=e96]
+        - generic [ref=e97]:
+          - generic [ref=e98]: State/Province
+          - textbox [ref=e99]
+          - generic [ref=e100]:
+            - checkbox "Does Not Apply" [ref=e101]
+            - text: Does Not Apply
+        - generic [ref=e102]:
+          - generic [ref=e103]: Country/Region
+          - combobox [ref=e104]:
+            - option "-SELECT-" [selected]
+            - option "AFGHANISTAN"
+            - option "ALBANIA"
+            - option "ALGERIA"
+            - option "ANDORRA"
+            - option "ANGOLA"
+            - option "ANTIGUA AND BARBUDA"
+            - option "ARGENTINA"
+            - option "ARMENIA"
+            - option "AUSTRALIA"
+            - option "AUSTRIA"
+            - option "AZERBAIJAN"
+            - option "BAHAMAS"
+            - option "BAHRAIN"
+            - option "BANGLADESH"
+            - option "BARBADOS"
+            - option "BELARUS"
+            - option "BELGIUM"
+            - option "BELIZE"
+            - option "BENIN"
+            - option "BHUTAN"
+            - option "BOLIVIA"
+            - option "BOSNIA AND HERZEGOVINA"
+            - option "BOTSWANA"
+            - option "BRAZIL"
+            - option "BRUNEI"
+            - option "BULGARIA"
+            - option "BURKINA FASO"
+            - option "BURUNDI"
+            - option "CABO VERDE"
+            - option "CAMBODIA"
+            - option "CAMEROON"
+            - option "CANADA"
+            - option "CENTRAL AFRICAN REPUBLIC"
+            - option "CHAD"
+            - option "CHILE"
+            - option "CHINA"
+            - option "COLOMBIA"
+            - option "COMOROS"
+            - option "CONGO"
+            - option "CONGO (DEMOCRATIC REPUBLIC)"
+            - option "COSTA RICA"
+            - option "CÔTE D'IVOIRE"
+            - option "CROATIA"
+            - option "CUBA"
+            - option "CYPRUS"
+            - option "CZECH REPUBLIC"
+            - option "DENMARK"
+            - option "DJIBOUTI"
+            - option "DOMINICA"
+            - option "DOMINICAN REPUBLIC"
+            - option "ECUADOR"
+            - option "EGYPT"
+            - option "EL SALVADOR"
+            - option "EQUATORIAL GUINEA"
+            - option "ERITREA"
+            - option "ESTONIA"
+            - option "ESWATINI"
+            - option "ETHIOPIA"
+            - option "FIJI"
+            - option "FINLAND"
+            - option "FRANCE"
+            - option "GABON"
+            - option "GAMBIA"
+            - option "GEORGIA"
+            - option "GERMANY"
+            - option "GHANA"
+            - option "GREECE"
+            - option "GRENADA"
+            - option "GUATEMALA"
+            - option "GUINEA"
+            - option "GUINEA-BISSAU"
+            - option "GUYANA"
+            - option "HAITI"
+            - option "HONDURAS"
+            - option "HUNGARY"
+            - option "ICELAND"
+            - option "INDIA"
+            - option "INDONESIA"
+            - option "IRAN"
+            - option "IRAQ"
+            - option "IRELAND"
+            - option "ISRAEL"
+            - option "ITALY"
+            - option "JAMAICA"
+            - option "JAPAN"
+            - option "JORDAN"
+            - option "KAZAKHSTAN"
+            - option "KENYA"
+            - option "KIRIBATI"
+            - option "KUWAIT"
+            - option "KYRGYZSTAN"
+            - option "LAOS"
+            - option "LATVIA"
+            - option "LEBANON"
+            - option "LESOTHO"
+            - option "LIBERIA"
+            - option "LIBYA"
+            - option "LIECHTENSTEIN"
+            - option "LITHUANIA"
+            - option "LUXEMBOURG"
+            - option "MADAGASCAR"
+            - option "MALAWI"
+            - option "MALAYSIA"
+            - option "MALDIVES"
+            - option "MALI"
+            - option "MALTA"
+            - option "MARSHALL ISLANDS"
+            - option "MAURITANIA"
+            - option "MAURITIUS"
+            - option "MEXICO"
+            - option "MICRONESIA"
+            - option "MOLDOVA"
+            - option "MONACO"
+            - option "MONGOLIA"
+            - option "MONTENEGRO"
+            - option "MOROCCO"
+            - option "MOZAMBIQUE"
+            - option "MYANMAR"
+            - option "NAMIBIA"
+            - option "NAURU"
+            - option "NEPAL"
+            - option "NETHERLANDS"
+            - option "NEW ZEALAND"
+            - option "NICARAGUA"
+            - option "NIGER"
+            - option "NIGERIA"
+            - option "NORTH KOREA"
+            - option "NORTH MACEDONIA"
+            - option "NORWAY"
+            - option "OMAN"
+            - option "PAKISTAN"
+            - option "PALAU"
+            - option "PALESTINE"
+            - option "PANAMA"
+            - option "PAPUA NEW GUINEA"
+            - option "PARAGUAY"
+            - option "PERU"
+            - option "PHILIPPINES"
+            - option "POLAND"
+            - option "PORTUGAL"
+            - option "QATAR"
+            - option "ROMANIA"
+            - option "RUSSIA"
+            - option "RWANDA"
+            - option "SAINT KITTS AND NEVIS"
+            - option "SAINT LUCIA"
+            - option "SAINT VINCENT AND THE GRENADINES"
+            - option "SAMOA"
+            - option "SAN MARINO"
+            - option "SÃO TOMÉ AND PRÍNCIPE"
+            - option "SAUDI ARABIA"
+            - option "SENEGAL"
+            - option "SERBIA"
+            - option "SEYCHELLES"
+            - option "SIERRA LEONE"
+            - option "SINGAPORE"
+            - option "SLOVAKIA"
+            - option "SLOVENIA"
+            - option "SOLOMON ISLANDS"
+            - option "SOMALIA"
+            - option "SOUTH AFRICA"
+            - option "SOUTH KOREA"
+            - option "SOUTH SUDAN"
+            - option "SPAIN"
+            - option "SRI LANKA"
+            - option "SUDAN"
+            - option "SURINAME"
+            - option "SWEDEN"
+            - option "SWITZERLAND"
+            - option "SYRIA"
+            - option "TAIWAN"
+            - option "TAJIKISTAN"
+            - option "TANZANIA"
+            - option "THAILAND"
+            - option "TIMOR-LESTE"
+            - option "TOGO"
+            - option "TONGA"
+            - option "TRINIDAD AND TOBAGO"
+            - option "TUNISIA"
+            - option "TURKEY"
+            - option "TURKMENISTAN"
+            - option "TUVALU"
+            - option "UGANDA"
+            - option "UKRAINE"
+            - option "UNITED ARAB EMIRATES"
+            - option "UNITED KINGDOM"
+            - option "UNITED STATES OF AMERICA"
+            - option "URUGUAY"
+            - option "UZBEKISTAN"
+            - option "VANUATU"
+            - option "VATICAN CITY"
+            - option "VENEZUELA"
+            - option "VIETNAM"
+            - option "YEMEN"
+            - option "ZAMBIA"
+            - option "ZIMBABWE"
+        - heading "Social Media" [level=3] [ref=e105]
+        - generic [ref=e107]:
+          - generic [ref=e108]:
+            - generic [ref=e109]: Platform
+            - combobox [ref=e110]:
+              - option "Select" [selected]
+              - option "Facebook"
+              - option "Instagram"
+              - option "LinkedIn"
+              - option "Twitter/X"
+              - option "TikTok"
+              - option "YouTube"
+              - option "Other"
+          - generic [ref=e111]:
+            - generic [ref=e112]: Username/Handle
+            - textbox "e.g., @username" [ref=e113]
+          - generic [ref=e114]:
+            - link "+ Add" [ref=e115] [cursor=pointer]:
+              - /url: "#"
+            - link "− Remove" [ref=e116] [cursor=pointer]:
+              - /url: "#"
+      - generic [ref=e117]:
+        - generic [ref=e118]:
+          - 'heading "Help: Surnames" [level=4] [ref=e119]'
+          - text: Enter all surnames as listed in your passport.
+        - generic [ref=e120]:
+          - 'heading "Help: Given Names" [level=4] [ref=e121]'
+          - text: If your passport does not include a given name, please enter 'FNU' in Given Names.
+        - generic [ref=e122]:
+          - 'heading "Help: Other Names" [level=4] [ref=e123]'
+          - text: Other names used include your maiden name, religious name, professional name, or any other names which you are known by.
+        - generic [ref=e124]:
+          - 'heading "Help: Telecode" [level=4] [ref=e125]'
+          - text: Telecodes are 4 digit code numbers that represent characters in some non-Roman alphabet names.
+        - generic [ref=e126]:
+          - 'heading "Help: Date of Birth" [level=4] [ref=e127]'
+          - text: If day or month is unknown, enter as shown in passport.
+        - generic [ref=e128]:
+          - 'heading "Help: Country/Region" [level=4] [ref=e129]'
+          - text: Select the name that is currently in use for the place where you were born.
+    - generic [ref=e130]:
+      - 'button "◀ Back: Getting Started" [ref=e131] [cursor=pointer]'
+      - button "Save" [ref=e132] [cursor=pointer]
+      - 'button "Next: Personal 2 ▶" [active] [ref=e133] [cursor=pointer]'
+  - contentinfo [ref=e134]:
+    - generic [ref=e135]: C
+    - generic [ref=e136]:
+      - paragraph [ref=e137]: This site is managed by Visaintel. External links to other Internet sites should not be construed as an endorsement of the views contained therein.
+      - generic [ref=e138]:
+        - link "Copyright Information" [ref=e139] [cursor=pointer]:
+          - /url: "#"
+        - link "Disclaimers" [ref=e140] [cursor=pointer]:
+          - /url: "#"
+        - link "Paperwork Reduction Act" [ref=e141] [cursor=pointer]:
+          - /url: "#"
+    - generic [ref=e142]: (28)
+```

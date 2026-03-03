@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 7410 3900">
+  <rect width="7410" height="3900" fill="#b22234"/>
+  <path d="M0,450H7410m0,600H0m0,600H7410m0,600H0m0,600H7410m0,600H0" stroke="#fff" stroke-width="300"/>
+  <rect width="2964" height="2100" fill="#3c3b6e"/>
+  <g fill="#fff">
+    <g id="s"><g id="r"><path id="q" d="M247,90 317.534,230 206.042,143.958 287.958,143.958 176.466,230z"/><use href="#q" transform="rotate(72 247 150)"/><use href="#q" transform="rotate(144 247 150)"/><use href="#q" transform="rotate(216 247 150)"/><use href="#q" transform="rotate(288 247 150)"/></g><use href="#r" transform="translate(0,180)"/><use href="#r" transform="translate(0,360)"/><use href="#r" transform="translate(0,540)"/><use href="#r" transform="translate(0,720)"/><use href="#r" transform="translate(0,900)"/><use href="#r" transform="translate(0,1080)"/><use href="#r" transform="translate(0,1260)"/><use href="#r" transform="translate(0,1440)"/><use href="#r" transform="translate(0,1620)"/><use href="#r" transform="translate(0,1800)"/><use href="#r" transform="translate(0,1980)"/><use href="#s" transform="translate(494,90)"/><use href="#s" transform="translate(494,270)"/><use href="#s" transform="translate(494,450)"/><use href="#s" transform="translate(494,630)"/><use href="#s" transform="translate(494,810)"/><use href="#s" transform="translate(494,990)"/><use href="#s" transform="translate(494,1170)"/><use href="#s" transform="translate(494,1350)"/><use href="#s" transform="translate(494,1530)"/><use href="#s" transform="translate(494,1710)"/><use href="#s" transform="translate(494,1890)"/></g>
+  </g>
+</svg>

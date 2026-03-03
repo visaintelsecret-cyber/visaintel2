@@ -5,6 +5,11 @@
 
 :root {
   --color-primary: #FFC105;
+  --country-accent: #1e3a5f;
+  --country-accent-dark: #152a45;
+  --country-accent-text: #fff;
+  --country-accent-20: rgba(30,58,95,0.2);
+  --country-accent-40: rgba(30,58,95,0.4);
   --color-navy: #001F3F;
   --color-navy-muted: rgba(0, 31, 63, 0.5);
   --color-navy-light: rgba(0, 31, 63, 0.08);
@@ -60,13 +65,35 @@ body {
 
 /* Header */
 .header {
-  border-left: 3px solid var(--color-primary);
+  border-left: 3px solid var(--country-accent);
   padding-left: 1.25rem;
 }
 
 .header-main {
   display: flex;
   align-items: center;
+  gap: 1rem;
+}
+
+.brand-flag {
+  flex-shrink: 0;
+  width: 48px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid rgba(0,0,0,0.08);
+}
+.brand-flag-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.brand-flag-emoji {
+  font-size: 1.75rem;
+  line-height: 1;
 }
 
 .header-main .brand-name {
@@ -121,8 +148,8 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  background: rgba(255, 193, 5, 0.15);
-  border: 1px solid rgba(255, 193, 5, 0.4);
+  background: var(--country-accent-20);
+  border: 1px solid var(--country-accent-40);
   border-radius: 0.5rem;
   padding: 0.75rem 1rem;
 }
@@ -139,7 +166,7 @@ body {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--color-primary);
+  background: var(--country-accent);
   animation: pulse 2s ease-in-out infinite;
 }
 
@@ -191,8 +218,8 @@ body {
 
 .form-input:focus {
   outline: none;
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(255, 193, 5, 0.2);
+  border-color: var(--country-accent);
+  box-shadow: 0 0 0 3px var(--country-accent-20);
 }
 
 .form-input.error {
@@ -214,7 +241,7 @@ body {
 }
 
 .toggle-visibility:hover {
-  color: var(--color-primary);
+  color: var(--country-accent);
 }
 
 .toggle-visibility .icon-eye-off {
@@ -283,13 +310,13 @@ body {
 }
 
 .countdown-seconds {
-  color: var(--color-primary);
+  color: var(--country-accent);
 }
 
 .countdown-sep {
   font-size: 1.25rem;
   font-weight: 700;
-  color: var(--color-primary);
+  color: var(--country-accent);
   padding-bottom: 1.5rem;
 }
 
@@ -314,18 +341,18 @@ body {
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--color-navy);
-  background: var(--color-primary);
+  color: var(--country-accent-text, #fff);
+  background: var(--country-accent);
   border: none;
   border-radius: 0.5rem;
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(255, 193, 5, 0.35);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--country-accent) 35%, transparent);
   transition: transform 0.15s, box-shadow 0.2s, filter 0.2s;
 }
 
 .btn-init:hover:not(:disabled) {
   filter: brightness(1.05);
-  box-shadow: 0 6px 20px rgba(255, 193, 5, 0.4);
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--country-accent) 40%, transparent);
 }
 
 .btn-init:active:not(:disabled) {

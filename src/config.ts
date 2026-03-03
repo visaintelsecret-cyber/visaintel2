@@ -30,11 +30,15 @@ function validateEnv() {
   if (nodeEnv === "production") {
     const jwt = process.env.JWT_SECRET ?? "";
     const db = process.env.DATABASE_URL ?? "";
+    const enc = process.env.ENCRYPTION_KEY ?? "";
     if (!jwt || jwt.includes("change") || jwt.includes("dev-")) {
       throw new Error("Production requires valid JWT_SECRET; do not use dev defaults");
     }
     if (!db || db.includes("localhost") || db.includes("change")) {
       throw new Error("Production requires valid DATABASE_URL; do not use localhost or dev defaults");
+    }
+    if (!enc || enc.length < 32 || enc.includes("change-me")) {
+      throw new Error("Production requires valid ENCRYPTION_KEY (min 32 bytes); do not use dev defaults");
     }
   }
   return parsed.data;

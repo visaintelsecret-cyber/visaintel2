@@ -194,6 +194,12 @@ body { font-family: var(--font-sans); background: var(--color-bg); color: var(--
   letter-spacing: 0.05em;
 }
 .method-badge.get { background: #dbeafe; color: var(--color-get); }
+.method-badge.post { background: #dcfce7; color: var(--color-success); }
+
+.doc-section-block { padding-top: 2rem; margin-top: 2rem; border-top: 1px solid var(--color-border); }
+.doc-section-block:first-child { padding-top: 0; margin-top: 0; border-top: none; }
+.doc-list { margin: 1rem 0; padding-left: 1.5rem; }
+.doc-list li { margin-bottom: 0.5rem; }
 
 .endpoint-path {
   font-size: 0.875rem;

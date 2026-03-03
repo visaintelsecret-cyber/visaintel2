@@ -6,7 +6,12 @@ const AUTH_TAG_LENGTH = 16;
 const KEY_LENGTH = 32;
 
 function getKey(): Buffer {
-  const secret = process.env.ENCRYPTION_KEY ?? process.env.JWT_SECRET ?? "dev-key-change-in-production-32bytes!!";
+  const secret =
+    process.env.ENCRYPTION_KEY ??
+    (process.env.NODE_ENV === "production" ? undefined : process.env.JWT_SECRET ?? "dev-key-change-in-production-32bytes!!");
+  if (!secret || (process.env.NODE_ENV === "production" && secret.includes("change-in-production"))) {
+    throw new Error("ENCRYPTION_KEY must be set in production (min 32 bytes)");
+  }
   return crypto.scryptSync(secret, "visaintel-salt", KEY_LENGTH);
 }
 

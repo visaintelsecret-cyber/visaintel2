@@ -65,14 +65,19 @@ export async function evaluateRedFlags(
   // eslint-disable-next-line @typescript-eslint/no-unused-vars -- reserved for embassy-specific rules
   embassyCode: string = "default"
 ): Promise<{ triggered: Array<{ flagId: string; deduction: number }>; totalDeduction: number }> {
-  const library = await query<{ flag_id: string; severity_weight: string; activation_rule: string }>(
+  const library = await query<{ flag_id: string; severity_weight: string; activation_rule: string | object }>(
     `SELECT flag_id, severity_weight, activation_rule FROM red_flag_library`
   );
 
   const triggered: Array<{ flagId: string; deduction: number }> = [];
 
   for (const flag of library.rows) {
-    const rule = JSON.parse(flag.activation_rule) as { field?: string; op?: string; value?: unknown };
+    const rawRule = flag.activation_rule;
+    const rule = (typeof rawRule === "string" ? JSON.parse(rawRule) : rawRule) as {
+      field?: string;
+      op?: string;
+      value?: unknown;
+    };
     const ruleWithDefaults = {
       field: rule.field ?? `financial.${flag.flag_id}`,
       op: rule.op ?? "eq",

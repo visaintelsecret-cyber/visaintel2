@@ -25,7 +25,7 @@
     });
   }
 
-  const apiBase = window.VISAINTEL_API_URL || 'http://localhost:3000';
+  const apiBase = window.VISAINTEL_API_URL || '';
 
   function authHeaders() {
     const t = localStorage.getItem('visaintel_access_token');

@@ -25,6 +25,12 @@
   --primary: #e5b43c;
   --primary-light: #f0c75c;
   --primary-dark: #c9972e;
+  --country-accent: #1e3a5f;
+  --country-accent-dark: #152a45;
+  --country-accent-5: rgba(30,58,95,0.05);
+  --country-accent-10: rgba(30,58,95,0.1);
+  --country-accent-20: rgba(30,58,95,0.2);
+  --country-accent-30: rgba(30,58,95,0.3);
   --bg-light: #f8f9fc;
   --bg-dark: #1c212b;
   --cream: #f5f6fa;
@@ -120,14 +126,162 @@
 }
 
 .step-link:hover {
-  color: var(--primary);
-  background: rgba(229, 180, 60, 0.08);
+  color: var(--country-accent);
+  background: var(--country-accent-10);
 }
 
 .step-link.text-primary {
-  color: var(--primary) !important;
-  background: rgba(229, 180, 60, 0.12);
-  border-color: rgba(229, 180, 60, 0.4);
+  color: var(--country-accent) !important;
+  background: var(--country-accent-10);
+  border-color: var(--country-accent-30);
+}
+
+/* Consulate-style form header (US DS-160 / UK visa style) */
+.consulate-header {
+  padding-bottom: 1.5rem;
+  box-shadow: none;
+}
+.consulate-header-inner {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+/* Top banner — color set per country via inline style, gradient HD effect */
+.consulate-banner {
+  padding: 1.25rem 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.consulate-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.04) 25%, transparent 60%);
+  pointer-events: none;
+}
+.consulate-banner::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 0;
+  background: repeating-linear-gradient(90deg, transparent 0, transparent 2px, rgba(255,255,255,0.08) 2px, rgba(255,255,255,0.08) 4px);
+  pointer-events: none;
+}
+
+.consulate-banner-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  position: relative;
+  z-index: 1;
+}
+@media (max-width: 640px) {
+  .consulate-banner-inner { gap: 0.75rem; }
+  .consulate-logo { width: 44px; height: 44px; font-size: 0.9rem; }
+  .consulate-agency-name { font-size: 1rem; }
+  .consulate-agency-sub { font-size: 0.6rem; letter-spacing: 0.08em; }
+  .consulate-flag { width: 48px; height: 36px; font-size: 1.5rem; }
+  .consulate-form-title-text { font-size: 1rem; letter-spacing: 0.04em; }
+}
+
+/* Immigration logo — country initials or placeholder */
+.consulate-logo {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.9);
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+  overflow: hidden;
+}
+.consulate-logo-initials {
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+.consulate-logo-globe {
+  font-size: 1.5rem;
+}
+.consulate-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.consulate-agency {
+  flex: 1;
+  text-align: center;
+  color: #fff;
+}
+.consulate-agency-name {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+}
+.consulate-agency-sub {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.95;
+  margin-top: 0.15rem;
+}
+
+/* Country flag — emoji per jurisdiction */
+.consulate-flag {
+  flex-shrink: 0;
+  width: 64px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.25);
+  background: rgba(255,255,255,0.08);
+}
+.consulate-flag-emoji {
+  font-size: 2rem;
+  line-height: 1;
+}
+.consulate-flag-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Form title — white, underlined, consistent across all countries */
+.consulate-form-title {
+  background: #fff;
+  padding: 1rem 1.5rem 1.25rem;
+  border: 1px solid #e2e8f0;
+  border-top: 1px solid rgba(255,255,255,0.5);
+  box-shadow: 0 1px 0 rgba(0,0,0,0.03);
+}
+.consulate-form-title-text {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #1e293b;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 2px;
 }
 
 /* Cards */
@@ -151,16 +305,16 @@
 }
 
 .card-featured {
-  border: 1px solid rgba(229, 180, 60, 0.25);
-  box-shadow: var(--shadow-premium), var(--shadow-glow);
+  border: 1px solid var(--country-accent-30);
+  box-shadow: var(--shadow-premium), 0 0 16px color-mix(in srgb, var(--country-accent) 8%, transparent);
 }
 
 .card-featured:hover {
-  box-shadow: var(--shadow-premium-lg), 0 0 20px rgba(229, 180, 60, 0.08);
+  box-shadow: var(--shadow-premium-lg), 0 0 20px color-mix(in srgb, var(--country-accent) 8%, transparent);
 }
 
 .progress-card {
-  background: linear-gradient(135deg, #ffffff 0%, #fefdfb 100%);
+  background: linear-gradient(135deg, #ffffff 0%, color-mix(in srgb, var(--country-accent) 3%, #ffffff) 100%);
 }
 
 /* Review cards (Final Risk Assessment) */
@@ -197,16 +351,16 @@
   overflow: hidden;
 }
 
-/* Sidebar dark header (AI Intelligence style) */
+/* Sidebar dark header — embassy/country color */
 .intake-sidebar .mb-6:first-child {
-  background: var(--header-dark);
+  background: var(--country-accent);
   margin: 0;
   padding: 1rem 1.25rem;
   border-radius: 1rem 1rem 0 0;
 }
 .intake-sidebar .mb-6:first-child h3 {
   letter-spacing: 0.12em;
-  color: var(--primary);
+  color: rgba(255, 255, 255, 0.85);
   font-weight: 700;
 }
 .intake-sidebar .mb-6:first-child > p {
@@ -246,7 +400,7 @@
 
 /* Active step — solid golden background, white text and icon */
 .sidebar-nav-item.bg-primary {
-  background: var(--primary) !important;
+  background: var(--country-accent) !important;
   color: #ffffff !important;
   font-weight: 700;
   letter-spacing: 0.02em;
@@ -260,14 +414,14 @@
 
 /* Sidebar completion section */
 .intake-sidebar .border-t.border-primary\/10 {
-  border-color: rgba(0, 0, 0, 0.06) !important;
+  border-color: var(--country-accent-10) !important;
 }
 .intake-sidebar .mt-8.pt-6 .text-xs.font-bold.text-slate-500 {
   color: #64748b;
   letter-spacing: 0.05em;
 }
 .intake-sidebar .mt-8.pt-6 .text-primary {
-  color: var(--primary) !important;
+  color: var(--country-accent) !important;
   font-weight: 700;
 }
 .intake-sidebar .mt-8.pt-6 .h-2 {
@@ -276,7 +430,7 @@
   overflow: hidden;
 }
 .intake-sidebar .mt-8.pt-6 .h-2 > div {
-  background: var(--primary);
+  background: var(--country-accent);
   border-radius: 9999px;
   transition: width 0.4s ease;
 }
@@ -295,7 +449,7 @@
 
 .progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--primary) 0%, var(--primary-light) 100%);
+  background: linear-gradient(90deg, var(--country-accent) 0%, var(--country-accent) 100%);
   border-radius: 9999px;
   transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -303,12 +457,12 @@
 /* Section headers */
 .card-premium .flex.items-center.gap-3 .material-symbols-outlined,
 .card-premium .flex.items-center.gap-2 .material-symbols-outlined {
-  color: var(--primary);
+  color: var(--country-accent);
 }
 
 .card-premium .border-b.border-primary\/10,
 .card-premium .border-b.border-primary\/20 {
-  border-color: rgba(229, 180, 60, 0.15) !important;
+  border-color: var(--country-accent-20) !important;
 }
 
 /* Form inputs */
@@ -321,9 +475,9 @@
 .assessment-premium input:focus,
 .assessment-premium select:focus,
 .assessment-premium textarea:focus {
-  border-color: var(--primary) !important;
+  border-color: var(--country-accent) !important;
   outline: none;
-  box-shadow: 0 0 0 3px rgba(229, 180, 60, 0.15);
+  box-shadow: 0 0 0 3px var(--country-accent-20);
 }
 
 .assessment-premium input::placeholder,
@@ -353,14 +507,14 @@
 }
 
 .btn-premium.btn-primary {
-  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  background: linear-gradient(135deg, var(--country-accent) 0%, var(--country-accent-dark) 100%);
   color: white;
-  box-shadow: 0 4px 14px rgba(229, 180, 60, 0.35);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--country-accent) 35%, transparent);
 }
 
 .btn-premium.btn-primary:hover {
   transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(229, 180, 60, 0.4);
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--country-accent) 40%, transparent);
 }
 
 .btn-premium.btn-primary:active {
@@ -384,8 +538,8 @@
 }
 
 #dropZone:hover {
-  border-color: var(--primary) !important;
-  background: rgba(229, 180, 60, 0.03) !important;
+  border-color: var(--country-accent) !important;
+  background: var(--country-accent-5) !important;
 }
 
 /* Add platform button */
@@ -405,16 +559,16 @@
 /* All step buttons */
 .assessment-premium .btn-next,
 .assessment-premium .btn-submit {
-  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%) !important;
+  background: linear-gradient(135deg, var(--country-accent) 0%, var(--country-accent-dark) 100%) !important;
   color: white !important;
-  box-shadow: 0 4px 14px rgba(229, 180, 60, 0.35);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--country-accent) 35%, transparent);
   transition: all 0.2s ease;
 }
 
 .assessment-premium .btn-next:hover,
 .assessment-premium .btn-submit:hover {
   transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(229, 180, 60, 0.4);
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--country-accent) 40%, transparent);
 }
 
 .assessment-premium .btn-prev {
@@ -435,7 +589,7 @@
 }
 
 .assessment-step .bg-primary\/5 {
-  background: rgba(229, 180, 60, 0.06) !important;
+  background: var(--country-accent-5) !important;
 }
 
 /* Action bar (buttons section) — aligned across all steps */
@@ -523,7 +677,7 @@
 }
 
 .footer-links a:hover {
-  color: var(--primary);
+  color: var(--country-accent);
 }
 
 .footer-copyright {
@@ -549,11 +703,11 @@
 
 /* Badges & tags */
 .assessment-premium .bg-primary\/10 {
-  background: rgba(229, 180, 60, 0.12) !important;
+  background: var(--country-accent-10) !important;
 }
 
 .assessment-premium .border-primary\/20 {
-  border-color: rgba(229, 180, 60, 0.2) !important;
+  border-color: var(--country-accent-20) !important;
 }
 
 /* Status colors (AI Intelligence style) */
@@ -568,8 +722,8 @@
   cursor: pointer;
 }
 .doc-drop-zone:hover {
-  background: rgba(229, 180, 60, 0.06);
-  border-color: rgba(229, 180, 60, 0.5);
+  background: var(--country-accent-5);
+  border-color: var(--country-accent);
 }
 .doc-summary-card {
   box-shadow: 0 1px 3px rgba(0,0,0,0.04);
@@ -577,7 +731,35 @@
 
 /* Info callouts */
 .assessment-premium .bg-primary\/5.border.border-primary\/20 {
-  background: rgba(229, 180, 60, 0.06) !important;
-  border-color: rgba(229, 180, 60, 0.15) !important;
+  background: var(--country-accent-5) !important;
+  border-color: var(--country-accent-20) !important;
   border-radius: 0.5rem;
+}
+
+/* Country accent overrides — all primary-colored elements use country-accent */
+.assessment-premium .bg-primary { background-color: var(--country-accent) !important; }
+.assessment-premium button.bg-primary,
+.assessment-premium .btn-add-child.bg-primary,
+.assessment-premium .btn-add-companion.bg-primary,
+.assessment-premium .btn-add-travel.bg-primary,
+.assessment-premium .btn-add-visa.bg-primary,
+.assessment-premium .btn-security.bg-primary { color: #fff !important; }
+.assessment-premium .text-primary { color: var(--country-accent) !important; }
+.assessment-premium .border-primary { border-color: var(--country-accent) !important; }
+.assessment-premium .border-primary\/10 { border-color: var(--country-accent-10) !important; }
+.assessment-premium .border-primary\/20 { border-color: var(--country-accent-20) !important; }
+.assessment-premium .border-primary\/30 { border-color: var(--country-accent-30) !important; }
+.assessment-premium .hover\:border-primary\/50:hover { border-color: color-mix(in srgb, var(--country-accent) 50%, transparent) !important; }
+.assessment-premium .bg-primary\/5 { background-color: var(--country-accent-5) !important; }
+.assessment-premium .bg-primary\/10 { background-color: var(--country-accent-10) !important; }
+.assessment-premium .bg-primary\/20 { background-color: var(--country-accent-20) !important; }
+.assessment-premium .hover\:bg-primary:hover { background-color: var(--country-accent) !important; }
+.assessment-premium .hover\:bg-primary\/90:hover { background-color: color-mix(in srgb, var(--country-accent) 90%, black) !important; }
+.assessment-premium .focus\:ring-primary:focus,
+.assessment-premium .focus\:border-primary:focus { border-color: var(--country-accent) !important; box-shadow: 0 0 0 3px var(--country-accent-20) !important; }
+.assessment-premium .focus\:ring-1.focus\:ring-primary:focus { box-shadow: 0 0 0 1px var(--country-accent) !important; }
+/* Document status badges (MISSING) — use country accent */
+.assessment-premium .doc-status-badge.bg-amber-100.text-amber-800 {
+  background-color: var(--country-accent-20) !important;
+  color: var(--country-accent) !important;
 }

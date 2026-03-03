@@ -1,10 +1,37 @@
 /**
- * API Docs — Navigation, sandbox execute, code tabs
+ * API Docs — Navigation, scroll to section, sandbox execute, code tabs
  */
 (function () {
   const btnExecute = document.getElementById('btnExecute');
   const sandboxLimit = document.getElementById('sandboxLimit');
   const sandboxStatus = document.getElementById('sandboxStatus');
+  const mainScroll = document.getElementById('mainScroll');
+
+  function syncNavFromHash() {
+    const hash = (window.location.hash || '#intro').replace(/^#/, '') || 'intro';
+    const target = document.getElementById(hash);
+    document.querySelectorAll('.nav-item').forEach((item) => {
+      item.classList.toggle('active', item.getAttribute('href') === '#' + hash);
+    });
+    if (target && mainScroll) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  document.querySelectorAll('.nav-item').forEach((item) => {
+    item.addEventListener('click', (e) => {
+      const href = item.getAttribute('href');
+      if (href && href.startsWith('#')) {
+        e.preventDefault();
+        const id = href.slice(1);
+        window.location.hash = id;
+        syncNavFromHash();
+      }
+    });
+  });
+
+  window.addEventListener('hashchange', syncNavFromHash);
+  syncNavFromHash();
 
   document.querySelectorAll('.nav-group-toggle').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -41,7 +68,7 @@
 
       const token = localStorage.getItem('visaintel_access_token');
       if (!token) {
-        alert('Please log in first to execute requests. Get your API key from the API & Keys page.');
+        alert('Please log in first to execute requests.');
         return;
       }
 

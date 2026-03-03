@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/access-cust/styles.css">
+  <script src="/shared/destination-config.js"></script>
 </head>
 <body>
   <div class="access-cust">
@@ -15,12 +16,13 @@
     <div class="bg-grid" aria-hidden="true"></div>
 
     <div class="layout">
-      <!-- Header -->
+      <!-- Header — country-specific: flag, name, colors -->
       <header class="header">
         <div class="header-main">
+          <div class="brand-flag" id="brandFlag" aria-hidden="true"></div>
           <div class="brand">
-            <h1 class="brand-name">Visaintel</h1>
-            <p class="brand-tagline">Secure Access Terminal</p>
+            <h1 class="brand-name" id="brandName">Visaintel</h1>
+            <p class="brand-tagline" id="brandTagline">Secure Access Terminal</p>
           </div>
         </div>
         <p class="header-subtitle">SOVEREIGN INTELLIGENCE // AUTH_V4.0</p>

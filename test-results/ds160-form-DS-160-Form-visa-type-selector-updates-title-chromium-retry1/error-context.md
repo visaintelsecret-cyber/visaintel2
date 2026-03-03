@@ -1,0 +1,152 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e4]:
+      - link "Contact Us" [ref=e5] [cursor=pointer]:
+        - /url: "#"
+      - text: "|"
+      - link "Help" [ref=e6] [cursor=pointer]:
+        - /url: "#"
+      - text: "|"
+      - link "Exit" [ref=e7] [cursor=pointer]:
+        - /url: "#"
+    - generic [ref=e8]:
+      - generic [ref=e11]:
+        - generic [ref=e12]: U.S. DEPARTMENT of STATE
+        - generic [ref=e13]: CONSULAR ELECTRONIC APPLICATION CENTER
+      - generic [ref=e15]:
+        - generic [ref=e16]: Select Tooltip Language
+        - combobox "Select Tooltip Language" [ref=e17]:
+          - option "ENGLISH" [selected]
+          - option "PORTUGUÊS (PORTUGUESE)"
+          - option "ESPAÑOL (SPANISH)"
+          - option "FRANÇAIS (FRENCH)"
+  - generic [ref=e19]:
+    - generic [ref=e20] [cursor=pointer]: COMPLETE
+    - generic [ref=e21] [cursor=pointer]: REVIEW
+    - generic [ref=e22] [cursor=pointer]: SIGN
+    - generic [ref=e23]: Application ID Q5AX9H5F
+  - generic [ref=e25]:
+    - generic [ref=e26]:
+      - generic [ref=e27]: United States — Student (F-1 / M-1) Visa
+      - generic [ref=e28]: Apply For a Visa
+      - link "FAQs" [ref=e29] [cursor=pointer]:
+        - /url: "#"
+    - generic [ref=e30]:
+      - text: "Tooltip Language: English"
+      - link "[View Tool Tip Help]" [ref=e31] [cursor=pointer]:
+        - /url: "#"
+      - text: Most of this application has been translated. To see the translation point your mouse over any sentence on the page.
+    - generic [ref=e32]:
+      - generic [ref=e33]:
+        - generic [ref=e34]: Welcome!
+        - paragraph [ref=e35]: On this website, you can complete your visa assessment. Filling out the application on our site is the first step in the process. After you submit your application, you can move on to the next steps, such as signing up for an interview or appointment.
+        - generic [ref=e36]: "Important: Before You Start"
+        - list [ref=e37]:
+          - listitem [ref=e38]:
+            - link "Learn about Types of Visas" [ref=e39] [cursor=pointer]:
+              - /url: "#"
+          - listitem [ref=e40]:
+            - link "List of Documents and Information you will need" [ref=e41] [cursor=pointer]:
+              - /url: "#"
+          - listitem [ref=e42]:
+            - link "Browser Requirements" [ref=e43] [cursor=pointer]:
+              - /url: "#"
+          - listitem [ref=e44]:
+            - link "How to complete the application" [ref=e45] [cursor=pointer]:
+              - /url: "#"
+        - paragraph [ref=e46]: Other people can assist you with your visa application. However, you must electronically sign and submit your own application.
+        - paragraph [ref=e47]:
+          - strong [ref=e48]: "**Please be patient as you use this form. Download times may vary depending on your internet connection speed.**"
+      - generic [ref=e49]:
+        - generic [ref=e50]: Get Started
+        - generic [ref=e51]: Select a location where you will be applying for this visa
+        - combobox [ref=e52]:
+          - option "SELECT ONE -"
+          - option "United Kingdom"
+          - option "United States" [selected]
+          - option "Canada"
+          - option "Australia"
+          - option "Germany"
+          - option "France"
+          - option "Netherlands"
+          - option "Ireland"
+          - option "Sweden"
+          - option "New Zealand"
+          - option "Italy"
+          - option "Spain"
+          - option "Portugal"
+          - option "Switzerland"
+          - option "Austria"
+          - option "Belgium"
+          - option "Denmark"
+          - option "Finland"
+          - option "Poland"
+          - option "Czech Republic"
+          - option "United Arab Emirates"
+          - option "Qatar"
+          - option "Saudi Arabia"
+          - option "South Korea"
+          - option "Japan"
+          - option "Singapore"
+          - option "Malaysia"
+          - option "South Africa"
+          - option "Turkey"
+          - option "China"
+          - option "India"
+          - option "Kenya"
+          - option "Rwanda"
+          - option "Egypt"
+          - option "Morocco"
+          - option "Ghana"
+          - option "Benin"
+          - option "Togo"
+          - option "Schengen (EU)"
+        - generic [ref=e53]: Select visa type
+        - combobox [ref=e54]:
+          - option "SELECT ONE -"
+          - option "Business (B1)"
+          - option "Tourism (B2)"
+          - option "Conference (B1)"
+          - option "Sports / Athletes (B1 or P)"
+          - option "Student (F-1 / M-1)" [selected]
+          - option "Worker H-1B"
+          - option "Worker L-1"
+          - option "Worker O-1"
+          - option "Immigrant"
+          - option "Medical Treatment"
+          - option "Family Visit"
+          - option "Transit"
+          - option "Other"
+        - generic [ref=e55]:
+          - generic [ref=e56]: "Enter the code as shown:"
+          - textbox [active] [ref=e57]
+          - generic [ref=e58]: 8MKT9Y
+          - button "↻ New code" [ref=e59] [cursor=pointer]
+        - paragraph [ref=e60]: Select a location and make sure you have the documents and information you will need.
+        - button "START AN APPLICATION ►" [ref=e61] [cursor=pointer]
+        - generic [ref=e62]: Additional Information
+        - generic [ref=e63]:
+          - paragraph [ref=e64]:
+            - text: »
+            - link "Read more about visa requirements for your chosen destination." [ref=e65] [cursor=pointer]:
+              - /url: "#"
+          - paragraph [ref=e66]:
+            - text: »
+            - link "Visit the website of the Embassy or Consulate where you will apply." [ref=e67] [cursor=pointer]:
+              - /url: "#"
+  - contentinfo [ref=e68]:
+    - generic [ref=e69]: C
+    - generic [ref=e70]:
+      - paragraph [ref=e71]: This site is managed by Visaintel. External links to other Internet sites should not be construed as an endorsement of the views contained therein.
+      - generic [ref=e72]:
+        - link "Copyright Information" [ref=e73] [cursor=pointer]:
+          - /url: "#"
+        - link "Disclaimers" [ref=e74] [cursor=pointer]:
+          - /url: "#"
+        - link "Paperwork Reduction Act" [ref=e75] [cursor=pointer]:
+          - /url: "#"
+    - generic [ref=e76]: (28)
+```

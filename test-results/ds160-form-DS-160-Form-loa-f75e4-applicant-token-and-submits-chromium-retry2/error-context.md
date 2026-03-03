@@ -1,0 +1,106 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e4]:
+      - link "Contact Us" [ref=e5] [cursor=pointer]:
+        - /url: "#"
+      - text: "|"
+      - link "Help" [ref=e6] [cursor=pointer]:
+        - /url: "#"
+      - text: "|"
+      - link "Exit" [ref=e7] [cursor=pointer]:
+        - /url: "#"
+    - generic [ref=e8]:
+      - generic [ref=e11]:
+        - generic [ref=e12]: CONSULAR APPLICATION CENTER
+        - generic [ref=e13]: CONSULAR ELECTRONIC APPLICATION CENTER
+      - generic [ref=e15]:
+        - generic [ref=e16]: Select Tooltip Language
+        - combobox "Select Tooltip Language" [ref=e17]:
+          - option "ENGLISH" [selected]
+          - option "PORTUGUÊS (PORTUGUESE)"
+          - option "ESPAÑOL (SPANISH)"
+          - option "FRANÇAIS (FRENCH)"
+  - generic [ref=e18]:
+    - generic [ref=e19] [cursor=pointer]: COMPLETE
+    - generic [ref=e20] [cursor=pointer]: REVIEW
+    - generic [ref=e21] [cursor=pointer]: SIGN
+    - generic [ref=e22]: Application ID —
+  - generic [ref=e24]:
+    - generic [ref=e25]:
+      - generic [ref=e26]: Visa Assessment
+      - generic [ref=e27]: Apply For a Visa
+      - link "FAQs" [ref=e28] [cursor=pointer]:
+        - /url: "#"
+    - generic [ref=e29]:
+      - text: "Tooltip Language: English"
+      - link "[View Tool Tip Help]" [ref=e30] [cursor=pointer]:
+        - /url: "#"
+      - text: Most of this application has been translated. To see the translation point your mouse over any sentence on the page.
+    - generic [ref=e31]:
+      - generic [ref=e32]:
+        - generic [ref=e33]: Welcome!
+        - paragraph [ref=e34]: On this website, you can complete your visa assessment. Filling out the application on our site is the first step in the process. After you submit your application, you can move on to the next steps, such as signing up for an interview or appointment.
+        - generic [ref=e35]: "Important: Before You Start"
+        - list [ref=e36]:
+          - listitem [ref=e37]:
+            - link "Learn about Types of Visas" [ref=e38] [cursor=pointer]:
+              - /url: "#"
+          - listitem [ref=e39]:
+            - link "List of Documents and Information you will need" [ref=e40] [cursor=pointer]:
+              - /url: "#"
+          - listitem [ref=e41]:
+            - link "Browser Requirements" [ref=e42] [cursor=pointer]:
+              - /url: "#"
+          - listitem [ref=e43]:
+            - link "How to complete the application" [ref=e44] [cursor=pointer]:
+              - /url: "#"
+        - paragraph [ref=e45]: Other people can assist you with your visa application. However, you must electronically sign and submit your own application.
+        - paragraph [ref=e46]:
+          - strong [ref=e47]: "**Please be patient as you use this form. Download times may vary depending on your internet connection speed.**"
+      - generic [ref=e48]:
+        - generic [ref=e49]: Get Started
+        - generic [ref=e50]: Select a location where you will be applying for this visa
+        - combobox [ref=e51]:
+          - option "SELECT ONE -" [selected]
+        - generic [ref=e52]: Select visa type
+        - combobox [ref=e53]:
+          - option "SELECT ONE -" [selected]
+          - option "B1/B2 - Business/Tourist"
+          - option "B1 - Business"
+          - option "B2 - Tourist"
+          - option "F1 - Student"
+          - option "J1 - Exchange Visitor"
+          - option "H1B - Specialty Occupation"
+          - option "C1/D - Crew/Transit"
+        - generic [ref=e54]:
+          - generic [ref=e55]: "Enter the code as shown:"
+          - textbox [ref=e56]
+          - button "↻ New code" [ref=e58] [cursor=pointer]
+        - paragraph [ref=e59]: Select a location and make sure you have the documents and information you will need.
+        - button "START AN APPLICATION ►" [active] [ref=e60] [cursor=pointer]
+        - generic [ref=e61]: Additional Information
+        - generic [ref=e62]:
+          - paragraph [ref=e63]:
+            - text: »
+            - link "Read more about visa requirements for your chosen destination." [ref=e64] [cursor=pointer]:
+              - /url: "#"
+          - paragraph [ref=e65]:
+            - text: »
+            - link "Visit the website of the Embassy or Consulate where you will apply." [ref=e66] [cursor=pointer]:
+              - /url: "#"
+  - contentinfo [ref=e67]:
+    - generic [ref=e68]: C
+    - generic [ref=e69]:
+      - paragraph [ref=e70]: This site is managed by Visaintel. External links to other Internet sites should not be construed as an endorsement of the views contained therein.
+      - generic [ref=e71]:
+        - link "Copyright Information" [ref=e72] [cursor=pointer]:
+          - /url: "#"
+        - link "Disclaimers" [ref=e73] [cursor=pointer]:
+          - /url: "#"
+        - link "Paperwork Reduction Act" [ref=e74] [cursor=pointer]:
+          - /url: "#"
+    - generic [ref=e75]: (28)
+```

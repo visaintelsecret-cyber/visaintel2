@@ -1,11 +1,50 @@
 import { Router, type Request, type Response } from "express";
 import { requireApplicantToken } from "../middleware/applicantAuth.js";
 import { requireAuth, requireRole } from "../middleware/auth.js";
-import { submitIntake, verifyIntakeHash } from "../services/intake.js";
+import { submitIntake, saveIntakeDraft, getLatestDraft, verifyIntakeHash } from "../services/intake.js";
 import { logAccess } from "../services/accessLog.js";
 import { AppError } from "../middleware/errorHandler.js";
 
 const router = Router();
+
+router.get("/draft", requireApplicantToken, async (req: Request, res: Response) => {
+  const caseId = req.applicantCaseId!;
+  const draft = await getLatestDraft(caseId);
+  if (!draft) {
+    res.status(200).json({ draft: null, message: "No draft found" });
+    return;
+  }
+  res.status(200).json({ draft, caseId });
+});
+
+router.post("/draft", requireApplicantToken, async (req: Request, res: Response) => {
+  const caseId = req.applicantCaseId!;
+  const body = req.body as Record<string, unknown>;
+
+  if (!body || typeof body !== "object") {
+    throw new AppError(400, "Intake payload required", "BAD_REQUEST");
+  }
+
+  const { token: _t, ...payload } = body;
+  void _t;
+  const { snapshotId } = await saveIntakeDraft(caseId, payload);
+
+  await logAccess({
+    resource: "intake",
+    action: "draft",
+    ip: req.ip ?? req.socket.remoteAddress,
+    userAgent: req.headers["user-agent"],
+    outcome: "success",
+    metadata: { caseId, snapshotId },
+  });
+
+  res.status(200).json({
+    success: true,
+    caseId,
+    snapshotId,
+    message: "Draft saved. Token remains active.",
+  });
+});
 
 router.post("/submit", requireApplicantToken, async (req: Request, res: Response) => {
   const caseId = req.applicantCaseId!;
@@ -16,8 +55,8 @@ router.post("/submit", requireApplicantToken, async (req: Request, res: Response
     throw new AppError(400, "Intake payload required", "BAD_REQUEST");
   }
 
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars -- token extracted from body, validated via applicantToken
-  const { token: _token, ...payload } = body;
+  const { token: _t, ...payload } = body;
+  void _t;
   const { snapshotId } = await submitIntake(caseId, payload, applicantToken);
 
   await logAccess({

@@ -22,6 +22,7 @@ import adminRouter from "./routes/admin.js";
 import accessLinksRouter from "./routes/accessLinks.js";
 import trainingIngestionsRouter from "./routes/trainingIngestions.js";
 import liveUpdatesRouter from "./routes/liveUpdates.js";
+import documentsRouter from "./routes/documents.js";
 
 const rootDir = process.cwd();
 const app = express();
@@ -69,6 +70,7 @@ app.use("/api/auth", authRouter);
 app.use("/api/applicant-tokens", applicantTokensRouter);
 app.use("/api/cases", casesRouter);
 app.use("/api/intake", intakeRouter);
+app.use("/api/intake/documents", documentsRouter);
 app.use("/api/model-versions", modelVersionsRouter);
 app.use("/api/red-flags", redFlagsRouter);
 app.use("/api/similarity", similarityRouter);

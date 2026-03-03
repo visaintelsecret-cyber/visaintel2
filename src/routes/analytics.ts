@@ -4,7 +4,7 @@ import { requireAuth, requireRole } from "../middleware/auth.js";
 import { getConsultantBiasMetrics } from "../services/consultantBias.js";
 import { runDriftAnalysis, getDriftAlerts } from "../services/driftDetection.js";
 import { runSimulation } from "../services/scenarioSimulation.js";
-import { getRefusalTrends, getEmbassyStats, getDashboardKpis } from "../services/analyticsTrends.js";
+import { getRefusalTrends, getEmbassyStats, getDashboardKpis, getPassportCorridors } from "../services/analyticsTrends.js";
 import { AppError } from "../middleware/errorHandler.js";
 
 const router = Router();
@@ -29,6 +29,12 @@ router.get("/embassy-stats", requireRole(["consultant", "senior", "admin"]), asy
 
 router.get("/dashboard-kpis", requireRole(["consultant", "senior", "admin"]), async (_req: Request, res: Response) => {
   const data = await getDashboardKpis();
+  res.json(data);
+});
+
+router.get("/passport-corridors", requireRole(["consultant", "senior", "admin"]), async (req: Request, res: Response) => {
+  const nationality = req.query.nationality as string | undefined;
+  const data = await getPassportCorridors(nationality);
   res.json(data);
 });
 

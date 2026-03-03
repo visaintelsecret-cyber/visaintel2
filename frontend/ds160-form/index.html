@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visa Application</title>
+  <link rel="stylesheet" href="/ds160-form/styles.css">
+  <script src="/shared/destination-config.js"></script>
+  <script src="/shared/countries.js"></script>
+</head>
+<body>
+  <!-- Header (country-themed) -->
+  <header class="ds160-header" id="ds160Header">
+    <div class="ds160-header-top" id="ds160HeaderTop">
+      <div class="ds160-header-top-left"></div>
+      <div class="ds160-header-top-right">
+        <a href="#">Contact Us</a>
+        <span class="ds160-header-sep">|</span>
+        <a href="#">Help</a>
+        <span class="ds160-header-sep">|</span>
+        <a href="#">Exit</a>
+      </div>
+    </div>
+    <div class="ds160-header-main" id="ds160HeaderMain">
+      <div class="ds160-header-left">
+        <div class="ds160-header-seal-img" id="ds160HeaderLogo"></div>
+        <div class="ds160-header-brand">
+          <div class="ds160-header-title" id="ds160HeaderAgency">CONSULAR APPLICATION CENTER</div>
+          <div class="ds160-header-sub" id="ds160HeaderSub">CONSULAR ELECTRONIC APPLICATION CENTER</div>
+        </div>
+      </div>
+      <div class="ds160-header-right">
+        <div class="ds160-lang-block">
+          <label class="ds160-lang-label">Select Tooltip Language</label>
+          <select class="ds160-lang-select" id="langSelect" aria-label="Select Tooltip Language">
+            <option>ENGLISH</option>
+            <option>PORTUGUÊS (PORTUGUESE)</option>
+            <option>ESPAÑOL (SPANISH)</option>
+            <option>FRANÇAIS (FRENCH)</option>
+          </select>
+        </div>
+        <div class="ds160-header-flag" id="ds160HeaderFlag"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Tabs bar (hidden on pages 1-2) -->
+  <div class="ds160-tabs-bar">
+    <div class="ds160-tab active" id="ds160TabComplete" data-tab="complete">COMPLETE</div>
+    <div class="ds160-tab" id="ds160TabReview" data-tab="review">REVIEW</div>
+    <div class="ds160-tab" id="ds160TabSign" data-tab="sign">SIGN</div>
+    <span class="ds160-app-id">Application ID <span id="appId">—</span></span>
+  </div>
+
+  <!-- Page 1: Landing -->
+  <div class="ds160-step landing active" data-step="1">
+    <div class="ds160-main">
+      <div class="ds160-page-title">
+        <div class="ds160-page-title-main ds160-dynamic-title" id="ds160MainTitle">Visa Assessment</div>
+        <div class="ds160-page-title-sub" id="ds160LandingSubtitle">Apply For a Visa</div>
+        <a href="#" class="ds160-faq-btn">FAQs</a>
+      </div>
+      <div class="ds160-tooltip-banner">
+        Tooltip Language: English <a href="#">[View Tool Tip Help]</a><br>
+        <span class="note">Most of this application has been translated. To see the translation point your mouse over any sentence on the page.</span>
+      </div>
+      <div class="ds160-landing-grid">
+        <div>
+          <div class="ds160-section-title welcome">Welcome!</div>
+          <p id="ds160WelcomeIntro">On this website, you can complete your visa assessment. Filling out the application on our site is the first step in the process. After you submit your application, you can move on to the next steps, such as signing up for an interview or appointment.</p>
+          <div class="ds160-section-title" id="ds160BeforeYouStartTitle">Important: Before You Start</div>
+          <ol class="ds160-landing-list" id="ds160BeforeYouStartList">
+            <li><a href="#">Learn about Types of Visas</a></li>
+            <li><a href="#">List of Documents and Information you will need</a></li>
+            <li><a href="#">Browser Requirements</a></li>
+            <li><a href="#">How to complete the application</a></li>
+          </ol>
+          <p id="ds160AppDisclaimer">Other people can assist you with your visa application. However, you must electronically sign and submit your own application.</p>
+          <p id="ds160PerformanceNote"><strong>**Please be patient as you use this form. Download times may vary depending on your internet connection speed.**</strong></p>
+        </div>
+        <div>
+          <div class="ds160-section-title">Get Started</div>
+          <label class="ds160-location-label">Select a location where you will be applying for this visa</label>
+          <select class="ds160-location-select" id="locationSelect">
+            <option value="">SELECT ONE -</option>
+          </select>
+          <label class="ds160-location-label" style="margin-top:1rem">Select visa type</label>
+          <select class="ds160-location-select" id="visaTypeSelect">
+            <option value="">SELECT ONE -</option>
+            <option value="B1/B2">B1/B2 - Business/Tourist</option>
+            <option value="B1">B1 - Business</option>
+            <option value="B2">B2 - Tourist</option>
+            <option value="F1">F1 - Student</option>
+            <option value="J1">J1 - Exchange Visitor</option>
+            <option value="H1B">H1B - Specialty Occupation</option>
+            <option value="C1/D">C1/D - Crew/Transit</option>
+          </select>
+          <div class="ds160-captcha-row">
+            <label>Enter the code as shown:</label>
+            <input type="text" class="ds160-captcha-input" id="captchaInput" maxlength="6" autocomplete="off" autocapitalize="characters">
+            <div class="ds160-captcha-img" id="captchaImg" aria-live="polite"></div>
+            <button type="button" class="ds160-captcha-refresh" id="captchaRefresh" title="Get a new code">↻ New code</button>
+          </div>
+          <p id="ds160GetStartedError" class="ds160-validation-error" style="display:none; color:#c00; margin:0.5rem 0; font-size:0.9rem;"></p>
+          <p class="ds160-btn-instruction" id="ds160GetStartedInstructions">Select a location and make sure you have the documents and information you will need.</p>
+          <button type="button" class="ds160-btn-primary" data-next="2">START AN APPLICATION ►</button>
+          <div class="ds160-section-title" style="margin-top:1.5rem">Additional Information</div>
+          <div id="ds160AdditionalInfoLinks">
+            <p>» <a href="#">Read more about visa requirements for your chosen destination.</a></p>
+            <p>» <a href="#">Visit the website of the Embassy or Consulate where you will apply.</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page 2: Application Information -->
+  <div class="ds160-step app-info" data-step="2">
+    <div class="ds160-main">
+      <div class="ds160-page-title">
+        <div class="ds160-page-title-main ds160-dynamic-title">Online Nonimmigrant Visa Application (DS-160)</div>
+      </div>
+      <div class="ds160-app-info-layout">
+        <div class="ds160-app-info-content">
+          <p class="ds160-warning">Please record your Application ID in a safe and secure place.</p>
+          <p>Your Application ID and the answer to the security question you choose on this page will be required to retrieve your application. If you do not have both of these, you will not be able to access your application.</p>
+          <p>Select a security question from the drop down list and type your answer in the box below. Click "Continue" when you are finished. <strong>The first question and answer you choose must remain the same at all times—the application cannot proceed if you use a different question or answer later.</strong></p>
+          <p>You can also use your Application ID and the answer to your security question to retrieve your Confirmation Page or start a new application.</p>
+          <p>If you do not complete your application within 30 days, your application will be deleted. You may download your application to your computer or upload a previously saved application. <strong>NOTE:</strong> Do not download your application to a shared or public computer.</p>
+          <p>Electronically submitting your completed DS-160 is the <strong>FIRST STEP</strong> in the visa application process. The next step is to review the <a href="#">embassy</a> or <a href="#">consulate</a> website for instructions.</p>
+          <div class="ds160-form-group">
+            <label class="ds160-form-label">Security Question</label>
+            <select class="ds160-form-select" id="securityQuestion" name="securityQuestion">
+              <option value="mothers_mother">WHAT IS THE GIVEN NAME OF YOUR MOTHER'S MOTHER?</option>
+              <option value="fathers_father">WHAT IS THE GIVEN NAME OF YOUR FATHER'S FATHER?</option>
+              <option value="first_pet">WHAT WAS THE NAME OF YOUR FIRST PET?</option>
+            </select>
+            <p id="ds160SecurityQuestionLocked" class="ds160-locked-hint" style="display:none; font-size:0.85rem; color:#64748b; margin-top:0.5rem;">This question was set in your first session and cannot be changed.</p>
+          </div>
+          <div class="ds160-form-group">
+            <label class="ds160-form-label">Answer</label>
+            <input type="text" class="ds160-form-input" id="securityAnswer" name="securityAnswer" placeholder="Enter your answer" autocomplete="off">
+          </div>
+          <div class="ds160-form-group" id="securityAnswerConfirmGroup">
+            <label class="ds160-form-label">Confirm your answer</label>
+            <input type="text" class="ds160-form-input" id="securityAnswerConfirm" name="securityAnswerConfirm" placeholder="Re-enter your answer exactly as above" autocomplete="off">
+          </div>
+          <p id="ds160SecurityError" class="ds160-validation-error" style="display:none; color:#c00; margin:0.5rem 0; font-size:0.9rem;"></p>
+          <div style="margin-top:1.5rem">
+            <button type="button" class="ds160-btn-continue" data-next="3">Continue</button>
+            <button type="button" class="ds160-btn-cancel">Cancel</button>
+          </div>
+        </div>
+        <div class="ds160-app-id-box">
+          <div class="seal" id="ds160AppIdSeal">DEPARTMENT OF STATE<br>UNITED STATES OF AMERICA</div>
+          <div class="label">Your Application ID is:</div>
+          <div class="value" id="appIdBox">—</div>
+          <div class="label">Date</div>
+          <div style="font-weight:700">27-SEP-2017</div>
+          <a href="#">Print Application ID</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page 3: Personal Information 1 -->
+  <div class="ds160-step form-page" data-step="3">
+    <div class="ds160-main">
+      <div class="ds160-page-title" style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.5rem">
+        <div class="ds160-page-title-main ds160-dynamic-title">Online Nonimmigrant Visa Application (DS-160)</div>
+        <div style="font-size:0.8rem;text-align:right">
+          <div>Application ID <strong id="appIdFormHeader" style="color:#8b2942">—</strong></div>
+          <div>OMB CONTROL NUMBER: 1405-0182</div>
+          <div>FORM NUMBER: DS-160</div>
+          <div>EXPIRATION DATE: 08/31/2017</div>
+          <div>ESTIMATED BURDEN: 75 MIN</div>
+        </div>
+      </div>
+      <div class="ds160-form-layout">
+        <aside class="ds160-sidebar">
+          <div class="ds160-nav-item done">✓ Getting Started</div>
+          <div class="ds160-nav-item active">► Personal</div>
+          <div class="ds160-nav-sub"><div class="ds160-nav-item active">Personal 1</div></div>
+          <div class="ds160-nav-sub"><div class="ds160-nav-item">Personal 2</div></div>
+          <div class="ds160-nav-item">Address and Phone</div>
+          <div class="ds160-nav-item">Passport</div>
+          <div class="ds160-nav-item">Travel</div>
+          <div class="ds160-nav-item">Travel Companions</div>
+          <div class="ds160-nav-item">Previous Travel</div>
+          <div class="ds160-nav-item">Point of Contact</div>
+          <div class="ds160-nav-item">Family</div>
+          <div class="ds160-nav-item">Work / Education / Training</div>
+          <div class="ds160-nav-item">Security and Background</div>
+          <div style="margin-top:1rem; padding:0.5rem; background:#e0e0e0; font-size:0.75rem;">
+            <strong>Help: Navigation Buttons</strong><br>
+            Click on the buttons above to access previously entered data.
+          </div>
+        </aside>
+        <div class="ds160-form-content">
+          <h2 class="ds160-section-heading">Personal Information 1</h2>
+          <p class="ds160-note">NOTE: Data on this page must match the information as it is written in your passport.</p>
+          <div class="ds160-field-row">
+            <label>Surnames</label>
+            <input type="text" class="ds160-form-input" name="surnames" placeholder="(e.g., FERNANDEZ GARCIA)" style="max-width:300px">
+          </div>
+          <div class="ds160-field-row">
+            <label>Given Names</label>
+            <input type="text" class="ds160-form-input" name="givenNames" placeholder="(e.g., JUAN MIGUEL)" style="max-width:300px">
+          </div>
+          <div class="ds160-field-row">
+            <label>Full Name in Native Alphabet</label>
+            <input type="text" class="ds160-form-input" name="nativeAlphabetName" style="max-width:300px">
+            <label><input type="checkbox" name="nativeAlphabetNA"> Does Not Apply/Technology Not Available</label>
+          </div>
+          <div class="ds160-q-block">
+            <div class="q">Q: Have you ever used other names (i.e., maiden, religious, professional, alias, etc.)?</div>
+            <div class="a"><label><input type="radio" name="otherNames" value="yes"> Yes</label><label><input type="radio" name="otherNames" value="no" checked> No</label></div>
+            <div class="ds160-conditional-field ds160-other-names-field" data-show-when="otherNames" data-show-value="yes" style="display:none; margin-top:0.75rem;">
+              <label>Other names used</label>
+              <input type="text" class="ds160-form-input" name="otherNamesUsed" placeholder="Maiden, professional, religious, or alias names" style="max-width:300px">
+            </div>
+          </div>
+          <div class="ds160-q-block">
+            <div class="q">Q: Do you have a telecode that represents your name?</div>
+            <div class="a"><label><input type="radio" name="telecode" value="yes"> Yes</label><label><input type="radio" name="telecode" value="no" checked> No</label></div>
+            <div class="ds160-conditional-field ds160-telecode-field" data-show-when="telecode" data-show-value="yes" style="display:none; margin-top:0.75rem;">
+              <label>Telecode</label>
+              <input type="text" class="ds160-form-input" name="telecodeName" placeholder="4-digit code(s) for non-Roman alphabet characters" style="max-width:200px">
+            </div>
+          </div>
+          <div class="ds160-field-row">
+            <label>Sex</label>
+            <label><input type="radio" name="sex" value="M" checked> Male</label>
+            <label><input type="radio" name="sex" value="F"> Female</label>
+          </div>
+          <div class="ds160-field-row">
+            <label>Marital Status</label>
+            <select class="ds160-form-select" name="maritalStatus" style="max-width:200px"><option value="">-SELECT-</option><option>SINGLE</option><option>MARRIED</option><option>DIVORCED</option><option>WIDOWED</option></select>
+          </div>
+          <div class="ds160-field-row">
+            <label>Date of Birth</label>
+            <input type="text" class="ds160-form-input" name="dateOfBirth" placeholder="(Format: DD-MMM-YYYY)" style="max-width:150px">
+          </div>
+          <div class="ds160-field-row">
+            <label>City</label>
+            <input type="text" class="ds160-form-input" name="birthCity" style="max-width:200px">
+          </div>
+          <div class="ds160-field-row">
+            <label>State/Province</label>
+            <input type="text" class="ds160-form-input" name="birthState" style="max-width:100px">
+            <label><input type="checkbox" name="birthStateNA"> Does Not Apply</label>
+          </div>
+          <div class="ds160-field-row">
+            <label>Country/Region</label>
+            <select class="ds160-form-select ds160-country-select" name="birthCountry" style="max-width:200px" data-country-select><option value="">-SELECT-</option></select>
+          </div>
+          <h3 style="font-size:1rem; margin:1rem 0 0.5rem">Social Media</h3>
+          <div class="ds160-add-remove-list" id="ds160SocialMediaList">
+            <div class="ds160-add-remove-item">
+              <div class="ds160-field-row"><label>Platform</label><select class="ds160-form-select" name="socialPlatform[]" style="max-width:180px"><option value="">Select</option><option>Facebook</option><option>Instagram</option><option>LinkedIn</option><option>Twitter/X</option><option>TikTok</option><option>YouTube</option><option>Other</option></select></div>
+              <div class="ds160-field-row"><label>Username/Handle</label><input type="text" class="ds160-form-input" name="socialHandle[]" placeholder="e.g., @username" style="max-width:200px"></div>
+              <div class="ds160-add-remove-links"><a href="#" class="ds160-add-another">+ Add</a> <a href="#" class="ds160-remove">− Remove</a></div>
+            </div>
+          </div>
+        </div>
+        <div class="ds160-help-col">
+          <div class="ds160-help-box"><h4>Help: Surnames</h4>Enter all surnames as listed in your passport.</div>
+          <div class="ds160-help-box"><h4>Help: Given Names</h4>If your passport does not include a given name, please enter 'FNU' in Given Names.</div>
+          <div class="ds160-help-box"><h4>Help: Other Names</h4>Other names used include your maiden name, religious name, professional name, or any other names which you are known by.</div>
+          <div class="ds160-help-box"><h4>Help: Telecode</h4>Telecodes are 4 digit code numbers that represent characters in some non-Roman alphabet names.</div>
+          <div class="ds160-help-box"><h4>Help: Date of Birth</h4>If day or month is unknown, enter as shown in passport.</div>
+          <div class="ds160-help-box"><h4>Help: Country/Region</h4>Select the name that is currently in use for the place where you were born.</div>
+        </div>
+      </div>
+      <div class="ds160-bottom-nav">
+        <button type="button" class="ds160-btn-back" data-prev="2">◀ Back: Getting Started</button>
+        <button type="button" class="ds160-btn-save">Save</button>
+        <button type="button" class="ds160-btn-next" data-next="4">Next: Personal 2 ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page 4: Personal Information 2 -->
+  <div class="ds160-step form-page" data-step="4">
+    <div class="ds160-main">
+      <div class="ds160-page-title">
+        <div class="ds160-page-title-main ds160-dynamic-title">Online Nonimmigrant Visa Application (DS-160)</div>
+      </div>
+      <div class="ds160-form-layout">
+        <aside class="ds160-sidebar">
+          <div class="ds160-nav-item done">✓ Getting Started</div>
+          <div class="ds160-nav-item active">► Personal</div>
+          <div class="ds160-nav-sub"><div class="ds160-nav-item">Personal 1</div></div>
+          <div class="ds160-nav-sub"><div class="ds160-nav-item active">Personal 2</div></div>
+          <div class="ds160-nav-item">Address and Phone</div>
+          <div class="ds160-nav-item">Passport</div>
+          <div class="ds160-nav-item">Travel</div>
+          <div class="ds160-nav-item">Travel Companions</div>
+          <div class="ds160-nav-item">Previous Travel</div>
+          <div class="ds160-nav-item">Point of Contact</div>
+          <div class="ds160-nav-item">Family</div>
+          <div class="ds160-nav-item">Work / Education / Training</div>
+          <div class="ds160-nav-item">Security and Background</div>
+          <div style="margin-top:1rem; padding:0.5rem; background:#e0e0e0; font-size:0.75rem;"><strong>Help: Navigation Buttons</strong><br>Click on the buttons above to access previously entered data.</div>
+        </aside>
+        <div class="ds160-form-content">
+          <h2 class="ds160-section-heading">Personal Information 2</h2>
+          <div class="ds160-field-row">
+            <label>Country/Region of Origin (Nationality)</label>
+            <select class="ds160-form-select ds160-country-select" name="nationality" style="max-width:200px" data-country-select><option value="">-SELECT-</option></select>
+          </div>
+          <div class="ds160-q-block">
+            <div class="q">Q: Do you hold or have you held any nationality other than the one indicated above on nationality?</div>
+            <div class="a"><label><input type="radio" name="otherNat" value="yes"> Yes</label><label><input type="radio" name="otherNat" value="no" checked> No</label></div>
+          </div>
+          <div class="ds160-q-block">
+            <div class="q">Q: Are you a permanent resident of a country/region other than your country/region of origin (nationality) indicated above?</div>
+            <div class="a"><label><input type="radio" name="permRes" value="yes"> Yes</label><label><input type="radio" name="permRes" value="no" checked> No</label></div>
+          </div>
+          <div class="ds160-field-row">
+            <label>National Identification Number (NIN for Nigerians)</label>
+            <input type="text" class="ds160-form-input" name="nationalId" style="max-width:200px">
+            <label><input type="checkbox" name="nationalIdNA"> Does Not Apply</label>
+          </div>
+          <div class="ds160-field-row">
+            <label>Social Security Number (if applicable)</label>
+            <input type="text" class="ds160-form-input" name="socialSecurityNumber" placeholder="___ - ___ - ____" style="max-width:150px">
+            <label><input type="checkbox" name="ssnNA"> Does Not Apply</label>
+          </div>
+          <div class="ds160-field-row">
+            <label>Taxpayer ID Number (if applicable)</label>
+            <input type="text" class="ds160-form-input" name="taxpayerId" style="max-width:200px">
+            <label><input type="checkbox" name="taxpayerIdNA"> Does Not Apply</label>
+          </div>
+        </div>
+        <div class="ds160-help-col">
+          <div class="ds160-help-box"><h4>Help: Identification Numbers</h4>Your National ID Number is a unique number that your government provides. For Nigerian applicants, this is your NIN (National Identification Number). Some countries provide additional numbers for employment (e.g. Social Security) or tax purposes (Taxpayer ID).</div>
+        </div>
+      </div>
+      <div class="ds160-bottom-nav">
+        <button type="button" class="ds160-btn-back" data-prev="3">◀ Back: Personal 1</button>
+        <button type="button" class="ds160-btn-save">Save</button>
+        <button type="button" class="ds160-btn-next" data-next="5">Next: Address and Phone ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page 5: Address and Phone Information -->
+  <div class="ds160-step form-page" data-step="5">
+    <div class="ds160-main">
+      <div class="ds160-page-title">
+        <div class="ds160-page-title-main ds160-dynamic-title">Online Nonimmigrant Visa Application (DS-160)</div>
+      </div>
+      <div class="ds160-form-layout">
+        <aside class="ds160-sidebar">
+          <div class="ds160-nav-item done">✓ Getting Started</div>
+          <div class="ds160-nav-item done">✓ Personal</div>
+          <div class="ds160-nav-item active">► Address and Phone</div>
+          <div class="ds160-nav-item">Passport</div>
+          <div class="ds160-nav-item">Travel</div>
+          <div class="ds160-nav-item">Travel Companions</div>
+          <div class="ds160-nav-item">Previous Travel</div>
+          <div class="ds160-nav-item">Point of Contact</div>
+          <div class="ds160-nav-item">Family</div>
+          <div class="ds160-nav-item">Work / Education / Training</div>
+          <div class="ds160-nav-item">Security and Background</div>
+          <div style="margin-top:1rem; padding:0.5rem; background:#e0e0e0; font-size:0.75rem;"><strong>Help: Navigation Buttons</strong><br>Click on the buttons above to access previously entered data.</div>
+        </aside>
+        <div class="ds160-form-content">
+          <h2 class="ds160-section-heading">Address and Phone Information</h2>
+          <h3 style="font-size:1rem; margin:1rem 0 0.5rem">Home Address</h3>
+          <div class="ds160-field-row"><label>Street Address (Line 1)</label><input type="text" class="ds160-form-input" name="homeStreet1" style="max-width:350px"></div>
+          <div class="ds160-field-row"><label>Street Address (Line 2)</label><input type="text" class="ds160-form-input" name="homeStreet2" style="max-width:350px"><span class="ds160-optional">*Optional*</span></div>
+          <div class="ds160-field-row"><label>City</label><input type="text" class="ds160-form-input" name="homeCity" style="max-width:200px"></div>
+          <div class="ds160-field-row"><label>State/Province</label><input type="text" class="ds160-form-input" name="homeState" style="max-width:150px"><label><input type="checkbox" name="homeStateNA"> Does Not Apply</label></div>
+          <div class="ds160-field-row"><label>Postal Zone/ZIP Code</label><input type="text" class="ds160-form-input" name="homeZip" style="max-width:120px"><label><input type="checkbox" name="homeZipNA"> Does Not Apply</label></div>
+          <div class="ds160-field-row"><label>Country/Region</label><select class="ds160-form-select ds160-country-select" name="permanentResidentCountry" style="max-width:200px" data-country-select><option value="">-SELECT-</option></select></div>
+          <div class="ds160-q-block">
+            <div class="q">Q: Is your Mailing Address the same as your Home Address?</div>
+            <div class="a"><label><input type="radio" name="mailSame" value="yes" checked> Yes</label><label><input type="radio" name="mailSame" value="no"> No</label></div>
+          </div>
+          <h3 style="font-size:1rem; margin:1rem 0 0.5rem">Phone</h3>
+          <div class="ds160-field-row"><label>Primary Phone Number</label><input type="text" class="ds160-form-input" name="primaryPhone" style="max-width:200px"></div>
+          <div class="ds160-field-row"><label>Secondary Phone Number</label><input type="text" class="ds160-form-input" name="secondaryPhone" style="max-width:200px"><label><input type="checkbox" name="secondaryPhoneNA"> Does Not Apply</label></div>
+          <div class="ds160-field-row"><label>Work Phone Number</label><input type="text" class="ds160-form-input" name="workPhone" style="max-width:200px"><label><input type="checkbox" name="workPhoneNA"> Does Not Apply</label></div>
+          <h3 style="font-size:1rem; margin:1rem 0 0.5rem">Email Address</h3>
+          <div class="ds160-field-row"><label>Email Address</label><input type="text" class="ds160-form-input" name="email" type="email" style="max-width:300px" placeholder="e.g., email@example.com"></div>
+          <p style="font-size:0.85rem; color:#666; margin-top:0.25rem">(e.g., emailaddress@example.com)</p>
+        </div>
+        <div class="ds160-help-col">
+          <div class="ds160-help-box"><h4>Help: Phone</h4>You must provide a primary phone number. The primary phone number should be the phone number at which you are most likely to be reached; this could be a land line or a cellular/mobile number.</div>
+          <div class="ds160-help-box"><h4>Help: Email Address</h4>You must provide an email address. The email address you provide will be used for correspondence purposes. Provide an email address that is secure and to which you have reasonable access.</div>
+        </div>
+      </div>
+      <div class="ds160-bottom-nav">
+        <button type="button" class="ds160-btn-back" data-prev="4">◀ Back: Personal</button>
+        <button type="button" class="ds160-btn-save">Save</button>
+        <button type="button" class="ds160-btn-next" data-next="6">Next: Passport ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page 6: Passport Information -->
+  <div class="ds160-step form-page" data-step="6">
+    <div class="ds160-main">
+      <div class="ds160-page-title">
+        <div class="ds160-page-title-main ds160-dynamic-title">Online Nonimmigrant Visa Application (DS-160)</div>
+      </div>
+      <div class="ds160-form-layout">
+        <aside class="ds160-sidebar">
+          <div class="ds160-nav-item done">✓ Getting Started</div>
+          <div class="ds160-nav-item done">✓ Personal</div>
+          <div class="ds160-nav-item done">✓ Address and Phone</div>
+          <div class="ds160-nav-item active">► Passport</div>
+          <div class="ds160-nav-item">Travel</div>
+          <div class="ds160-nav-item">Travel Companions</div>
+          <div class="ds160-nav-item">Previous Travel</div>
+          <div class="ds160-nav-item">Point of Contact</div>
+          <div class="ds160-nav-item">Family</div>
+          <div class="ds160-nav-item">Work / Education / Training</div>
+          <div class="ds160-nav-item">Security and Background</div>
+          <div style="margin-top:1rem; padding:0.5rem; background:#e0e0e0; font-size:0.75rem;"><strong>Help: Navigation Buttons</strong><br>Click on the buttons above to access previously entered data.</div>
+        </aside>
+        <div class="ds160-form-content">
+          <h2 class="ds160-section-heading">Passport Information</h2>
+          <div class="ds160-field-row">
+            <label>Passport/Travel Document Type</label>
+            <select class="ds160-form-select" name="passportType" style="max-width:200px"><option value="">-SELECT-</option><option>REGULAR</option><option>OFFICIAL</option><option>DIPLOMATIC</option></select>
+          </div>
+          <div class="ds160-field-row">
+            <label>Passport/Travel Document Number</label>
+            <input type="text" class="ds160-form-input" name="passportNumber" style="max-width:200px" placeholder="Enter passport number">
+          </div>
+          <div class="ds160-field-row">
+            <label>Passport Book Number</label>
+            <input type="text" class="ds160-form-input" name="passportBookNumber" style="max-width:150px">
+            <label><input type="checkbox" name="passportBookNA"> Does Not Apply</label>
+          </div>
+          <div class="ds160-field-row">
+            <label>Country/Authority that Issued Passport/Travel Document</label>
+            <select class="ds160-form-select ds160-country-select" name="passportIssuingCountry" style="max-width:200px" data-country-select><option value="">-SELECT-</option></select>
+          </div>
+          <h3 style="font-size:1rem; margin:1rem 0 0.5rem">Where was the Passport/Travel Document Issued?</h3>
+          <div class="ds160-field-row"><label>City</label><input type="text" class="ds160-form-input" name="passportIssueCity" style="max-width:200px"></div>
+          <div class="ds160-field-row"><label>State/Province *If shown on passport</label><input type="text" class="ds160-form-input" name="passportIssueState" style="max-width:200px"></div>
+          <div class="ds160-field-row"><label>Country/Region</label><select class="ds160-form-select ds160-country-select" name="passportIssuePlaceCountry" style="max-width:200px" data-country-select><option value="">-SELECT-</option></select></div>
+          <div class="ds160-field-row">
+            <label>Issuance Date</label>
+            <select name="passportIssueDay" style="max-width:60px"><option value="">DD</option></select>
+            <select name="passportIssueMonth" style="max-width:70px"><option value="">MMM</option></select>
+            <select name="passportIssueYear" style="max-width:80px"><option value="">YYYY</option></select>
+            <span class="ds160-optional">(Format: DD-MMM-YYYY)</span>
+          </div>
+          <div class="ds160-field-row">
+            <label>Expiration Date</label>
+            <select name="passportExpDay" style="max-width:60px"><option value="">DD</option></select>
+            <select name="passportExpMonth" style="max-width:70px"><option value="">MMM</option></select>
+            <select name="passportExpYear" style="max-width:80px"><option value="">YYYY</option></select>
+            <label><input type="checkbox"> Does Not Apply</label>
+          </div>
+          <div class="ds160-q-block">
+            <div class="q">Q: Have you ever lost a passport or had one stolen?</div>
+            <div class="a"><label><input type="radio" name="passportLost" value="yes"> Yes</label><label><input type="radio" name="passportLost" value="no" checked> No</label></div>
+          </div>
+        </div>
+        <div class="ds160-help-col">
+          <div class="ds160-help-box"><h4>Help: Passport/Travel Document Number</h4>Enter the information on the travel document you will be using when traveling. Your travel document should be a valid, unexpired passport.</div>
+          <div class="ds160-help-box"><h4>Help: Passport Book Number</h4>The Passport Book Number is commonly called the inventory control number. You may or may not have a Passport Book Number on your passport.</div>
+          <div class="ds160-help-box"><h4>Help: Expiration Date</h4>In most cases your passport must have at least six months of validity beyond the date of your visa application and/or your arrival in your destination country.</div>
+        </div>
+      </div>
+      <div class="ds160-bottom-nav">
+        <button type="button" class="ds160-btn-back" data-prev="5">◀ Back: Address and Phone</button>
+        <button type="button" class="ds160-btn-save">Save</button>
+        <button type="button" class="ds160-btn-next" data-next="7">Next: Travel ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page 7: Travel Information -->
+  <div class="ds160-step form-page" data-step="7">
+    <div class="ds160-main">
+      <div class="ds160-page-title">
+        <div class="ds160-page-title-main ds160-dynamic-title">Online Nonimmigrant Visa Application (DS-160)</div>
+      </div>
+      <div class="ds160-form-layout">
+        <aside class="ds160-sidebar">
+          <div class="ds160-nav-item done">✓ Getting Started</div>
+          <div class="ds160-nav-item done">✓ Personal</div>
+          <div class="ds160-nav-item done">✓ Address and Phone</div>
+          <div class="ds160-nav-item done">✓ Passport</div>
+          <div class="ds160-nav-item active">► Travel</div>
+          <div class="ds160-nav-item">Travel Companions</div>
+          <div class="ds160-nav-item">Previous Travel</div>
+          <div class="ds160-nav-item">Point of Contact</div>
+          <div class="ds160-nav-item">Family</div>
+          <div class="ds160-nav-item">Work / Education / Training</div>
+          <div class="ds160-nav-item">Security and Background</div>
+          <div style="margin-top:1rem; padding:0.5rem; background:#e0e0e0; font-size:0.75rem;"><strong>Help: Navigation Buttons</strong><br>Click on the buttons above to access previously entered data.</div>
+        </aside>
+        <div class="ds160-form-content">
+          <h2 class="ds160-section-heading">Travel Information</h2>
+          <div class="ds160-note-box">NOTE: Provide the following information concerning your travel plans.</div>
+          <h3 style="font-size:1rem; margin:1rem 0 0.5rem">Provide the following information:</h3>
+          <div class="ds160-field-row">
+            <label>Purpose of Trip</label>
+            <select class="ds160-form-select" id="travelPurposeSelect" name="travelPurpose" style="max-width:280px">
+              <option value="">PLEASE SELECT A VISA CLASS</option>
+              <option>TOURISM (B2)</option>
+              <option>BUSINESS (B1)</option>
+              <option>BUSINESS AND TOURISM (B1/B2)</option>
+              <option>STUDENT (F1)</option>
+              <option>EXCHANGE VISITOR (J1)</option>
+              <option>SPECIALTY OCCUPATION (H1B)</option>
+              <option>ALIEN IN TRANSIT (C)</option>
+              <option>CREWMEMBER IN TRANSIT (C1/D)</option>
+              <option>OTHER</option>
+            </select>
+          </div>
+          <div class="ds160-field-row" id="travelSpecifyRow">
+            <label>Specify</label>
+            <select class="ds160-form-select" name="travelSpecify" style="max-width:280px"><option value="">-SELECT-</option><option>CREWMEMBER IN TRANSIT (C1/D)</option><option>CONFERENCE/SEMINAR</option><option>MEDICAL TREATMENT</option><option>FAMILY VISIT</option><option>OTHER</option></select>
+          </div>
+          <p><a href="#">+ Add Another</a> <a href="#">- Remove</a></p>
+          <div class="ds160-q-block">
+            <div class="q">Q: Have you made specific travel plans?</div>
+            <div class="a"><label><input type="radio" name="travelPlans" value="yes"> Yes</label><label><input type="radio" name="travelPlans" value="no" checked> No</label></div>
+          </div>
+          <div class="ds160-field-row">
+            <label>Intended Date of Arrival</label>
+            <select name="arrivalDay" style="max-width:60px"><option value="">DD</option></select>
+            <select name="arrivalMonth" style="max-width:70px"><option value="">MMM</option></select>
+            <select name="arrivalYear" style="max-width:80px"><option value="">YYYY</option></select>
+            <span class="ds160-optional">(Format: DD-MMM-YYYY)</span>
+          </div>
+          <div class="ds160-field-row">
+            <label>Intended Length of Stay</label>
+            <input type="text" class="ds160-form-input" name="lengthOfStay" style="max-width:60px" placeholder="e.g., 1">
+            <select name="lengthOfStayUnit" style="max-width:100px"><option value="">-SELECT-</option><option>MONTHS</option><option>DAYS</option><option>WEEKS</option></select>
+          </div>
+          <div class="ds160-field-row">
+            <label>Person/Entity Paying for Your Trip</label>
+            <select class="ds160-form-select" name="tripPayer" style="max-width:280px"><option value="">-SELECT ONE-</option><option>OTHER COMPANY/ORGANIZATION</option><option>SELF</option><option>OTHER PERSON</option></select>
+          </div>
+          <h3 style="font-size:1rem; margin:1rem 0 0.5rem">Provide the following information:</h3>
+          <div class="ds160-field-row"><label>Name of Company/Organization Paying for Trip</label><input type="text" class="ds160-form-input" name="payerName" style="max-width:280px"></div>
+          <div class="ds160-field-row"><label>Telephone Number</label><input type="text" class="ds160-form-input" name="payerPhone" style="max-width:180px"></div>
+          <div class="ds160-field-row"><label>Relationship to You</label><input type="text" class="ds160-form-input" name="payerRelationship" style="max-width:200px"></div>
+          <h4 style="font-size:0.95rem; margin:0.75rem 0 0.5rem">Address of Company/Organization Paying</h4>
+          <div class="ds160-field-row"><label>Street Address (Line 1)</label><input type="text" class="ds160-form-input" name="payerStreet1" style="max-width:300px"></div>
+          <div class="ds160-field-row"><label>Street Address (Line 2)</label><input type="text" class="ds160-form-input" name="payerStreet2" style="max-width:300px"><span class="ds160-optional">*Optional*</span></div>
+          <div class="ds160-field-row"><label>City</label><input type="text" class="ds160-form-input" name="payerCity" style="max-width:150px"></div>
+          <div class="ds160-field-row"><label>State/Province</label><input type="text" class="ds160-form-input" name="payerState" style="max-width:80px"><label><input type="checkbox" name="payerStateNA"> Does Not Apply</label></div>
+          <div class="ds160-field-row"><label>Postal Zone/ZIP Code</label><input type="text" class="ds160-form-input" name="payerZip" style="max-width:100px"><label><input type="checkbox" name="payerZipNA"> Does Not Apply</label></div>
+          <div class="ds160-field-row"><label>Country/Region</label><select class="ds160-form-select ds160-country-select" name="payerCountry" style="max-width:220px" data-country-select><option value="">-SELECT-</option></select></div>
+        </div>
+        <div class="ds160-help-col">
+          <div class="ds160-help-box"><h4>Help: Arrival Plans</h4>If you are unsure of your travel plans, please provide an estimate.</div>
+          <div class="ds160-help-box"><h4>Help: Payer Address</h4>Provide the street address, apartment number (if applicable), city, state or province, country, and postal zone (if applicable) of the person or organization that is paying for your travel.</div>
+        </div>
+      </div>
+      <div class="ds160-bottom-nav">
+        <button type="button" class="ds160-btn-back" data-prev="6">◀ Back: Passport</button>
+        <button type="button" class="ds160-btn-save">Save</button>
+        <button type="button" class="ds160-btn-next" data-next="8">Next: Travel Companions ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page 8: Travel Companions Information -->
+  <div class="ds160-step form-page" data-step="8">
+    <div class="ds160-main">
+      <div class="ds160-page-title">
+        <div class="ds160-page-title-main ds160-dynamic-title">Online Nonimmigrant Visa Application (DS-160)</div>
+      </div>
+      <div class="ds160-form-layout">
+        <aside class="ds160-sidebar">
+          <div class="ds160-nav-item done">✓ Getting Started</div>
+          <div class="ds160-nav-item done">✓ Personal</div>
+          <div class="ds160-nav-item done">✓ Address and Phone</div>
+          <div class="ds160-nav-item done">✓ Passport</div>
+          <div class="ds160-nav-item done">✓ Travel</div>
+          <div class="ds160-nav-item active">► Travel Companions</div>
+          <div class="ds160-nav-item">Previous Travel</div>
+          <div class="ds160-nav-item">Point of Contact</div>
+          <div class="ds160-nav-item">Family</div>
+          <div class="ds160-nav-item">Work / Education / Training</div>
+          <div class="ds160-nav-item">Security and Background</div>
+          <div style="margin-top:1rem; padding:0.5rem; background:#e0e0e0; font-size:0.75rem;"><strong>Help: Navigation Buttons</strong><br>Click on the buttons above to access previously entered data.</div>
+        </aside>
+        <div class="ds160-form-content">
+          <h2 class="ds160-section-heading">Travel Companions Information</h2>
+          <div class="ds160-note-box">NOTE: Provide the following travel companion information.</div>
+          <div class="ds160-q-block">
+            <div class="q">Persons traveling with you / Q: Are there other persons traveling with you?</div>
+            <div class="a"><label><input type="radio" name="travelCompanions" value="yes" id="travelCompanionsYes"> Yes</label><label><input type="radio" name="travelCompanions" value="no" checked id="travelCompanionsNo"> No</label></div>
+          </div>
+          <div class="ds160-companions-section" id="ds160CompanionsSection" style="display:none">
+            <div class="ds160-companions-header">
+              <h3 class="ds160-companions-title">Provide the following information for each person traveling with you:</h3>
+              <button type="button" class="ds160-btn-add-companion" id="ds160AddCompanion">+ ADD PERSON</button>
+            </div>
+            <div class="ds160-companions-list" id="ds160CompanionsList"></div>
+          </div>
+        </div>
+        <div class="ds160-help-col">
+          <div class="ds160-help-box"><h4>Help: Traveling with Others</h4>You should answer Yes to this question if you are traveling with family, as part of an organized tour, or as part of a performing group or athletic team. You do not need to list individuals who are traveling with you for the purposes of employment with the same employer.</div>
+        </div>
+      </div>
+      <div class="ds160-bottom-nav">
+        <button type="button" class="ds160-btn-back" data-prev="7">◀ Back: Travel</button>
+        <button type="button" class="ds160-btn-save">Save</button>
+        <button type="button" class="ds160-btn-next" data-next="9">Next: Previous Travel ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page 9: Previous Travel Information -->
+  <div class="ds160-step form-page" data-step="9">
+    <div class="ds160-main">
+      <div class="ds160-page-title">
+        <div class="ds160-page-title-main ds160-dynamic-title">Online Nonimmigrant Visa Application (DS-160)</div>
+      </div>
+      <div class="ds160-form-layout">
+        <aside class="ds160-sidebar">
+          <div class="ds160-nav-item done">✓ Getting Started</div>
+          <div class="ds160-nav-item done">✓ Personal</div>
+          <div class="ds160-nav-item done">✓ Address and Phone</div>
+          <div class="ds160-nav-item done">✓ Passport</div>
+          <div class="ds160-nav-item done">✓ Travel</div>
+          <div class="ds160-nav-item done">✓ Travel Companions</div>
+          <div class="ds160-nav-item active">► Previous Travel</div>
+          <div class="ds160-nav-item">Point of Contact</div>
+          <div class="ds160-nav-item">Family</div>
+          <div class="ds160-nav-item">Work / Education / Training</div>
+          <div class="ds160-nav-item">Security and Background</div>
+          <div style="margin-top:1rem; padding:0.5rem; background:#e0e0e0; font-size:0.75rem;"><strong>Help: Navigation Buttons</strong><br>Click on the buttons above to access previously entered data.</div>
+        </aside>
+        <div class="ds160-form-content">
+          <h2 class="ds160-section-heading">Previous Travel Information</h2>
+          <div class="ds160-note-box">NOTE: Provide the following previous travel information. Provide complete and accurate information to all questions that require an explanation.</div>
+          <div class="ds160-q-block">
+            <div class="q">Q: Have you ever been in your destination country?</div>
+            <div class="a"><label><input type="radio" name="beenInUS" value="yes"> Yes</label><label><input type="radio" name="beenInUS" value="no" checked> No</label></div>
+          </div>
+          <div class="ds160-q-block">
+            <div class="q">Q: Have you ever been issued a visa for your destination country?</div>
+            <div class="a"><label><input type="radio" name="issuedVisa" value="yes"> Yes</label><label><input type="radio" name="issuedVisa" value="no" checked> No</label></div>
+          </div>
+          <div class="ds160-q-block">
+            <div class="q">Q: Have you ever been refused a visa, or been refused admission to your destination country, or withdrawn your application for admission at the port of entry?</div>
+            <div class="a"><label><input type="radio" name="refusedVisa" value="yes"> Yes</label><label><input type="radio" name="refusedVisa" value="no" checked> No</label></div>
+          </div>
+          <div class="ds160-q-block">
+            <div class="q">Q: Has anyone ever filed an immigrant petition on your behalf with the immigration authorities of your destination country?</div>
+            <div class="a"><label><input type="radio" name="immigrantPetition" value="yes"> Yes</label><label><input type="radio" name="immigrantPetition" value="no" checked> No</label></div>
+          </div>
+        </div>
+        <div class="ds160-help-col"></div>
+      </div>
+      <div class="ds160-bottom-nav">
+        <button type="button" class="ds160-btn-back" data-prev="8">◀ Back: Travel Companions</button>
+        <button type="button" class="ds160-btn-save">Save</button>
+        <button type="button" class="ds160-btn-next" data-next="10">Next: Point of Contact ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page 10: Point of Contact Information -->
+  <div class="ds160-step form-page" data-step="10">
+    <div class="ds160-main">
+      <div class="ds160-page-title"><div class="ds160-page-title-main ds160-dynamic-title">Point of Contact Information</div></div>
+      <div class="ds160-form-layout">
+        <aside class="ds160-sidebar">
+          <div class="ds160-nav-item done">✓ Getting Started</div>
+          <div class="ds160-nav-item done">✓ Personal</div>
+          <div class="ds160-nav-item done">✓ Address and Phone</div>
+          <div class="ds160-nav-item done">✓ Passport</div>
+          <div class="ds160-nav-item done">✓ Travel</div>
+          <div class="ds160-nav-item done">✓ Travel Companions</div>
+          <div class="ds160-nav-item done">✓ Previous Travel</div>
+          <div class="ds160-nav-item active">► Point of Contact</div>
+          <div class="ds160-nav-item">Family</div>
+          <div class="ds160-nav-item">Work / Education / Training</div>
+          <div class="ds160-nav-item">Security and Background</div>
+          <div class="ds160-nav-item">Crew Visa</div>
+          <div style="margin-top:1rem; padding:0.5rem; background:#e0e0e0; font-size:0.75rem;"><strong>Help: Navigation Buttons</strong><br>Click on the buttons above to access previously entered data.</div>
+        </aside>
+        <div class="ds160-form-content">
+          <h2 class="ds160-section-heading">Point of Contact Information</h2>
+          <div class="ds160-note-box">NOTE: Provide a point of contact in your destination country. This can be the person or organization you will stay with or visit.</div>
+          <div class="ds160-field-row">
+            <label>Contact Type</label>
+            <select class="ds160-form-select" name="contactType" style="max-width:200px"><option value="">-SELECT-</option><option>Person</option><option>Organization</option><option>Hotel</option><option>Do Not Know</option></select>
+          </div>
+          <div class="ds160-field-row"><label>Contact Full Name / Organization Name</label><input type="text" class="ds160-form-input" name="contactName" style="max-width:300px"></div>
+          <div class="ds160-field-row"><label>Relationship to You</label><select class="ds160-form-select" name="contactRelationship" style="max-width:200px"><option value="">-SELECT-</option><option>Friend</option><option>Relative</option><option>Employer</option><option>Hotel</option><option>Other</option></select></div>
+          <div class="ds160-field-row"><label>Phone Number</label><input type="text" class="ds160-form-input" name="contactPhone" style="max-width:200px"></div>
+          <div class="ds160-field-row"><label>Email Address</label><input type="text" class="ds160-form-input" name="contactEmail" type="email" style="max-width:280px"></div>
+          <h3 style="font-size:1rem; margin:1rem 0 0.5rem">Point of Contact Address</h3>
+          <div class="ds160-field-row"><label>Street Address</label><input type="text" class="ds160-form-input" name="contactStreet" style="max-width:350px"></div>
+          <div class="ds160-field-row"><label>City</label><input type="text" class="ds160-form-input" name="contactCity" style="max-width:180px"></div>
+          <div class="ds160-field-row"><label>State</label><input type="text" class="ds160-form-input" name="contactState" style="max-width:100px" placeholder="e.g., CA"></div>
+          <div class="ds160-field-row"><label>ZIP Code</label><input type="text" class="ds160-form-input" name="contactZip" style="max-width:100px"></div>
+          <div class="ds160-field-row"><label>Country/Region</label><select class="ds160-form-select ds160-country-select" name="contactCountry" style="max-width:220px" data-country-select><option value="">-SELECT-</option></select></div>
+        </div>
+        <div class="ds160-help-col">
+          <div class="ds160-help-box"><h4>Help: Point of Contact</h4>Provide the name and contact information of a person or organization in your destination country that you plan to visit or stay with. If you do not know your contact yet, you may enter the hotel or temporary address where you will stay.</div>
+        </div>
+      </div>
+      <div class="ds160-bottom-nav">
+        <button type="button" class="ds160-btn-back" data-prev="9">◀ Back: Previous Travel</button>
+        <button type="button" class="ds160-btn-save">Save</button>
+        <button type="button" class="ds160-btn-next" data-next="11">Next: Family ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page 11: Family Information - Relatives -->
+  <div class="ds160-step form-page" data-step="11">
+    <div class="ds160-main">
+      <div class="ds160-page-title">
+        <div class="ds160-page-title-main ds160-dynamic-title">Online Nonimmigrant Visa Application (DS-160)</div>
+      </div>
+      <div class="ds160-form-layout">
+        <aside class="ds160-sidebar">
+          <div class="ds160-nav-item done">✓ Getting Started</div>
+          <div class="ds160-nav-item done">✓ Personal</div>
+          <div class="ds160-nav-item done">✓ Address and Phone</div>
+          <div class="ds160-nav-item done">✓ Passport</div>
+          <div class="ds160-nav-item done">✓ Travel</div>
+          <div class="ds160-nav-item done">✓ Travel Companions</div>
+          <div class="ds160-nav-item done">✓ Previous Travel</div>
+          <div class="ds160-nav-item done">✓ Point of Contact</div>
+          <div class="ds160-nav-item active">► Family</div>
+          <div class="ds160-nav-sub"><div class="ds160-nav-item active">Relatives</div></div>
+          <div class="ds160-nav-item">Work / Education / Training</div>
+          <div class="ds160-nav-item">Security and Background</div>
+          <div class="ds160-nav-item">Crew Visa</div>
+          <div style="margin-top:1rem; padding:0.5rem; background:#e0e0e0; font-size:0.75rem;"><strong>Help: Navigation Buttons</strong><br>Click on the buttons above to access previously entered data.</div>
+        </aside>
+        <div class="ds160-form-content">
+          <h2 class="ds160-section-heading">Family Information: Relatives</h2>
+          <div class="ds160-note-box">NOTE: Please provide the following information concerning your biological parents. If you are adopted, please provide the following information on your adoptive parents.</div>
+          <h3 style="font-size:1rem; margin:1rem 0 0.5rem">Father's Full Name and Date of Birth</h3>
+          <div class="ds160-field-row"><label>Surnames</label><input type="text" class="ds160-form-input" placeholder="(e.g., Hernandez Garcia)" style="max-width:250px"><label><input type="checkbox"> Do Not Know</label></div>
+          <div class="ds160-field-row"><label>Given Names</label><input type="text" class="ds160-form-input" placeholder="(e.g., Juan Miguel)" style="max-width:250px"><label><input type="checkbox"> Do Not Know</label></div>
+          <div class="ds160-field-row">
+            <label>Date of Birth</label>
+            <select style="max-width:60px"><option>19</option></select>
+            <select style="max-width:70px"><option>JAN</option></select>
+            <select style="max-width:80px"><option>1965</option></select>
+            <span class="ds160-optional">(Format: DD-MMM-YYYY)</span>
+            <label><input type="checkbox"> Do Not Know</label>
+          </div>
+          <div class="ds160-q-block">
+            <div class="q">Q: Is your father in your destination country?</div>
+            <div class="a"><label><input type="radio" name="fatherInUS" value="yes"> Yes</label><label><input type="radio" name="fatherInUS" value="no" checked> No</label></div>
+          </div>
+          <h3 style="font-size:1rem; margin:1rem 0 0.5rem">Mother's Full Name and Date of Birth</h3>
+          <div class="ds160-field-row"><label>Surnames</label><input type="text" class="ds160-form-input" placeholder="(e.g., Hernandez Garcia)" style="max-width:250px"><label><input type="checkbox"> Do Not Know</label></div>
+          <div class="ds160-field-row"><label>Given Names</label><input type="text" class="ds160-form-input" placeholder="(e.g., Juanita Miguel)" style="max-width:250px"><label><input type="checkbox"> Do Not Know</label></div>
+          <div class="ds160-field-row">
+            <label>Date of Birth</label>
+            <select style="max-width:60px"><option>31</option></select>
+            <select style="max-width:70px"><option>MAR</option></select>
+            <select style="max-width:80px"><option>1966</option></select>
+            <span class="ds160-optional">(Format: DD-MMM-YYYY)</span>
+            <label><input type="checkbox"> Do Not Know</label>
+          </div>
+          <div class="ds160-q-block">
+            <div class="q">Q: Is your mother in your destination country?</div>
+            <div class="a"><label><input type="radio" name="motherInUS" value="yes"> Yes</label><label><input type="radio" name="motherInUS" value="no" checked> No</label></div>
+          </div>
+          <div class="ds160-q-block">
+            <div class="q">Q: Do you have any immediate relatives, not including parents, in your destination country?</div>
+            <div class="a"><label><input type="radio" name="immediateRelatives" value="yes"> Yes</label><label><input type="radio" name="immediateRelatives" value="no" checked> No</label></div>
+          </div>
+          <div class="ds160-q-block">
+            <div class="q">Q: Do you have any other relatives in your destination country?</div>
+            <div class="a"><label><input type="radio" name="otherRelatives" value="yes"> Yes</label><label><input type="radio" name="otherRelatives" value="no" checked> No</label></div>
+          </div>
+        </div>
+        <div class="ds160-help-col">
+          <div class="ds160-help-box"><h4>Help: Immediate Relatives</h4>Means fiancé/fiancée, spouse (husband/wife), child (son/daughter), or sibling (brother/sister).</div>
+        </div>
+      </div>
+      <div class="ds160-bottom-nav">
+        <button type="button" class="ds160-btn-back" data-prev="10">◀ Back: Point of Contact</button>
+        <button type="button" class="ds160-btn-save">Save</button>
+        <button type="button" class="ds160-btn-next" data-next="12">Next: Work/Education/Training ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page 12: Present Work/Education/Training -->
+  <div class="ds160-step form-page" data-step="12">
+    <div class="ds160-main">
+      <div class="ds160-page-title"><div class="ds160-page-title-main ds160-dynamic-title">Online Nonimmigrant Visa Application (DS-160)</div></div>
+      <div class="ds160-form-layout">
+        <aside class="ds160-sidebar">
+          <div class="ds160-nav-item done">✓ Getting Started</div>
+          <div class="ds160-nav-item done">✓ Personal</div>
+          <div class="ds160-nav-item done">✓ Address and Phone</div>
+          <div class="ds160-nav-item done">✓ Passport</div>
+          <div class="ds160-nav-item done">✓ Travel</div>
+          <div class="ds160-nav-item done">✓ Travel Companions</div>
+          <div class="ds160-nav-item done">✓ Previous Travel</div>
+          <div class="ds160-nav-item done">✓ Family</div>
+          <div class="ds160-nav-item active">► Work / Education / Training</div>
+          <div class="ds160-nav-sub"><div class="ds160-nav-item active">Present</div></div>
+          <div class="ds160-nav-sub"><div class="ds160-nav-item">Previous</div></div>
+          <div class="ds160-nav-sub"><div class="ds160-nav-item">Additional</div></div>
+          <div class="ds160-nav-item">Security and Background</div>
+          <div class="ds160-nav-item">Crew Visa</div>
+          <div style="margin-top:1rem; padding:0.5rem; background:#e0e0e0; font-size:0.75rem;"><strong>Help: Navigation Buttons</strong><br>Click on the buttons above to access previously entered data.</div>
+        </aside>
+        <div class="ds160-form-content">
+          <h2 class="ds160-section-heading">Present Work/Education/Training Information</h2>
+          <div class="ds160-note-box">NOTE: Provide the following information concerning your current employment or education.</div>
+          <div class="ds160-field-row">
+            <label>Primary Occupation</label>
+            <select class="ds160-form-select" id="primaryOccupation" style="max-width:200px">
+              <option>EMPLOYED</option>
+              <option>STUDENT</option>
+              <option>RETIRED</option>
+              <option>HOMEMAKER</option>
+              <option>UNEMPLOYED</option>
+              <option value="OTHER">OTHER</option>
+            </select>
+          </div>
+          <div class="ds160-field-row" id="specifyOtherRow" style="display:none">
+            <label>Specify Other</label>
+            <textarea class="ds160-form-input" rows="2" style="max-width:400px" placeholder="e.g., TOUR GUIDE"></textarea>
+          </div>
+          <div class="ds160-field-row">
+            <label>Present Employer or School Name</label>
+            <input type="text" class="ds160-form-input" name="employerName" style="max-width:300px" placeholder="Name">
+          </div>
+          <h3 style="font-size:1rem; margin:1rem 0 0.5rem">Present employer or school address:</h3>
+          <div class="ds160-field-row"><label>Street Address (Line 1)</label><input type="text" class="ds160-form-input" name="employerStreet1" style="max-width:350px"></div>
+          <div class="ds160-field-row"><label>Street Address (Line 2)</label><input type="text" class="ds160-form-input" name="employerStreet2" style="max-width:350px"><span class="ds160-optional">*Optional*</span></div>
+          <div class="ds160-field-row"><label>City</label><input type="text" class="ds160-form-input" name="employerCity" style="max-width:180px"></div>
+          <div class="ds160-field-row"><label>State/Province</label><input type="text" class="ds160-form-input" name="employerState" style="max-width:120px"><label><input type="checkbox" name="employerStateNA"> Does Not Apply</label></div>
+          <div class="ds160-field-row"><label>Postal Zone/ZIP Code</label><input type="text" class="ds160-form-input" name="employerZip" style="max-width:120px"><label><input type="checkbox" name="employerZipNA"> Does Not Apply</label></div>
+          <div class="ds160-field-row"><label>Country/Region</label><select class="ds160-form-select ds160-country-select" name="employerCountry" style="max-width:220px" data-country-select><option value="">-SELECT-</option></select></div>
+          <div class="ds160-field-row"><label>Phone Number</label><input type="text" class="ds160-form-input" name="employerPhone" style="max-width:180px"></div>
+          <div class="ds160-field-row">
+            <label>Monthly Income in Local Currency (if employed)</label>
+            <input type="text" class="ds160-form-input" style="max-width:120px" placeholder="e.g., 2400">
+            <label><input type="checkbox"> Does Not Apply</label>
+          </div>
+          <div class="ds160-field-row">
+            <label>Briefly describe your duties:</label>
+            <textarea class="ds160-form-input" rows="3" style="max-width:450px" placeholder="e.g., PLAN AND ORGANIZE INTERNATIONAL TOURS..."></textarea>
+          </div>
+          <div class="ds160-field-row ds160-student-fields" id="ds160StudentFields" style="display:none">
+            <label>SEVIS ID (if F1/J1)</label>
+            <input type="text" class="ds160-form-input" name="sevisId" placeholder="e.g., N0001234567" style="max-width:180px">
+          </div>
+          <div class="ds160-field-row ds160-student-fields" id="ds160StudentFields2" style="display:none">
+            <label>School/Program Name (if F1/J1)</label>
+            <input type="text" class="ds160-form-input" name="usSchoolName" placeholder="Name of institution or sponsor" style="max-width:300px">
+          </div>
+          <div class="ds160-field-row ds160-h1b-fields" id="ds160H1BFields" style="display:none">
+            <label>Employer/Petitioner Name (if H1B)</label>
+            <input type="text" class="ds160-form-input" name="usEmployerName" placeholder="Employer name" style="max-width:300px">
+          </div>
+        </div>
+        <div class="ds160-help-col"></div>
+      </div>
+      <div class="ds160-bottom-nav">
+        <button type="button" class="ds160-btn-back" data-prev="11">◀ Back: Family</button>
+        <button type="button" class="ds160-btn-save">Save</button>
+        <button type="button" class="ds160-btn-next" data-next="13">Next: Work/Education: Previous ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page 13: Previous Work/Education/Training -->
+  <div class="ds160-step form-page" data-step="13">
+    <div class="ds160-main">
+      <div class="ds160-page-title"><div class="ds160-page-title-main ds160-dynamic-title">Online Nonimmigrant Visa Application (DS-160)</div></div>
+      <div class="ds160-form-layout">
+        <aside class="ds160-sidebar">
+          <div class="ds160-nav-item done">✓ Getting Started</div>
+          <div class="ds160-nav-item done">✓ Personal</div>
+          <div class="ds160-nav-item done">✓ Address and Phone</div>
+          <div class="ds160-nav-item done">✓ Passport</div>
+          <div class="ds160-nav-item done">✓ Travel</div>
+          <div class="ds160-nav-item done">✓ Travel Companions</div>
+          <div class="ds160-nav-item done">✓ Previous Travel</div>
+          <div class="ds160-nav-item done">✓ Family</div>
+          <div class="ds160-nav-item active">► Work / Education / Training</div>
+          <div class="ds160-nav-sub"><div class="ds160-nav-item">Present</div></div>
+          <div class="ds160-nav-sub"><div class="ds160-nav-item active">Previous</div></div>
+          <div class="ds160-nav-sub"><div class="ds160-nav-item">Additional</div></div>
+          <div class="ds160-nav-item">Security and Background</div>
+          <div class="ds160-nav-item">Crew Visa</div>
+          <div style="margin-top:1rem; padding:0.5rem; background:#e0e0e0; font-size:0.75rem;"><strong>Help: Navigation Buttons</strong><br>Click on the buttons above to access previously entered data.</div>
+        </aside>
+        <div class="ds160-form-content">
+          <h2 class="ds160-section-heading">Previous Work/Education/Training Information</h2>
+          <div class="ds160-note-box">NOTE: Provide your employment information for the last five years that you were employed, if applicable.</div>
+          <div class="ds160-q-block">
+            <div class="q">Q: Were you previously employed?</div>
+            <div class="a"><label><input type="radio" name="prevEmployed" value="yes"> Yes</label><label><input type="radio" name="prevEmployed" value="no" checked> No</label></div>
+          </div>
+          <div class="ds160-q-block">
+            <div class="q">Q: Have you attended any educational institutions at a secondary level or above?</div>
+            <div class="a"><label><input type="radio" name="attendedSchool" value="yes"> Yes</label><label><input type="radio" name="attendedSchool" value="no" checked> No</label></div>
+          </div>
+        </div>
+        <div class="ds160-help-col">
+          <div class="ds160-help-box"><h4>Help: Level of Education</h4>You must answer Yes to this question if you have ever attended, for any length of time, a high school/secondary school (or its equivalent in your country) or college, university, graduate school, a doctoral program, or a vocational program.</div>
+        </div>
+      </div>
+      <div class="ds160-bottom-nav">
+        <button type="button" class="ds160-btn-back" data-prev="12">◀ Back: Work/Education: Present</button>
+        <button type="button" class="ds160-btn-save">Save</button>
+        <button type="button" class="ds160-btn-next" data-next="14">Next: Work/Education: Additional ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page 14: Additional Work/Education/Training -->
+  <div class="ds160-step form-page" data-step="14">
+    <div class="ds160-main">
+      <div class="ds160-page-title"><div class="ds160-page-title-main ds160-dynamic-title">Online Nonimmigrant Visa Application (DS-160)</div></div>
+      <div class="ds160-form-layout">
+        <aside class="ds160-sidebar">
+          <div class="ds160-nav-item done">✓ Getting Started</div>
+          <div class="ds160-nav-item done">✓ Personal</div>
+          <div class="ds160-nav-item done">✓ Address and Phone</div>
+          <div class="ds160-nav-item done">✓ Passport</div>
+          <div class="ds160-nav-item done">✓ Travel</div>
+          <div class="ds160-nav-item done">✓ Travel Companions</div>
+          <div class="ds160-nav-item done">✓ Previous Travel</div>
+          <div class="ds160-nav-item done">✓ Family</div>
+          <div class="ds160-nav-item active">► Work / Education / Training</div>
+          <div class="ds160-nav-sub"><div class="ds160-nav-item">Present</div></div>
+          <div class="ds160-nav-sub"><div class="ds160-nav-item">Previous</div></div>
+          <div class="ds160-nav-sub"><div class="ds160-nav-item active">Additional</div></div>
+          <div class="ds160-nav-item">Security and Background</div>
+          <div class="ds160-nav-item">Crew Visa</div>
+          <div style="margin-top:1rem; padding:0.5rem; background:#e0e0e0; font-size:0.75rem;"><strong>Help: Navigation Buttons</strong><br>Click on the buttons above to access previously entered data.</div>
+        </aside>
+        <div class="ds160-form-content">
+          <h2 class="ds160-section-heading">Additional Work/Education/Training Information</h2>
+          <div class="ds160-note-box">NOTE: Provide the following work, education, or training related information. Provide complete and accurate information to all questions that require an explanation.</div>
+          <div class="ds160-q-block">
+            <div class="q">Q: Do you belong to a clan or tribe?</div>
+            <div class="a"><label><input type="radio" name="clanTribe" value="yes"> Yes</label><label><input type="radio" name="clanTribe" value="no" checked> No</label></div>
+          </div>
+          <h3 style="font-size:1rem; margin:1rem 0 0.5rem">Provide a List of Languages You Speak</h3>
+          <div class="ds160-add-remove-list" id="ds160LanguagesList">
+            <div class="ds160-add-remove-item">
+              <div class="ds160-field-row"><label>Language Name</label><input type="text" class="ds160-form-input" name="language[]" style="max-width:200px" placeholder="e.g., ENGLISH"></div>
+              <div class="ds160-add-remove-links"><a href="#" class="ds160-add-another">+ Add Another</a> <a href="#" class="ds160-remove">- Remove</a></div>
+            </div>
+          </div>
+          <div class="ds160-q-block">
+            <div class="q">Q: Have you traveled to any countries/regions within the last five years?</div>
+            <div class="a"><label><input type="radio" name="countriesTraveled" value="yes" id="countriesTraveledYes"> Yes</label><label><input type="radio" name="countriesTraveled" value="no" checked id="countriesTraveledNo"> No</label></div>
+          </div>
+          <h3 style="font-size:1rem; margin:1rem 0 0.5rem; display:none" id="ds160CountriesHeading">Provide a List of Countries/Regions Visited</h3>
+          <div class="ds160-add-remove-list" id="ds160CountriesList" style="display:none">
+            <div class="ds160-add-remove-item">
+              <div class="ds160-field-row"><label>Country/Region</label><select class="ds160-form-select ds160-country-select" name="country[]" style="max-width:220px" data-country-select><option value="">-SELECT-</option></select></div>
+              <div class="ds160-add-remove-links"><a href="#" class="ds160-add-another">+ Add Another</a> <a href="#" class="ds160-remove">- Remove</a></div>
+            </div>
+          </div>
+          <div class="ds160-q-block">
+            <div class="q">Q: Have you belonged to, contributed to, or worked for any professional, social, or charitable organization?</div>
+            <div class="a"><label><input type="radio" name="organizations" value="yes"> Yes</label><label><input type="radio" name="organizations" value="no" checked> No</label></div>
+          </div>
+          <div class="ds160-q-block">
+            <div class="q">Q: Do you have any specialized skills or training, such as firearms, explosives, nuclear, biological, or chemical experience?</div>
+            <div class="a"><label><input type="radio" name="specializedSkills" value="yes"> Yes</label><label><input type="radio" name="specializedSkills" value="no" checked> No</label></div>
+          </div>
+          <div class="ds160-q-block">
+            <div class="q">Q: Have you ever served in the military?</div>
+            <div class="a"><label><input type="radio" name="military" value="yes"> Yes</label><label><input type="radio" name="military" value="no" checked> No</label></div>
+          </div>
+          <div class="ds160-q-block">
+            <div class="q">Q: Have you ever served in, been a member of, or been involved with a paramilitary unit, vigilante unit, rebel group, guerrilla group, or insurgent organization?</div>
+            <div class="a"><label><input type="radio" name="paramilitary" value="yes"> Yes</label><label><input type="radio" name="paramilitary" value="no" checked> No</label></div>
+          </div>
+        </div>
+        <div class="ds160-help-col"></div>
+      </div>
+      <div class="ds160-bottom-nav">
+        <button type="button" class="ds160-btn-back" data-prev="12">◀ Back: Work/Education: Previous</button>
+        <button type="button" class="ds160-btn-save">Save</button>
+        <button type="button" class="ds160-btn-next" data-next="15">Next: Security and Background ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page 15: Security and Background Part 1 -->
+  <div class="ds160-step form-page" data-step="15">
+    <div class="ds160-main">
+      <div class="ds160-page-title"><div class="ds160-page-title-main ds160-dynamic-title">Online Nonimmigrant Visa Application (DS-160)</div></div>
+      <div class="ds160-form-layout">
+        <aside class="ds160-sidebar">
+          <div class="ds160-nav-item done">✓ Getting Started</div>
+          <div class="ds160-nav-item done">✓ Personal</div>
+          <div class="ds160-nav-item done">✓ Address and Phone</div>
+          <div class="ds160-nav-item done">✓ Passport</div>
+          <div class="ds160-nav-item done">✓ Travel</div>
+          <div class="ds160-nav-item done">✓ Travel Companions</div>
+          <div class="ds160-nav-item done">✓ Previous Travel</div>
+          <div class="ds160-nav-item done">✓ Family</div>
+          <div class="ds160-nav-item done">✓ Work / Education / Training</div>
+          <div class="ds160-nav-item active">► Security and Background</div>
+          <div class="ds160-nav-sub"><div class="ds160-nav-item active">Part 1</div></div>
+          <div class="ds160-nav-sub"><div class="ds160-nav-item">Part 2</div></div>
+          <div class="ds160-nav-sub"><div class="ds160-nav-item">Part 3</div></div>
+          <div class="ds160-nav-sub"><div class="ds160-nav-item">Part 4</div></div>
+          <div class="ds160-nav-sub"><div class="ds160-nav-item">Part 5</div></div>
+          <div class="ds160-nav-item">Crew Visa</div>
+          <div style="margin-top:1rem; padding:0.5rem; background:#e0e0e0; font-size:0.75rem;"><strong>Help: Navigation Buttons</strong><br>Click on the buttons above to access previously entered data.</div>
+        </aside>
+        <div class="ds160-form-content">
+          <h2 class="ds160-section-heading">Security and Background: Part 1</h2>
+          <div class="ds160-note-box">NOTE: Provide the following security and background information. Provide complete and accurate information to all questions that require an explanation. A visa may not be issued to persons who are within specific categories defined by law as inadmissible to your destination country (except when a waiver is obtained in advance). Are any of the following applicable to you? While a YES answer does not automatically signify ineligibility for a visa, if you answer YES you may be required to personally appear before a consular officer.</div>
+          <div class="ds160-q-block">
+            <div class="q">Q: Do you have a communicable disease of public health significance? (Communicable diseases of public significance include chancroid, gonorrhea, granuloma inguinale, infectious leprosy, lymphogranuloma venereum, infectious stage syphilis, active tuberculosis, and other diseases as determined by the Department of Health and Human Services.)</div>
+            <div class="a"><label><input type="radio" name="communicableDisease" value="yes"> Yes</label><label><input type="radio" name="communicableDisease" value="no" checked> No</label></div>
+          </div>
+          <div class="ds160-q-block">
+            <div class="q">Q: Do you have a mental or physical disorder that poses or is likely to pose a threat to the safety or welfare of yourself or others?</div>
+            <div class="a"><label><input type="radio" name="mentalPhysicalDisorder" value="yes"> Yes</label><label><input type="radio" name="mentalPhysicalDisorder" value="no" checked> No</label></div>
+          </div>
+          <div class="ds160-q-block">
+            <div class="q">Q: Are you or have you ever been a drug abuser or addict?</div>
+            <div class="a"><label><input type="radio" name="drugAbuser" value="yes"> Yes</label><label><input type="radio" name="drugAbuser" value="no" checked> No</label></div>
+          </div>
+        </div>
+        <div class="ds160-help-col"></div>
+      </div>
+      <div class="ds160-bottom-nav">
+        <button type="button" class="ds160-btn-back" data-prev="14">◀ Back: Work/Education: Additional</button>
+        <button type="button" class="ds160-btn-save">Save</button>
+        <button type="button" class="ds160-btn-next" data-next="16">Next: Security/Background Part 2 ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page 16: Security and Background Part 2 -->
+  <div class="ds160-step form-page" data-step="16">
+    <div class="ds160-main">
+      <div class="ds160-page-title"><div class="ds160-page-title-main ds160-dynamic-title">Online Nonimmigrant Visa Application (DS-160)</div></div>
+      <div class="ds160-form-layout">
+        <aside class="ds160-sidebar">
+          <div class="ds160-nav-item done">✓ Getting Started</div>
+          <div class="ds160-nav-item done">✓ Personal</div>
+          <div class="ds160-nav-item done">✓ Address and Phone</div>
+          <div class="ds160-nav-item done">✓ Passport</div>
+          <div class="ds160-nav-item done">✓ Travel</div>
+          <div class="ds160-nav-item done">✓ Travel Companions</div>
+          <div class="ds160-nav-item done">✓ Previous Travel</div>
+          <div class="ds160-nav-item done">✓ Family</div>
+          <div class="ds160-nav-item done">✓ Work / Education / Training</div>
+          <div class="ds160-nav-item active">► Security and Background</div>
+          <div class="ds160-nav-sub"><div class="ds160-nav-item">Part 1</div></div>
+          <div class="ds160-nav-sub"><div class="ds160-nav-item active">Part 2</div></div>
+          <div class="ds160-nav-sub"><div class="ds160-nav-item">Part 3</div></div>
+          <div class="ds160-nav-sub"><div class="ds160-nav-item">Part 4</div></div>
+          <div class="ds160-nav-sub"><div class="ds160-nav-item">Part 5</div></div>
+          <div class="ds160-nav-item">Crew Visa</div>
+          <div style="margin-top:1rem; padding:0.5rem; background:#e0e0e0; font-size:0.75rem;"><strong>Help: Navigation Buttons</strong><br>Click on the buttons above to access previously entered data.</div>
+        </aside>
+        <div class="ds160-form-content">
+          <h2 class="ds160-section-heading">Security and Background: Part 2</h2>
+          <div class="ds160-note-box">NOTE: Provide the following security and background information. Provide complete and accurate information to all questions that require an explanation. A visa may not be issued to persons who are within specific categories defined by law as inadmissible to your destination country (except when a waiver is obtained in advance). Are any of the following applicable to you? While a YES answer does not automatically signify ineligibility for a visa, if you answer YES you may be required to personally appear before a consular officer.</div>
+          <div class="ds160-q-block">
+            <div class="q">Q: Have you ever been arrested or convicted for any offense or crime, even though subject of a pardon, amnesty, or other similar action?</div>
+            <div class="a"><label><input type="radio" name="arrestedConvicted" value="yes"> Yes</label><label><input type="radio" name="arrestedConvicted" value="no" checked> No</label></div>
+          </div>
+          <div class="ds160-q-block">
+            <div class="q">Q: Have you ever violated, or engaged in a conspiracy to violate, any law relating to controlled substances?</div>
+            <div class="a"><label><input type="radio" name="controlledSubstances" value="yes"> Yes</label><label><input type="radio" name="controlledSubstances" value="no" checked> No</label></div>
+          </div>
+          <div class="ds160-q-block">
+            <div class="q">Q: Are you coming to your destination country to engage in prostitution or unlawful commercialized vice or have you been engaged in prostitution or procuring prostitutes within the past 10 years?</div>
+            <div class="a"><label><input type="radio" name="prostitution" value="yes"> Yes</label><label><input type="radio" name="prostitution" value="no" checked> No</label></div>
+          </div>
+          <div class="ds160-q-block">
+            <div class="q">Q: Have you ever been involved in, or do you seek to engage in, money laundering?</div>
+            <div class="a"><label><input type="radio" name="moneyLaundering" value="yes"> Yes</label><label><input type="radio" name="moneyLaundering" value="no" checked> No</label></div>
+          </div>
+          <div class="ds160-q-block">
+            <div class="q">Q: Have you ever committed or conspired to commit a human trafficking offense in your destination country or elsewhere?</div>
+            <div class="a"><label><input type="radio" name="humanTrafficking" value="yes"> Yes</label><label><input type="radio" name="humanTrafficking" value="no" checked> No</label></div>
+          </div>
+          <div class="ds160-q-block">
+            <div class="q">Q: Have you ever knowingly aided, abetted, assisted or colluded with an individual who has committed, or conspired to commit a severe human trafficking offense in your destination country or elsewhere?</div>
+            <div class="a"><label><input type="radio" name="aidedTrafficking" value="yes"> Yes</label><label><input type="radio" name="aidedTrafficking" value="no" checked> No</label></div>
+          </div>
+          <div class="ds160-q-block">
+            <div class="q">Q: Are you the spouse, son, or daughter of an individual who has committed or conspired to commit a human trafficking offense in your destination country or elsewhere and have you within the last five years, knowingly benefited from the trafficking activities?</div>
+            <div class="a"><label><input type="radio" name="traffickerFamily" value="yes"> Yes</label><label><input type="radio" name="traffickerFamily" value="no" checked> No</label></div>
+          </div>
+        </div>
+        <div class="ds160-help-col"></div>
+      </div>
+      <div class="ds160-bottom-nav">
+        <button type="button" class="ds160-btn-back" data-prev="15">◀ Back: Security/Background Part 1</button>
+        <button type="button" class="ds160-btn-save">Save</button>
+        <button type="button" class="ds160-btn-next" data-next="17">Next: Security/Background Part 3 ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page 17: Security and Background Part 3 -->
+  <div class="ds160-step form-page" data-step="17">
+    <div class="ds160-main">
+      <div class="ds160-page-title"><div class="ds160-page-title-main ds160-dynamic-title">Online Nonimmigrant Visa Application (DS-160)</div></div>
+      <div class="ds160-form-layout">
+        <aside class="ds160-sidebar">
+          <div class="ds160-nav-item done">✓ Getting Started</div>
+          <div class="ds160-nav-item done">✓ Personal</div>
+          <div class="ds160-nav-item done">✓ Address and Phone</div>
+          <div class="ds160-nav-item done">✓ Passport</div>
+          <div class="ds160-nav-item done">✓ Travel</div>
+          <div class="ds160-nav-item done">✓ Travel Companions</div>
+          <div class="ds160-nav-item done">✓ Previous Travel</div>
+          <div class="ds160-nav-item done">✓ Family</div>
+          <div class="ds160-nav-item done">✓ Work / Education / Training</div>
+          <div class="ds160-nav-item active">► Security and Background</div>
+          <div class="ds160-nav-sub"><div class="ds160-nav-item">Part 1</div></div>
+          <div class="ds160-nav-sub"><div class="ds160-nav-item">Part 2</div></div>
+          <div class="ds160-nav-sub"><div class="ds160-nav-item active">Part 3</div></div>
+          <div class="ds160-nav-sub"><div class="ds160-nav-item">Part 4</div></div>
+          <div class="ds160-nav-sub"><div class="ds160-nav-item">Part 5</div></div>
+          <div class="ds160-nav-item">Crew Visa</div>
+          <div style="margin-top:1rem; padding:0.5rem; background:#e0e0e0; font-size:0.75rem;"><strong>Help: Navigation Buttons</strong><br>Click on the buttons above to access previously entered data.</div>
+        </aside>
+        <div class="ds160-form-content">
+          <h2 class="ds160-section-heading">Security and Background: Part 3</h2>
+          <div class="ds160-note-box">NOTE: Provide the following security and background information. Provide complete and accurate information to all questions that require an explanation. A visa may not be issued to persons who are within specific categories defined by law as inadmissible to your destination country (except when a waiver is obtained in advance). Are any of the following applicable to you? While a YES answer does not automatically signify ineligibility for a visa, if you answer YES you may be required to personally appear before a consular officer.</div>
+          <div class="ds160-q-block">
+            <div class="q">Q: Have you ever engaged in or do you seek to engage in espionage, sabotage, export control violations, or any other illegal activity?</div>
+            <div class="a"><label><input type="radio" name="espionage" value="yes"> Yes</label><label><input type="radio" name="espionage" value="no" checked> No</label></div>
+          </div>
+          <div class="ds160-q-block">
+            <div class="q">Q: Have you ever engaged in or do you seek to engage in terrorist activities?</div>
+            <div class="a"><label><input type="radio" name="terroristActivities" value="yes"> Yes</label><label><input type="radio" name="terroristActivities" value="no" checked> No</label></div>
+          </div>
+          <div class="ds160-q-block">
+            <div class="q">Q: Have you ever or do you intend to provide financial assistance or other support to terrorists or terrorist organizations?</div>
+            <div class="a"><label><input type="radio" name="terroristSupport" value="yes"> Yes</label><label><input type="radio" name="terroristSupport" value="no" checked> No</label></div>
+          </div>
+          <div class="ds160-q-block">
+            <div class="q">Q: Are you a member or representative of a terrorist organization?</div>
+            <div class="a"><label><input type="radio" name="terroristMember" value="yes"> Yes</label><label><input type="radio" name="terroristMember" value="no" checked> No</label></div>
+          </div>
+          <div class="ds160-q-block">
+            <div class="q">Q: Have you ever ordered, incited, committed, assisted, or otherwise participated in genocide?</div>
+            <div class="a"><label><input type="radio" name="genocide" value="yes"> Yes</label><label><input type="radio" name="genocide" value="no" checked> No</label></div>
+          </div>
+          <div class="ds160-q-block">
+            <div class="q">Q: Have you ever ordered, incited, committed, assisted, or otherwise participated in torture?</div>
+            <div class="a"><label><input type="radio" name="torture" value="yes"> Yes</label><label><input type="radio" name="torture" value="no" checked> No</label></div>
+          </div>
+          <div class="ds160-q-block">
+            <div class="q">Q: Have you ever committed, ordered, incited, assisted, or otherwise participated in extrajudicial killings, political killings, or other acts of violence?</div>
+            <div class="a"><label><input type="radio" name="extrajudicialKillings" value="yes"> Yes</label><label><input type="radio" name="extrajudicialKillings" value="no" checked> No</label></div>
+          </div>
+          <div class="ds160-q-block">
+            <div class="q">Q: Have you ever committed, ordered, incited, assisted, or otherwise participated in the recruitment or use of child soldiers?</div>
+            <div class="a"><label><input type="radio" name="childSoldiers" value="yes"> Yes</label><label><input type="radio" name="childSoldiers" value="no" checked> No</label></div>
+          </div>
+          <div class="ds160-q-block">
+            <div class="q">Q: Have you ever served as a government official and been responsible for or directly carried out severe violations of religious freedom?</div>
+            <div class="a"><label><input type="radio" name="religiousFreedom" value="yes"> Yes</label><label><input type="radio" name="religiousFreedom" value="no" checked> No</label></div>
+          </div>
+          <div class="ds160-q-block">
+            <div class="q">Q: Have you ever been directly involved in the establishment or enforcement of population controls forcing abortion or sterilization?</div>
+            <div class="a"><label><input type="radio" name="populationControls" value="yes"> Yes</label><label><input type="radio" name="populationControls" value="no" checked> No</label></div>
+          </div>
+          <div class="ds160-q-block">
+            <div class="q">Q: Have you ever been directly involved in the coercive transplantation of human organs or bodily tissue?</div>
+            <div class="a"><label><input type="radio" name="organTransplant" value="yes"> Yes</label><label><input type="radio" name="organTransplant" value="no" checked> No</label></div>
+          </div>
+        </div>
+        <div class="ds160-help-col"></div>
+      </div>
+      <div class="ds160-bottom-nav">
+        <button type="button" class="ds160-btn-back" data-prev="16">◀ Back: Security/Background Part 2</button>
+        <button type="button" class="ds160-btn-save">Save</button>
+        <button type="button" class="ds160-btn-next" data-next="18">Next: Security/Background Part 4 ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page 18: Security and Background Part 4 -->
+  <div class="ds160-step form-page" data-step="18">
+    <div class="ds160-main">
+      <div class="ds160-page-title"><div class="ds160-page-title-main ds160-dynamic-title">Online Nonimmigrant Visa Application (DS-160)</div></div>
+      <div class="ds160-form-layout">
+        <aside class="ds160-sidebar">
+          <div class="ds160-nav-item done">✓ Getting Started</div>
+          <div class="ds160-nav-item done">✓ Personal</div>
+          <div class="ds160-nav-item done">✓ Address and Phone</div>
+          <div class="ds160-nav-item done">✓ Passport</div>
+          <div class="ds160-nav-item done">✓ Travel</div>
+          <div class="ds160-nav-item done">✓ Travel Companions</div>
+          <div class="ds160-nav-item done">✓ Previous Travel</div>
+          <div class="ds160-nav-item done">✓ Family</div>
+          <div class="ds160-nav-item done">✓ Work / Education / Training</div>
+          <div class="ds160-nav-item active">► Security and Background</div>
+          <div class="ds160-nav-sub"><div class="ds160-nav-item">Part 1</div></div>
+          <div class="ds160-nav-sub"><div class="ds160-nav-item">Part 2</div></div>
+          <div class="ds160-nav-sub"><div class="ds160-nav-item">Part 3</div></div>
+          <div class="ds160-nav-sub"><div class="ds160-nav-item active">Part 4</div></div>
+          <div class="ds160-nav-sub"><div class="ds160-nav-item">Part 5</div></div>
+          <div class="ds160-nav-item">Crew Visa</div>
+          <div style="margin-top:1rem; padding:0.5rem; background:#e0e0e0; font-size:0.75rem;"><strong>Help: Navigation Buttons</strong><br>Click on the buttons above to access previously entered data.</div>
+        </aside>
+        <div class="ds160-form-content">
+          <h2 class="ds160-section-heading">Security and Background: Part 4</h2>
+          <div class="ds160-note-box">NOTE: Provide the following security and background information. Provide complete and accurate information to all questions that require an explanation. A visa may not be issued to persons who are within specific categories defined by law as inadmissible to your destination country (except when a waiver is obtained in advance). Are any of the following applicable to you? While a YES answer does not automatically signify ineligibility for a visa, if you answer YES you may be required to personally appear before a consular officer.</div>
+          <div class="ds160-q-block">
+            <div class="q">Q: Have you ever sought to obtain or assist others to obtain a visa, entry into your destination country, or any other immigration benefit by fraud or willful misrepresentation or other unlawful means?</div>
+            <div class="a"><label><input type="radio" name="visaFraud" value="yes"> Yes</label><label><input type="radio" name="visaFraud" value="no" checked> No</label></div>
+          </div>
+        </div>
+        <div class="ds160-help-col"></div>
+      </div>
+      <div class="ds160-bottom-nav">
+        <button type="button" class="ds160-btn-back" data-prev="17">◀ Back: Security/Background Part 3</button>
+        <button type="button" class="ds160-btn-save">Save</button>
+        <button type="button" class="ds160-btn-next" data-next="19">Next: Security/Background Part 5 ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page 19: Security and Background Part 5 -->
+  <div class="ds160-step form-page" data-step="19">
+    <div class="ds160-main">
+      <div class="ds160-page-title"><div class="ds160-page-title-main ds160-dynamic-title">Online Nonimmigrant Visa Application (DS-160)</div></div>
+      <div class="ds160-form-layout">
+        <aside class="ds160-sidebar">
+          <div class="ds160-nav-item done">✓ Getting Started</div>
+          <div class="ds160-nav-item done">✓ Personal</div>
+          <div class="ds160-nav-item done">✓ Address and Phone</div>
+          <div class="ds160-nav-item done">✓ Passport</div>
+          <div class="ds160-nav-item done">✓ Travel</div>
+          <div class="ds160-nav-item done">✓ Travel Companions</div>
+          <div class="ds160-nav-item done">✓ Previous Travel</div>
+          <div class="ds160-nav-item done">✓ Family</div>
+          <div class="ds160-nav-item done">✓ Work / Education / Training</div>
+          <div class="ds160-nav-item active">► Security and Background</div>
+          <div class="ds160-nav-sub"><div class="ds160-nav-item">Part 1</div></div>
+          <div class="ds160-nav-sub"><div class="ds160-nav-item">Part 2</div></div>
+          <div class="ds160-nav-sub"><div class="ds160-nav-item">Part 3</div></div>
+          <div class="ds160-nav-sub"><div class="ds160-nav-item">Part 4</div></div>
+          <div class="ds160-nav-sub"><div class="ds160-nav-item active">Part 5</div></div>
+          <div class="ds160-nav-item">Crew Visa</div>
+          <div style="margin-top:1rem; padding:0.5rem; background:#e0e0e0; font-size:0.75rem;"><strong>Help: Navigation Buttons</strong><br>Click on the buttons above to access previously entered data.</div>
+        </aside>
+        <div class="ds160-form-content">
+          <h2 class="ds160-section-heading">Security and Background: Part 5</h2>
+          <div class="ds160-note-box">NOTE: Provide the following security and background information. Provide complete and accurate information to all questions that require an explanation. A visa may not be issued to persons who are within specific categories defined by law as inadmissible to your destination country (except when a waiver is obtained in advance). Are any of the following applicable to you? While a YES answer does not automatically signify ineligibility for a visa, if you answer YES you may be required to personally appear before a consular officer.</div>
+          <div class="ds160-q-block">
+            <div class="q">Q: Have you ever withheld custody of a citizen child of your destination country from a person granted legal custody by a court?</div>
+            <div class="a"><label><input type="radio" name="withheldCustody" value="yes"> Yes</label><label><input type="radio" name="withheldCustody" value="no" checked> No</label></div>
+          </div>
+          <div class="ds160-q-block">
+            <div class="q">Q: Have you voted in your destination country in violation of any law or regulation?</div>
+            <div class="a"><label><input type="radio" name="votedIllegally" value="yes"> Yes</label><label><input type="radio" name="votedIllegally" value="no" checked> No</label></div>
+          </div>
+          <div class="ds160-q-block">
+            <div class="q">Q: Have you ever renounced citizenship of your destination country for the purposes of avoiding taxation?</div>
+            <div class="a"><label><input type="radio" name="renouncedCitizenship" value="yes"> Yes</label><label><input type="radio" name="renouncedCitizenship" value="no" checked> No</label></div>
+          </div>
+        </div>
+        <div class="ds160-help-col"></div>
+      </div>
+      <div class="ds160-bottom-nav">
+        <button type="button" class="ds160-btn-back" data-prev="18">◀ Back: Security/Background Part 4</button>
+        <button type="button" class="ds160-btn-save">Save</button>
+        <button type="button" class="ds160-btn-next" data-next="20">Next: Crew Visa ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page 20: Crew Visa Information -->
+  <div class="ds160-step form-page" data-step="20">
+    <div class="ds160-main">
+      <div class="ds160-page-title"><div class="ds160-page-title-main ds160-dynamic-title">Online Nonimmigrant Visa Application (DS-160)</div></div>
+      <div class="ds160-form-layout">
+        <aside class="ds160-sidebar">
+          <div class="ds160-nav-item done">✓ Getting Started</div>
+          <div class="ds160-nav-item done">✓ Personal</div>
+          <div class="ds160-nav-item done">✓ Address and Phone</div>
+          <div class="ds160-nav-item done">✓ Passport</div>
+          <div class="ds160-nav-item done">✓ Travel</div>
+          <div class="ds160-nav-item done">✓ Travel Companions</div>
+          <div class="ds160-nav-item done">✓ Previous Travel</div>
+          <div class="ds160-nav-item done">✓ Family</div>
+          <div class="ds160-nav-item done">✓ Work / Education / Training</div>
+          <div class="ds160-nav-item done">✓ Security and Background</div>
+          <div class="ds160-nav-item active">► Crew Visa</div>
+          <div style="margin-top:1rem; padding:0.5rem; background:#e0e0e0; font-size:0.75rem;"><strong>Help: Navigation Buttons</strong><br>Click on the buttons above to access previously entered data.</div>
+        </aside>
+        <div class="ds160-form-content">
+          <h2 class="ds160-section-heading">Crew Visa Information</h2>
+          <div class="ds160-note-box">NOTE: You have indicated that you are a crew member.</div>
+          <div class="ds160-field-row">
+            <label>Specific job title aboard aircraft or vessel</label>
+            <input type="text" class="ds160-form-input" value="SHORE EXCURSIONS ASSOCIATE" style="max-width:300px">
+          </div>
+          <div class="ds160-field-row">
+            <label>Name of company that owns the aircraft or vessel you will be working on</label>
+            <input type="text" class="ds160-form-input" value="CARNIVAL CRUISE LINE" style="max-width:300px">
+          </div>
+          <div class="ds160-field-row">
+            <label>Company Telephone Number</label>
+            <input type="text" class="ds160-form-input" value="18009296400" style="max-width:200px">
+          </div>
+          <div class="ds160-q-block">
+            <div class="q">Q: Did you acquire your position using a recruiting/manning/crewing agency?</div>
+            <div class="a"><label><input type="radio" name="recruitingAgency" value="yes"> Yes</label><label><input type="radio" name="recruitingAgency" value="no" checked> No</label></div>
+          </div>
+          <div class="ds160-q-block">
+            <div class="q">Q: Are you serving aboard a seagoing ship or vessel?</div>
+            <div class="a"><label><input type="radio" name="seagoingShip" value="yes" id="seagoingYes"> Yes</label><label><input type="radio" name="seagoingShip" value="no" checked id="seagoingNo"> No</label></div>
+          </div>
+          <div class="ds160-crew-seagoing" id="ds160SeagoingSection" style="display:none">
+            <h3 style="font-size:1rem; margin:1rem 0 0.5rem">Provide the following information:</h3>
+            <div class="ds160-field-row">
+              <label>Seagoing Ship/Vessel Name</label>
+              <input type="text" class="ds160-form-input" value="CARNIVAL VISTA" style="max-width:250px">
+            </div>
+            <div class="ds160-field-row">
+              <label>Seagoing Ship/Vessel Identification Number</label>
+              <input type="text" class="ds160-form-input" value="9692569" style="max-width:200px">
+            </div>
+          </div>
+        </div>
+        <div class="ds160-help-col"></div>
+      </div>
+      <div class="ds160-bottom-nav">
+        <button type="button" class="ds160-btn-back" data-prev="19">◀ Back: Security and Background</button>
+        <button type="button" class="ds160-btn-save">Save</button>
+        <button type="button" class="ds160-btn-next" data-next="21">Next: REVIEW ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page 21: Review - Personal, Address, Phone, Passport -->
+  <div class="ds160-step review-page" data-step="21">
+    <div class="ds160-main">
+      <div class="ds160-page-title"><div class="ds160-page-title-main ds160-dynamic-title">Online Nonimmigrant Visa Application (DS-160)</div></div>
+      <div class="ds160-form-layout">
+        <aside class="ds160-sidebar ds160-review-sidebar">
+          <div class="ds160-nav-item active">► Personal/Address/Phone/Passport</div>
+          <div class="ds160-nav-item">Travel</div>
+          <div class="ds160-nav-item">Family</div>
+          <div class="ds160-nav-item">Work/Education/Training</div>
+          <div class="ds160-nav-item">Security and Background</div>
+          <div class="ds160-nav-item">Crew Visa</div>
+          <div class="ds160-nav-item">Location</div>
+          <div style="margin-top:1rem; padding:0.5rem; background:#e0e0e0; font-size:0.75rem;"><strong>Help: Navigation Buttons</strong><br>Click on the buttons above to access previously entered data.</div>
+        </aside>
+        <div class="ds160-form-content">
+          <h2 class="ds160-section-heading">Personal, Address, Phone, and Passport Information</h2>
+          <div class="ds160-note-box">You have completed data entry for your NIV application. Before submitting the application, please review your entries below. To navigate to the next section to be reviewed, click the 'Next' button on the bottom of the page. If an entry is incorrect, click on the links on the right side of the page, which will direct you to the page where you entered the data. Once you have reviewed all sections, you will be directed to the Sign and Submit page to complete the application process.</div>
+          <div class="ds160-review-section">
+            <div class="ds160-review-photo">
+              <span class="ds160-review-photo-label">Photo Provided:</span>
+              <div class="ds160-review-photo-box">Photo will be taken at the ASC.</div>
+              <button type="button" class="ds160-btn-print">Print</button>
+            </div>
+          </div>
+          <div class="ds160-review-section">
+            <h3 class="ds160-review-heading"><a href="#" data-goto="3">Edit</a> Personal Information</h3>
+            <div class="ds160-review-grid">
+              <span class="ds160-review-label">Name Provided:</span><span class="ds160-review-value">—</span>
+              <span class="ds160-review-label">Full Name in Native Alphabet:</span><span class="ds160-review-value">—</span>
+              <span class="ds160-review-label">Other Names Used:</span><span class="ds160-review-value">NO</span>
+              <span class="ds160-review-label">Sex:</span><span class="ds160-review-value">MALE</span>
+              <span class="ds160-review-label">Marital Status:</span><span class="ds160-review-value">SINGLE</span>
+              <span class="ds160-review-label">Date of Birth:</span><span class="ds160-review-value">—</span>
+              <span class="ds160-review-label">Country/Region of Origin (Nationality):</span><span class="ds160-review-value">BRAZIL</span>
+            </div>
+          </div>
+          <div class="ds160-review-section">
+            <h3 class="ds160-review-heading"><a href="#" data-goto="5">Edit</a> Address and Phone Information</h3>
+            <div class="ds160-review-grid">
+              <span class="ds160-review-label">Home Address:</span><span class="ds160-review-value">—</span>
+              <span class="ds160-review-label">City:</span><span class="ds160-review-value">—</span>
+              <span class="ds160-review-label">Country/Region:</span><span class="ds160-review-value">BRAZIL</span>
+              <span class="ds160-review-label">Same Mailing Address?:</span><span class="ds160-review-value">YES</span>
+              <span class="ds160-review-label">Email Address:</span><span class="ds160-review-value">—</span>
+            </div>
+          </div>
+          <div class="ds160-review-section">
+            <h3 class="ds160-review-heading"><a href="#" data-goto="6">Edit</a> Passport/Travel Document Information</h3>
+            <div class="ds160-review-grid">
+              <span class="ds160-review-label">Passport/Travel Document Type:</span><span class="ds160-review-value">REGULAR</span>
+              <span class="ds160-review-label">Country/Authority that Issued:</span><span class="ds160-review-value">BRAZIL</span>
+              <span class="ds160-review-label">Have you ever lost a passport or had one stolen?:</span><span class="ds160-review-value">NO</span>
+            </div>
+          </div>
+        </div>
+        <div class="ds160-help-col"></div>
+      </div>
+      <div class="ds160-bottom-nav">
+        <button type="button" class="ds160-btn-back" data-prev="20">◀ Back:</button>
+        <button type="button" class="ds160-btn-save">Save</button>
+        <button type="button" class="ds160-btn-next" data-next="22">Next: Document Upload ▸</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page 22: Document Upload (before signing) -->
+  <div class="ds160-step form-page" data-step="22">
+    <div class="ds160-main">
+      <div class="ds160-page-title"><div class="ds160-page-title-main ds160-dynamic-title">Document Upload</div></div>
+      <div class="ds160-form-layout">
+        <aside class="ds160-sidebar ds160-sign-sidebar">
+          <div class="ds160-nav-item active">► Documents</div>
+          <div style="margin-top:1rem; padding:0.5rem; background:#e0e0e0; font-size:0.75rem;"><strong>Help</strong><br>Upload documents section by section as they relate to your application.</div>
+        </aside>
+        <div class="ds160-form-content">
+          <h2 class="ds160-section-heading">Supporting Documents</h2>
+          <div class="ds160-note-box">Upload all documents related to your visa application. <strong>Required documents</strong> (marked with *) must be uploaded before you can sign and submit.</div>
+          <div id="ds160DocRequiredError" class="ds160-doc-error" style="display:none"></div>
+          <div class="ds160-doc-section ds160-doc-required" data-doc-types='["Passport photo","Birth certificate","National ID (NIN for Nigerians)","NIN slip (required for Nigerians)","Other"]' data-doc-section="personal" data-required-for='["all"]'>
+            <h3 class="ds160-doc-section-title">Personal / Identity <span class="ds160-required-badge">*Required</span></h3>
+            <p class="ds160-doc-desc">Passport photo, birth certificate, national ID, NIN slip (required for Nigerians)</p>
+            <div class="ds160-doc-list" data-doc-section="personal"></div>
+            <button type="button" class="ds160-doc-add-btn" title="Add document"><span class="ds160-doc-add-icon">+</span> Add document</button>
+          </div>
+          <div class="ds160-doc-section ds160-doc-required" data-doc-types='["Biodata page","Previous passport","NIN slip (required for Nigerians)","Visa copies","Other"]' data-doc-section="passport" data-required-for='["all"]'>
+            <h3 class="ds160-doc-section-title">Passport <span class="ds160-required-badge">*Required</span></h3>
+            <p class="ds160-doc-desc">Passport biodata page, previous passports, NIN slip (required for Nigerians)</p>
+            <div class="ds160-doc-list" data-doc-section="passport"></div>
+            <button type="button" class="ds160-doc-add-btn" title="Add document"><span class="ds160-doc-add-icon">+</span> Add document</button>
+          </div>
+          <div class="ds160-doc-section" data-doc-types='["Itinerary","Invitation letter","Flight booking","Hotel booking","Other"]' data-doc-section="travel" data-required-for='["B1","B2","B1/B2"]'>
+            <h3 class="ds160-doc-section-title">Travel <span class="ds160-required-badge ds160-required-conditional" style="display:none">*Required</span></h3>
+            <p class="ds160-doc-desc">Itinerary, invitation letter, flight/hotel bookings</p>
+            <div class="ds160-doc-list" data-doc-section="travel"></div>
+            <button type="button" class="ds160-doc-add-btn" title="Add document"><span class="ds160-doc-add-icon">+</span> Add document</button>
+          </div>
+          <div class="ds160-doc-section" data-doc-types='["Bank statement","Employment letter","Tax return","Proof of funds","Other"]' data-doc-section="financial" data-required-for='["B1","B2","B1/B2","F1","J1"]'>
+            <h3 class="ds160-doc-section-title">Financial <span class="ds160-required-badge ds160-required-conditional" style="display:none">*Required</span></h3>
+            <p class="ds160-doc-desc">Bank statements, employment letter, tax returns, proof of funds</p>
+            <div class="ds160-doc-list" data-doc-section="financial"></div>
+            <button type="button" class="ds160-doc-add-btn" title="Add document"><span class="ds160-doc-add-icon">+</span> Add document</button>
+          </div>
+          <div class="ds160-doc-section" data-doc-types='["Employment letter","Pay stub","Diploma","Enrollment letter","Other"]' data-doc-section="work" data-required-for='["F1","J1","H1B"]'>
+            <h3 class="ds160-doc-section-title">Work / Education <span class="ds160-required-badge ds160-required-conditional" style="display:none">*Required</span></h3>
+            <p class="ds160-doc-desc">Employment letter, pay stubs, diploma, enrollment letter</p>
+            <div class="ds160-doc-list" data-doc-section="work"></div>
+            <button type="button" class="ds160-doc-add-btn" title="Add document"><span class="ds160-doc-add-icon">+</span> Add document</button>
+          </div>
+          <div class="ds160-doc-section" data-doc-types='["Marriage certificate","Birth certificate","Consent letter","Other"]' data-doc-section="family" data-required-for='[]'>
+            <h3 class="ds160-doc-section-title">Family</h3>
+            <p class="ds160-doc-desc">Marriage certificate, birth certificates, consent letters</p>
+            <div class="ds160-doc-list" data-doc-section="family"></div>
+            <button type="button" class="ds160-doc-add-btn" title="Add document"><span class="ds160-doc-add-icon">+</span> Add document</button>
+          </div>
+          <div class="ds160-doc-section" data-doc-types='["Supporting letter","Additional evidence","Other"]' data-doc-section="other" data-required-for='[]'>
+            <h3 class="ds160-doc-section-title">Other Supporting</h3>
+            <p class="ds160-doc-desc">Any other documents supporting your application</p>
+            <div class="ds160-doc-list" data-doc-section="other"></div>
+            <button type="button" class="ds160-doc-add-btn" title="Add document"><span class="ds160-doc-add-icon">+</span> Add document</button>
+          </div>
+        </div>
+        <div class="ds160-help-col"></div>
+      </div>
+      <div class="ds160-bottom-nav">
+        <button type="button" class="ds160-btn-back" data-prev="21">◀ Back: REVIEW</button>
+        <button type="button" class="ds160-btn-save">Save</button>
+        <button type="button" class="ds160-btn-next" data-next="23">Next: Sign and Submit ▸</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page 23: Sign and Submit -->
+  <div class="ds160-step sign-page" data-step="23">
+    <div class="ds160-main">
+      <div class="ds160-page-title"><div class="ds160-page-title-main ds160-dynamic-title">Online Nonimmigrant Visa Application (DS-160)</div></div>
+      <div class="ds160-form-layout">
+        <aside class="ds160-sidebar ds160-sign-sidebar">
+          <div class="ds160-nav-item active">► E-Sign and Certification</div>
+          <div style="margin-top:1rem; padding:0.5rem; background:#e0e0e0; font-size:0.75rem;"><strong>Help: Navigation Buttons</strong><br>Click on the buttons above to access previously entered data.</div>
+        </aside>
+        <div class="ds160-form-content">
+          <h2 class="ds160-section-heading">Sign and Submit</h2>
+          <p>Read the following information carefully before dating, electronically signing and submitting the application.</p>
+          <div class="ds160-sign-text">
+            <p>Submission of this application does not guarantee that you will be issued a visa. Do not make final travel plans or buy non-refundable tickets until you have received your visa.</p>
+            <p>I certify under penalty of perjury under the applicable laws that the foregoing is true and correct.</p>
+            <p>I understand that if my application is approved, the terms and conditions of my admission will be determined by the immigration authorities at the port of entry. I further understand that if I am found inadmissible, I may be subject to deportation or removal. I understand that any false or misleading statement I have made or will make on this application or in support of this application may result in the refusal of my visa, denial of entry, or criminal prosecution.</p>
+            <p>I understand that the information I have provided may be shared with relevant government agencies. I also understand that my fingerprints and photograph may be taken at the port of entry or at another location for identification and law enforcement purposes.</p>
+            <p><strong>Once you have clicked 'Sign and Submit Application' you will be unable to make changes.</strong></p>
+          </div>
+          <div class="ds160-q-block">
+            <div class="q">Q: Did anyone assist you in filling out this application?</div>
+            <div class="a"><label><input type="radio" name="preparerAssist" value="yes"> Yes</label><label><input type="radio" name="preparerAssist" value="no" checked> No</label></div>
+          </div>
+          <div class="ds160-sign-certify">
+            <p><strong>I certify under penalty of perjury under the applicable laws that the foregoing is true and correct.</strong></p>
+            <div class="ds160-field-row">
+              <label>Enter your Passport/Travel Document Number:</label>
+              <input type="text" class="ds160-form-input" style="max-width:200px" placeholder="">
+            </div>
+            <div class="ds160-captcha-row">
+              <label>Enter the code as shown:</label>
+              <input type="text" class="ds160-captcha-input" id="signCaptcha" maxlength="6" autocomplete="off" autocapitalize="characters">
+              <div class="ds160-captcha-img" id="signCaptchaImg" aria-live="polite"></div>
+              <button type="button" class="ds160-captcha-refresh" id="signCaptchaRefresh" title="Get a new code">↻ New code</button>
+            </div>
+            <p class="ds160-btn-instruction">Click the button below to electronically sign your application:</p>
+            <button type="button" class="ds160-btn-sign-submit" id="ds160SignSubmit">Sign and Submit Application</button>
+          </div>
+        </div>
+        <div class="ds160-help-col"></div>
+      </div>
+      <div class="ds160-bottom-nav">
+        <button type="button" class="ds160-btn-back" data-prev="22">◀ Back: Documents</button>
+        <button type="button" class="ds160-btn-save">Save</button>
+        <button type="button" class="ds160-btn-next" data-next="24">Next: Confirmation ▸</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page 24: Confirmation (placeholder) -->
+  <div class="ds160-step sign-page" data-step="24">
+    <div class="ds160-main">
+      <div class="ds160-page-title"><div class="ds160-page-title-main ds160-dynamic-title">Online Nonimmigrant Visa Application (DS-160)</div></div>
+      <div class="ds160-form-layout">
+        <aside class="ds160-sidebar ds160-sign-sidebar">
+          <div class="ds160-nav-item active">► Confirmation</div>
+          <div style="margin-top:1rem; padding:0.5rem; background:#e0e0e0; font-size:0.75rem;"><strong>Help: Navigation Buttons</strong><br>Click on the buttons above to access previously entered data.</div>
+        </aside>
+        <div class="ds160-form-content">
+          <h2 class="ds160-section-heading">Application Submitted</h2>
+          <div class="ds160-note-box">Your application has been submitted successfully. Please print your confirmation page and follow the instructions for your next steps.</div>
+          <p>Application ID: <strong id="confirmAppId">—</strong></p>
+        </div>
+        <div class="ds160-help-col"></div>
+      </div>
+      <div class="ds160-bottom-nav">
+        <button type="button" class="ds160-btn-back" data-prev="23">◀ Back: Sign and Submit</button>
+        <button type="button" class="ds160-btn-save">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="ds160-footer">
+    <div class="ds160-footer-seal">C</div>
+    <div>
+      <p>This site is managed by Visaintel. External links to other Internet sites should not be construed as an endorsement of the views contained therein.</p>
+      <div class="ds160-footer-links">
+        <a href="#">Copyright Information</a>
+        <a href="#">Disclaimers</a>
+        <a href="#">Paperwork Reduction Act</a>
+      </div>
+    </div>
+    <span class="ds160-page-num">(28)</span>
+  </footer>
+
+  <script src="/ds160-form/script.js"></script>
+</body>
+</html>

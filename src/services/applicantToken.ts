@@ -38,6 +38,26 @@ export interface ApplicantTokenResult {
   expiresAt?: string;
   expired?: boolean;
   used?: boolean;
+  country?: string;
+  visaType?: string;
+}
+
+/** Get country and visaType from case intake (for session restoration) */
+export async function getCaseIntakeCountryVisa(caseId: string): Promise<{ country?: string; visaType?: string }> {
+  const result = await query<{ raw_json: string }>(
+    `SELECT raw_json FROM intake_raw_snapshots WHERE case_id = $1 ORDER BY created_at DESC LIMIT 1`,
+    [caseId]
+  );
+  if (result.rows.length === 0) return {};
+  try {
+    const raw = JSON.parse(result.rows[0].raw_json) as Record<string, unknown>;
+    const travel = (raw.travel as Record<string, unknown>) ?? raw;
+    const country = (travel.location as string) ?? (travel.destinationCountry as string) ?? (raw.location as string) ?? (raw.destinationCountry as string);
+    const visaType = (travel.visaType as string) ?? (raw.visaType as string);
+    return { country: country || undefined, visaType: visaType || undefined };
+  } catch {
+    return {};
+  }
 }
 
 export async function validateApplicantToken(token: string): Promise<ApplicantTokenResult> {
@@ -68,7 +88,8 @@ export async function validateApplicantToken(token: string): Promise<ApplicantTo
     return { caseId: row.case_id, valid: false, expired: true, expiresAt };
   }
 
-  return { caseId: row.case_id, valid: true, expiresAt };
+  const { country, visaType } = await getCaseIntakeCountryVisa(row.case_id);
+  return { caseId: row.case_id, valid: true, expiresAt, country, visaType };
 }
 
 export async function invalidateApplicantToken(token: string): Promise<boolean> {
